@@ -7,6 +7,7 @@ class cookie_save_element_array {
 constructor(
 	element_name_array )
 {
+	var element;
 	var datum;
 	var save_element;
 
@@ -14,9 +15,15 @@ constructor(
 
 	for ( const name of element_name_array )
 	{
-		let element =
+		element =
 			document.getElementById(
 				name );
+
+		// Ajax elements don't have matching id's
+		if ( !element )
+		{
+			element = timlib_name_element( name );
+		}
 
 		if (	element
 		&&	element.value.length

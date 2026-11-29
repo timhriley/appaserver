@@ -18,6 +18,9 @@ function post_change_insert_expense_transaction()
 	// Make mutually exclusive
 	// -----------------------
 	element = document.getElementById( "full_name" );
+
+	// Returns false if not found
+	// --------------------------
 	value = timlib_drop_down_element_value( element.options );
 
 	if ( value != 'select' )

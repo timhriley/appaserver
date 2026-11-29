@@ -1150,7 +1150,7 @@ char *chart_window_html(
 	char *screen_title,
 	char *sub_title_display )
 {
-	char html[ STRING_WHERE_BUFFER ];
+	char html[ STRING_64K ];
 
 	if ( !document_body_onload_open_tag
 	||   !screen_title
@@ -1170,13 +1170,13 @@ char *chart_window_html(
 	if (	strlen( document_body_onload_open_tag ) +
 		strlen( screen_title ) +
 		strlen( sub_title_display ) +
-		3 >= STRING_WHERE_BUFFER )
+		3 >= STRING_64K )
 	{
 		char message[ 128 ];
 
 		sprintf(message,
 			STRING_OVERFLOW_TEMPLATE,
-			STRING_WHERE_BUFFER );
+			STRING_64K );
 
 		appaserver_error_stderr_exit(
 			__FILE__,

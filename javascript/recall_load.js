@@ -10,6 +10,8 @@ constructor(
 	recall_equal_delimiter /* Probably == */,
 	recall_block_delimiter /* Probably ~~ */ )
 {
+	var element;
+	var result;
 	let cookie_string = document.cookie;
 
 	if ( !cookie_string.length ) return false;
@@ -35,9 +37,17 @@ constructor(
 	for (	const cookie_load_element of
 		this.cookie_load_element_array.array )
 	{
-		let element =
+		element =
 			document.getElementById(
 				cookie_load_element.name );
+
+		// Ajax elements don't have matching id's
+		if ( !element )
+		{
+			element =
+				timlib_name_element(
+					cookie_load_element.name );
+		}
 
 		/* If the element was removed */
 		/* -------------------------- */
@@ -45,9 +55,16 @@ constructor(
 
 		if ( element.type == 'select-one' )
 		{
+// console.log( "datum_unescape = " + cookie_load_element.datum_unescape );
+			result =
 			recall_load_set_drop_down_element_selected(
 				element,
 				cookie_load_element.datum_unescape );
+
+			if ( !result )
+			{
+// console.log( "returned false" );
+			}
 		}
 		else
 		if ( element.type == 'checkbox' )

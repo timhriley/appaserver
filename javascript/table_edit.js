@@ -29,6 +29,8 @@ function table_edit_reset( form, index_delimiter )
 		if ( element.type == 'select-one' )
 		{
 			value =
+				// Returns false if not found
+				// --------------------------
 				timlib_drop_down_element_value(
 					element.options );
 

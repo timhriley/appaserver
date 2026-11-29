@@ -11,6 +11,9 @@ function post_change_reverse_nominal_accounts()
 	element.disabled = 0;
 
 	element = timlib_element( "undo_yn" );
+
+	// Returns false if not found
+	// --------------------------
 	value = timlib_drop_down_element_value( element.options );
 
 	if ( value == 'y' )

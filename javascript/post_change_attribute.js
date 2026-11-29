@@ -31,6 +31,8 @@ function post_change_attribute( row )
 	if ( element == false ) return false
 
 	attribute_datatype_value =
+		// Returns false if not found
+		// --------------------------
 		timlib_drop_down_element_value(
 			element.options );
 

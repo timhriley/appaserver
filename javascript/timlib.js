@@ -77,12 +77,12 @@ function timlib_drop_down_element_populated( options )
 	if ( options == undefined ) return false;
 
 	value =
-		// Returns 'undefined' if false.
-		// -----------------------------
+		// Returns false if not found
+		// --------------------------
 		timlib_drop_down_element_value(
 			options );
 
-	if ( value != 'undefined' && value != 'select' )
+	if ( value != false && value != 'select' )
 		return true;
 	else
 		return false;
@@ -193,8 +193,6 @@ function timlib_row_element( attribute_name, row_number )
 	return false;
 }
 
-// To be replaced with document.getElementById()
-// ---------------------------------------------
 function timlib_element( search_element_name )
 {
 	var element;
@@ -254,6 +252,25 @@ function timlib_element( search_element_name )
 				form_number );
 
 		if ( element != false ) return element;
+	}
+
+	return false;
+}
+
+function timlib_name_element( search_element_name )
+{
+	var element;
+	var i;
+	var form;
+
+	form = document.forms[ 0 ];
+
+	for( element of form.elements )
+	{
+		if ( element.name == search_element_name )
+		{
+			return element;
+		}
 	}
 
 	return false;
@@ -323,16 +340,18 @@ function timlib_radio_selected_value( search_element_name )
 
 function timlib_get_drop_down_element_value( options )
 {
+	// Returns false if not found
+	// --------------------------
 	return timlib_drop_down_element_value( options );
 }
 
-// Returns 'undefined' if false.
-// -----------------------------
+// Returns false if not found
+// --------------------------
 function timlib_drop_down_element_value( options )
 {
         var return_value;
 
-	if ( options == undefined ) return 'undefined';
+	if ( options == undefined ) return false;
 
         for( var i = 0; i < options.length; i++ )
         {
@@ -342,7 +361,7 @@ function timlib_drop_down_element_value( options )
                         return return_value;
                 }
         }
-	return 'undefined';
+	return false;
 }
 
 function timlib_set_drop_down_element_value( options, value )
@@ -411,6 +430,8 @@ function timlib_gray_mutually_exclusive_drop_downs( element_name_list_string )
 		else
 		{
 			value =
+			// Returns false if not found
+			// --------------------------
 			timlib_drop_down_element_value(
 					element.options );
 		}
