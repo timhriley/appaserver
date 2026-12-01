@@ -108,7 +108,7 @@ char *pair_one2m_button_action_string(
 		char *recall_save_javascript,
 		char *many_folder_name )
 {
-	char action_string[ 2048 ];
+	char action_string[ STRING_2K ];
 
 	if ( !recall_save_javascript
 	||   !many_folder_name )
@@ -128,13 +128,13 @@ char *pair_one2m_button_action_string(
 		strlen( dictionary_separate_pair_prefix ) +
 		strlen( pair_one2m_many_folder_key ) +
 		strlen( many_folder_name ) +
-		70 >= 2048 )
+		70 >= STRING_2K )
 	{
 		char message[ 128 ];
 
 		sprintf(message,
 			STRING_OVERFLOW_TEMPLATE,
-			2048 );
+			STRING_2K );
 
 		appaserver_error_stderr_exit(
 			__FILE__,
@@ -143,15 +143,29 @@ char *pair_one2m_button_action_string(
 			message );
 	}
 
-	sprintf(action_string,
-		"%s && "
-		"timlib_element_value_set ('%s%s', '%s') && "
+	snprintf(
+		action_string,
+		sizeof ( action_string ),
+		"%s"
+		"timlib_element_value_set('%s%s', '%s');"
 		"document.forms[0].submit();",
 		recall_save_javascript,
 		dictionary_separate_pair_prefix,
 		pair_one2m_many_folder_key,
 		many_folder_name );
 
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: action_string=[%s]\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	action_string );
+msg( (char *)0, message );
+}
 	return strdup( action_string );
 }
 
