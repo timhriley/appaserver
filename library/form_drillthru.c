@@ -196,6 +196,7 @@ FORM_DRILLTHRU *form_drillthru_new(
 		recall_load_new(
 			APPASERVER_LOOKUP_STATE,
 			FORM_PROMPT_LOOKUP_NAME,
+			session_key,
 			folder_name,
 			widget_container_multi_recall_boolean(
 				form_drillthru->

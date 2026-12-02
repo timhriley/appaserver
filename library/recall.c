@@ -485,12 +485,13 @@ char *recall_save_multi_javascript(
 char *recall_load_javascript(
 		const char *recall_equal_delimiter,
 		const char *recall_block_delimiter,
-		char *form_name,
+		char *session_key,
+		char *folder_name,
 		char *recall_save_cookie_key )
 {
 	char javascript[ STRING_1K ];
 
-	if ( !form_name
+	if ( !session_key
 	||   !recall_save_cookie_key )
 	{
 		fprintf(stderr,
@@ -504,8 +505,12 @@ char *recall_load_javascript(
 	snprintf(
 		javascript,
 		sizeof ( javascript ),
-		"var result = new recall_load(%s,'%s','%s','%s');",
-		form_name,
+		"var result = new recall_load('%s','%s','%s','%s','%s');",
+		session_key,
+		/* ----------------------- */
+		/* Returns parameter or "" */
+		/* ----------------------- */
+		recall_load_folder_name( folder_name ),
 		recall_save_cookie_key,
 		recall_equal_delimiter,
 		recall_block_delimiter );
@@ -637,6 +642,7 @@ char *recall_save_cookie_multi_key(
 RECALL_LOAD *recall_load_new(
 		char *state,
 		char *form_name,
+		char *session_key,
 		char *folder_name,
 		boolean multi_recall_boolean )
 {
@@ -668,7 +674,8 @@ RECALL_LOAD *recall_load_new(
 		recall_load_javascript(
 			RECALL_EQUAL_DELIMITER,
 			RECALL_BLOCK_DELIMITER,
-			form_name,
+			session_key,
+			folder_name,
 			recall_load->recall_save_cookie_key );
 
 	if ( multi_recall_boolean )
@@ -863,3 +870,10 @@ char *recall_widget_name_string(
 	return string;
 }
 
+char *recall_load_folder_name( char *folder_name )
+{
+	if ( !folder_name )
+		return "";
+	else
+		return folder_name;
+}

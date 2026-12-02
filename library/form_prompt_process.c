@@ -339,6 +339,7 @@ FORM_PROMPT_PROCESS *form_prompt_process_new(
 		recall_load_new(
 			(char *)0 /* state */,
 			FORM_PROMPT_PROCESS_NAME,
+			session_key,
 			(char *)0 /* folder_name */,
 			widget_container_multi_recall_boolean(
 				form_prompt_process->

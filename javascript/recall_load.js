@@ -5,7 +5,8 @@
 
 class recall_load {
 constructor(
-	form,
+	session_key,
+	folder_name,
 	cookie_key,
 	recall_equal_delimiter /* Probably == */,
 	recall_block_delimiter /* Probably ~~ */ )
@@ -55,15 +56,30 @@ constructor(
 
 		if ( element.type == 'select-one' )
 		{
-// console.log( "datum_unescape = " + cookie_load_element.datum_unescape );
 			result =
 			recall_load_set_drop_down_element_selected(
 				element,
 				cookie_load_element.datum_unescape );
 
-			if ( !result )
+			if ( !result
+			&&   folder_name.length )
 			{
-// console.log( "returned false" );
+				this.recall_load_ajax =
+					new recall_load_ajax(
+						session_key,
+						folder_name,
+						cookie_load_element.
+							datum_unescape
+							/* primary_key */ );
+
+				if ( this.recall_load_ajax )
+				{
+					recall_load_set_option(
+						element.options
+							/* option_array */,
+						this.recall_load_ajax.
+							ajax_option );
+				}
 			}
 		}
 		else
@@ -107,7 +123,9 @@ function recall_load_set_checkbox_element(
 }
 
 
-function recall_load_upload_copy( element, recall_widget_name )
+function recall_load_upload_copy(
+	element,
+	recall_widget_name )
 {
 	var recall_element;
 	var basename_array;
@@ -125,4 +143,27 @@ function recall_load_upload_copy( element, recall_widget_name )
 	recall_element.value = basename_array[ basename_array.length - 1 ];
 
 	return true;
+}
+
+function recall_load_set_option(
+	option_array,
+	ajax_option )
+{
+	// Skip select, is_empty, not_empty
+	option_array[ 3 ] = ajax_option;
+}
+
+class recall_load_ajax{
+constructor(
+	session_key,
+	folder_name,
+	primary_key )
+{
+	this.ajax_option =
+		new Option(
+			"Investment [Cash Or Equivalent]",
+			"investment",
+			false /* defaultSelected */,
+			true /* selected */ );
+}
 }
