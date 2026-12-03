@@ -169,7 +169,10 @@ typedef struct
 RECALL_LOAD *recall_load_new(
 		char *state,
 		char *form_name,
+		char *application_name,
 		char *session_key,
+		char *login_name,
+		char *role_name,
 		char *folder_name,
 		boolean widget_container_multi_recall_boolean );
 
@@ -188,12 +191,15 @@ char *recall_load_apply_javascript(
 /* Usage */
 /* ----- */
 
-/* Returns heap memory or null */
-/* --------------------------- */
+/* Returns heap memory */
+/* ------------------- */
 char *recall_load_javascript(
 		const char *recall_equal_delimiter,
 		const char *recall_block_delimiter,
+		char *application_name,
 		char *session_key,
+		char *login_name,
+		char *role_name,
 		char *folder_name,
 		char *recall_save_cookie_key );
 

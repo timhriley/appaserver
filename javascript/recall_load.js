@@ -5,7 +5,10 @@
 
 class recall_load {
 constructor(
+	application_name,
 	session_key,
+	login_name,
+	role_name,
 	folder_name,
 	cookie_key,
 	recall_equal_delimiter /* Probably == */,
@@ -66,7 +69,10 @@ constructor(
 			{
 				this.recall_load_ajax =
 					new recall_load_ajax(
+						application_name,
 						session_key,
+						login_name,
+						role_name,
 						folder_name,
 						cookie_load_element.
 							datum_unescape

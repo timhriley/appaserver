@@ -743,20 +743,7 @@ SESSION_FOLDER *session_folder_integrity_exit(
 
 	session_folder = session_folder_calloc();
 
-	if ( !argc
-	||   !argv )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: argc or argv are empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-
-		exit( 1 );
-	}
-
-	if ( !application_name
-	||   !*application_name )
+	if ( !application_name )
 	{
 		fprintf(stderr,
 			"ERROR in %s/%s()/%d: application_name is empty.\n",
@@ -777,10 +764,13 @@ SESSION_FOLDER *session_folder_integrity_exit(
 
 	session_environment_set( session_folder->application_name );
 
-	appaserver_error_argv_append_file(
-		argc,
-		argv,
-		session_folder->application_name );
+	if ( argc && argv )
+	{
+		appaserver_error_argv_append_file(
+			argc,
+			argv,
+			session_folder->application_name );
+	}
 
 	if ( !session_key
 	||   !login_name

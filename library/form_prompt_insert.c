@@ -777,8 +777,12 @@ FORM_PROMPT_INSERT *form_prompt_insert_new(
 		/* -------------- */
 		recall_load_new(
 			APPASERVER_INSERT_STATE,
-			FORM_PROMPT_INSERT_NAME,
+			FORM_PROMPT_INSERT_NAME
+				/* form_name */,
+			application_name,
 			session_key,
+			login_name,
+			role_name,
 			folder_name,
 			widget_container_multi_recall_boolean(
 				form_prompt_insert->

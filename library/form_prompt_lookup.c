@@ -209,8 +209,12 @@ FORM_PROMPT_LOOKUP *form_prompt_lookup_new(
 		/* -------------- */
 		recall_load_new(
 			APPASERVER_LOOKUP_STATE,
-			FORM_PROMPT_LOOKUP_NAME,
+			FORM_PROMPT_LOOKUP_NAME
+				/* form_name */,
+			application_name,
 			session_key,
+			login_name,
+			role_name,
 			folder_name,
 			widget_container_multi_recall_boolean(
 				form_prompt_lookup->

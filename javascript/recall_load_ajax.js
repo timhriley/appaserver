@@ -5,18 +5,26 @@
 
 class recall_load_ajax {
 constructor(
+	application_name,
 	session_key,
+	login_name,
+	role_name,
 	folder_name,
 	primary_key,
 	option_array /* Sets [3] */ )
 {
 	this.submit_url =
 		recall_load_ajax_submit_url(
+			application_name,
 			session_key,
+			login_name,
+			role_name,
 			folder_name,
 			primary_key,
-			"/recall_server.php" /* destination_server */ );
+			"post_recall" /* destination_server */ );
 
+	// Use a local variable.
+	// It doesn't work if the class variable is used.
 	let Request = new XMLHttpRequest();
 	this.XMLHttpRequest = Request;
 
@@ -49,16 +57,22 @@ constructor(
 }
 
 function recall_load_ajax_submit_url(
+	application_name,
 	session_key,
+	login_name,
+	role_name,
 	folder_name,
 	primary_key,
 	destination_server )
 {
 	let url =
 		destination_server +
-		"?" + session_key +
-		"&" + folder_name +
-		"&" + primary_key;
+		'?' + application_name +
+		'&' + session_key +
+		'&' + login_name +
+		'&' + role_name +
+		'&' + folder_name +
+		'&' + primary_key;
 
 	return url;
 }

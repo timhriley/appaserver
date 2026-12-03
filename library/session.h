@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef SESSION_H
-#define SESSION_H
+#pragma once
 
 #include "list.h"
 #include "boolean.h"
@@ -376,5 +375,3 @@ SESSION_PROCESS *session_process_calloc(
 boolean session_process_valid(
 		char *process_name,
 		LIST *role_process_list );
-
-#endif
