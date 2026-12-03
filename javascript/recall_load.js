@@ -70,16 +70,10 @@ constructor(
 						folder_name,
 						cookie_load_element.
 							datum_unescape
-							/* primary_key */ );
-
-				if ( this.recall_load_ajax )
-				{
-					recall_load_set_option(
+							/* primary_key */,
 						element.options
-							/* option_array */,
-						this.recall_load_ajax.
-							ajax_option );
-				}
+							/* option_array */
+							/* Sets [3] */ );
 			}
 		}
 		else
@@ -145,25 +139,3 @@ function recall_load_upload_copy(
 	return true;
 }
 
-function recall_load_set_option(
-	option_array,
-	ajax_option )
-{
-	// Skip select, is_empty, not_empty
-	option_array[ 3 ] = ajax_option;
-}
-
-class recall_load_ajax{
-constructor(
-	session_key,
-	folder_name,
-	primary_key )
-{
-	this.ajax_option =
-		new Option(
-			"Investment [Cash Or Equivalent]",
-			"investment",
-			false /* defaultSelected */,
-			true /* selected */ );
-}
-}

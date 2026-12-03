@@ -598,30 +598,6 @@ char *document_head_meta_string( void )
 "<meta name=\"viewport\" content=\"initial-scale=1.0, user-scalable=no\" />";
 }
 
-char *document_head_javascript_string( void )
-{
-	return
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/trim.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/form.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/timlib.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/null2slash.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/verify_attribute_widths.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/push_button_submit.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/validate_date.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_save.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_multi_save.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_save_element.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_save.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_multi_save.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_load.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_load_raw.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_load_element.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_multi_load.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_multi_load_element.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/post_change_multi_select.js\"></SCRIPT>\n"
-"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/button.js\"></SCRIPT>";
-}
-
 char *document_head_menu_setup_string( boolean menu_boolean )
 {
 	if ( !menu_boolean )
@@ -1029,3 +1005,27 @@ char *document_both_close_tag( void )
 	return both_close_tag;
 }
 
+char *document_head_javascript_string( void )
+{
+	return
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/trim.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/form.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/timlib.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/null2slash.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/verify_attribute_widths.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/push_button_submit.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/validate_date.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_save.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_multi_save.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_save_element.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_save.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_multi_save.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_load.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_load_raw.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_load_element.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_multi_load.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/cookie_multi_load_element.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/post_change_multi_select.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/recall_load_ajax.js\"></SCRIPT>\n"
+"<SCRIPT language=JavaScript src=\"/appaserver_home/javascript/button.js\"></SCRIPT>";
+}
