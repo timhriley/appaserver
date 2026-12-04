@@ -16,6 +16,7 @@ typedef struct
 {
 	SESSION_FOLDER *session_folder;
 	FOLDER *folder;
+	DICTIONARY *dictionary;
 	QUERY_DROP_DOWN *query_drop_down;
 	char *delimited_string;
 	char *return_string;
@@ -39,16 +40,22 @@ POST_RECALL *post_recall_new(
 POST_RECALL *post_recall_calloc(
 			void );
 
-/* Safely returns */
-/* -------------- */
-DICTIONARY *post_recall_dictionary(
-		char *primary_data,
-		LIST *folder_attribute_primary_key_list );
-
 /* Returns component of parameter or null */
 /* -------------------------------------- */
 char *post_recall_delimited_string(
 		LIST *delimited_list );
+
+/* Usage */
+/* ----- */
+
+/* Safely returns */
+/* -------------- */
+DICTIONARY *post_recall_dictionary(
+		const char sql_delimiter,
+		const char *query_relation_operator_prefix,
+		const char *query_equal,
+		char *primary_data,
+		LIST *folder_attribute_primary_key_list );
 
 /* Usage */
 /* ----- */
@@ -58,7 +65,7 @@ char *post_recall_delimited_string(
 char *post_recall_return_string(
 		const char attribute_multi_key_delimiter,
 		const char widget_drop_down_label_delimiter,
-		const char widget_drop_down_dash_delimiter,
+		const char *widget_drop_down_dash_delimiter,
 		boolean no_initial_capital_boolean,
 		char *post_recall_delimited_string );
 

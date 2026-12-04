@@ -8,9 +8,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "session.h"
+#include "sql.h"
 #include "appaserver.h"
 #include "attribute.h"
 #include "widget.h"
+#include "attribute.h"
 #include "appaserver_error.h"
 #include "post_recall.h"
 
@@ -57,6 +59,18 @@ POST_RECALL *post_recall_new(
 			APPASERVER_LOOKUP_STATE /* state1 */,
 			APPASERVER_UPDATE_STATE /* state2 */ );
 
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: folder_name=[%s]\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	folder_name );
+msg( "timriley", message );
+}
 	post_recall->folder =
 		/* -------------- */
 		/* Safely returns */
@@ -76,6 +90,9 @@ POST_RECALL *post_recall_new(
 		/* Safely returns */
 		/* -------------- */
 		post_recall_dictionary(
+			SQL_DELIMITER,
+			QUERY_RELATION_OPERATOR_PREFIX,
+			QUERY_EQUAL,
 			primary_data,
 			post_recall->
 				folder->
@@ -118,7 +135,7 @@ POST_RECALL *post_recall_new(
 			ATTRIBUTE_MULTI_KEY_DELIMITER,
 			WIDGET_DROP_DOWN_LABEL_DELIMITER,
 			WIDGET_DROP_DOWN_DASH_DELIMITER,
-			post_recall->folder->no_initial_capital_boolean,
+			post_recall->folder->no_initial_capital,
 			post_recall->delimited_string );
 
 	return post_recall;
@@ -141,25 +158,6 @@ POST_RECALL *post_recall_calloc( void )
 	return post_recall;
 }
 
-DICTIONARY *post_recall_dictionary(
-		char *primary_data,
-		LIST *folder_attribute_primary_key_list )
-{
-	DICTIONARY *dictionary;
-
-	if ( !primary_data
-	||   !list_length( folder_attribute_primary_key_list ) )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: parameter is empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-}
-
 char *post_recall_delimited_string( LIST *delimited_list )
 {
 	if ( list_length( delimited_list ) > 1 )
@@ -175,14 +173,14 @@ char *post_recall_delimited_string( LIST *delimited_list )
 
 	if ( !list_length( delimited_list ) ) return NULL;
 
-	return list_get_first( delimited_list );
+	return list_first( delimited_list );
 }
 
 char *post_recall_return_string(
 		const char attribute_multi_key_delimiter,
 		const char widget_drop_down_label_delimiter,
-		const char widget_drop_down_dash_delimiter,
-		boolean no_initial_capital_boolean,
+		const char *widget_drop_down_dash_delimiter,
+		boolean no_initial_capital,
 		char *delimited_string )
 {
 	char *return_string;
@@ -196,7 +194,7 @@ char *post_recall_return_string(
 		widget_drop_down_option_display_string(
 			widget_drop_down_label_delimiter,
 			widget_drop_down_dash_delimiter,
-			no_initial_capital_boolean,
+			no_initial_capital,
 			/* ------------------------ */
 			/* Returns static[2] memory */
 			/* ------------------------ */
@@ -206,3 +204,53 @@ char *post_recall_return_string(
 
 	return return_string;
 }
+
+DICTIONARY *post_recall_dictionary(
+		const char sql_delimiter,
+		const char *query_relation_operator_prefix,
+		const char *query_equal,
+		char *primary_data,
+		LIST *primary_key_list )
+{
+	LIST *data_list;
+
+	if ( !primary_data
+	||   !list_length( primary_key_list ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: parameter is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	data_list =
+		attribute_data_list(
+			sql_delimiter,
+			primary_data
+				/* data_list_string */ );
+
+	if ( list_length( data_list ) != list_length( primary_key_list ) )
+	{
+		fprintf(stderr,
+	"ERROR in %s/%s()/%d: list_length(%s) != list_length(%s)\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			list_display( data_list ),
+			list_display( primary_key_list ) );
+		exit( 1 );
+	}
+
+	return
+	/* -------------------------- */
+	/* Returns dictionary_small() */
+	/* -------------------------- */
+	attribute_query_dictionary(
+		query_relation_operator_prefix,
+		query_equal,
+		primary_key_list,
+		data_list );
+}
+
