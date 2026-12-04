@@ -127,5 +127,7 @@ int main( int argc, char **argv )
 		return
 		system( post_drillthru->system_string );
 	}
+
+	return 0;
 }
 

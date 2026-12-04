@@ -24,7 +24,7 @@ constructor(
 			"post_recall" /* destination_server */ );
 
 	// Use a local variable.
-	// It doesn't work if the class variable is used.
+	// This doesn't work if the class variable is used.
 	let Request = new XMLHttpRequest();
 	this.XMLHttpRequest = Request;
 

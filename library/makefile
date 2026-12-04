@@ -136,6 +136,7 @@ APPASERVER_LIBRARY=						\
 		post_prompt_insert.o				\
 		post_prompt_process.o				\
 		post_drillthru.o				\
+		post_recall.o					\
 		appaserver.o					\
 		generic_load.o					\
 		merge_purge.o					\
@@ -741,6 +742,9 @@ post_prompt_process.o: post_prompt_process.c post_prompt_process.h
 
 post_drillthru.o: post_drillthru.c post_drillthru.h
 	${CC} ${CFLAGS} -c post_drillthru.c
+
+post_recall.o: post_recall.c post_drillthru.h
+	${CC} ${CFLAGS} -c post_recall.c
 
 appaserver.o: appaserver.c appaserver.h
 	${CC} ${CFLAGS} -c appaserver.c

@@ -50,6 +50,7 @@ EXECUTABLES=								\
 		post_change_sort_order					\
 		post_choose_role			 		\
 		post_drillthru				 		\
+		post_recall				 		\
 		output_prompt_lookup					\
 		appaserver_upgrade					\
 		upload_source_file					\
@@ -162,6 +163,7 @@ clean:
 	${CGI_HOME}/post_login						\
 	${CGI_HOME}/post_choose_role	 				\
 	${CGI_HOME}/post_drillthru	 				\
+	${CGI_HOME}/post_recall		 				\
 	${CGI_HOME}/post_prompt_insert					\
 	${CGI_HOME}/post_prompt_lookup					\
 	${CGI_HOME}/post_choose_isa					\
@@ -378,6 +380,20 @@ post_drillthru: post_drillthru.c ${APPASERVER_LIBRARY}			\
 	/bin/rm -f ${CGI_HOME}/post_drillthru
 	ln ${APPASERVER_LINK_FLAGS}					\
 	${APPASERVER_HOME}/src_appaserver/post_drillthru	 	\
+	${CGI_HOME}
+
+post_recall: post_recall.c ${APPASERVER_LIBRARY}			\
+		${LIBRARY}/post_recall.o
+	${CC}	${CFLAGS} -I${LIBRARY}					\
+		${APPASERVER_ERROR_FILE_FLAG}				\
+		${APPASERVER_LIBRARY}					\
+		post_recall.c						\
+		${LIBRARY}/post_recall.o				\
+		-o post_recall	
+	touch ${CGI_HOME}/post_recall
+	/bin/rm -f ${CGI_HOME}/post_recall
+	ln ${APPASERVER_LINK_FLAGS}					\
+	${APPASERVER_HOME}/src_appaserver/post_recall		 	\
 	${CGI_HOME}
 
 output_table_insert: output_table_insert.c				\

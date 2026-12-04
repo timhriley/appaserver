@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef POST_CONTACT_H
-#define POST_CONTACT_H
+#pragma once
 
 #include "boolean.h"
 #include "list.h"
@@ -152,6 +151,4 @@ void post_contact_write(
 char *post_contact_display_system_string(
 		const char *message_html,
 		char *document_root );
-
-#endif
 
