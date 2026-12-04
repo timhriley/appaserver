@@ -9,6 +9,8 @@
 #include <string.h>
 #include "session.h"
 #include "appaserver.h"
+#include "attribute.h"
+#include "widget.h"
 #include "appaserver_error.h"
 #include "post_recall.h"
 
@@ -55,7 +57,69 @@ POST_RECALL *post_recall_new(
 			APPASERVER_LOOKUP_STATE /* state1 */,
 			APPASERVER_UPDATE_STATE /* state2 */ );
 
-	post_recall->return_string = "Investment [Cash Or Equivalent]";
+	post_recall->folder =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
+		folder_fetch(
+			folder_name,
+			(LIST *)0 /* role_attribute_exclude_lookup_name_list */,
+			/* Sets folder_attribute_primary_list */
+			/* Sets folder_attribute_primary_key_list */
+			/* Sets folder_attribute_name_list */
+			1 /* fetch_folder_attribute_list */,
+			0 /* not fetch_attribute */,
+			0 /* not cache_boolean */ );
+
+	post_recall->dictionary =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
+		post_recall_dictionary(
+			primary_data,
+			post_recall->
+				folder->
+				folder_attribute_primary_key_list );
+
+	post_recall->query_drop_down =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
+		query_drop_down_new(
+			application_name,
+			(char *)0 /* session_key */,
+			login_name,
+			(char *)0 /* role_name */,
+			(char *)0 /* state */,
+			(char *)0 /* many_folder_name */,
+			folder_name /* one_folder_name */,
+			(char *)0 /* related_column */,
+			post_recall->folder->folder_attribute_list
+				/* one_folder_attribute_list */,
+			post_recall->folder->populate_drop_down_process_name,
+			(LIST *)0 /* relation_mto1_to_one */,
+			post_recall->dictionary
+				/* drop_down_dictionary */,
+			(SECURITY_ENTITY *)0,
+			(LIST *)0 /* common_name_list */ );
+
+	post_recall->delimited_string =
+		/* -------------------------------------- */
+		/* Returns component of parameter or null */
+		/* -------------------------------------- */
+		post_recall_delimited_string(
+			post_recall->query_drop_down->delimited_list );
+
+	post_recall->return_string =
+		/* ------------------------- */
+		/* Returns heap memory or "" */
+		/* ------------------------- */
+		post_recall_return_string(
+			ATTRIBUTE_MULTI_KEY_DELIMITER,
+			WIDGET_DROP_DOWN_LABEL_DELIMITER,
+			WIDGET_DROP_DOWN_DASH_DELIMITER,
+			post_recall->folder->no_initial_capital_boolean,
+			post_recall->delimited_string );
 
 	return post_recall;
 }
@@ -77,3 +141,68 @@ POST_RECALL *post_recall_calloc( void )
 	return post_recall;
 }
 
+DICTIONARY *post_recall_dictionary(
+		char *primary_data,
+		LIST *folder_attribute_primary_key_list )
+{
+	DICTIONARY *dictionary;
+
+	if ( !primary_data
+	||   !list_length( folder_attribute_primary_key_list ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: parameter is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+}
+
+char *post_recall_delimited_string( LIST *delimited_list )
+{
+	if ( list_length( delimited_list ) > 1 )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: list_length(%s) > 1\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			list_display( delimited_list ) );
+		exit( 1 );
+	}
+
+	if ( !list_length( delimited_list ) ) return NULL;
+
+	return list_get_first( delimited_list );
+}
+
+char *post_recall_return_string(
+		const char attribute_multi_key_delimiter,
+		const char widget_drop_down_label_delimiter,
+		const char widget_drop_down_dash_delimiter,
+		boolean no_initial_capital_boolean,
+		char *delimited_string )
+{
+	char *return_string;
+
+	if ( !delimited_string ) return "";
+
+	return_string =
+		/* ------------------- */
+		/* Returns heap memory */
+		/* ------------------- */
+		widget_drop_down_option_display_string(
+			widget_drop_down_label_delimiter,
+			widget_drop_down_dash_delimiter,
+			no_initial_capital_boolean,
+			/* ------------------------ */
+			/* Returns static[2] memory */
+			/* ------------------------ */
+			sql_delimiter_string(
+				attribute_multi_key_delimiter ),
+			delimited_string /* container_value */ );
+
+	return return_string;
+}

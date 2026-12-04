@@ -15,8 +15,8 @@
 /* Usage */
 /* ----- */
 
-/* Returns static memory */
-/* --------------------- */
+/* Returns static[2] memory */
+/* ------------------------ */
 char *sql_delimiter_string(
 		char delimiter );
 

@@ -22,13 +22,13 @@ int main( int argc, char **argv )
 	char *login_name;
 	char *role_name;
 	char *folder_name;
-	char *primary_key;
+	char *primary_data;
 	POST_RECALL *post_recall;
 
 	if ( argc < 1 )
 	{
 		fprintf(stderr,
-			"Usage: %s argv[1]\n",
+	"Usage: %s application&session&login&role&folder&primary_data\n",
 			argv[ 0 ] );
 		exit ( 1 );
 	}
@@ -57,7 +57,7 @@ int main( int argc, char **argv )
 	folder_name = strdup( buffer );
 
 	piece( buffer, '&', unescape, 5 );
-	primary_key = strdup( buffer );
+	primary_data = strdup( buffer );
 
 	post_recall =
 		/* -------------- */
@@ -69,7 +69,7 @@ int main( int argc, char **argv )
 			login_name,
 			role_name,
 			folder_name,
-			primary_key );
+			primary_data );
 
 	document_content_type_output();
 
