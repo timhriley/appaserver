@@ -18,7 +18,7 @@ POST_RECALL *post_recall_new(
 		char *login_name,
 		char *role_name,
 		char *folder_name,
-		char *primary_key )
+		char *primary_data )
 {
 	POST_RECALL *post_recall;
 
@@ -27,7 +27,7 @@ POST_RECALL *post_recall_new(
 	||   !login_name
 	||   !role_name
 	||   !folder_name
-	||   !primary_key )
+	||   !primary_data )
 	{
 		fprintf(stderr,
 			"ERROR in %s/%s()/%d: parameter is empty.\n",

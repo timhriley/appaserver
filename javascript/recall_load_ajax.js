@@ -10,7 +10,7 @@ constructor(
 	login_name,
 	role_name,
 	folder_name,
-	primary_key,
+	primary_data,
 	option_array /* Sets [3] */ )
 {
 	this.submit_url =
@@ -20,7 +20,7 @@ constructor(
 			login_name,
 			role_name,
 			folder_name,
-			primary_key,
+			primary_data,
 			"post_recall" /* destination_server */ );
 
 	// Use a local variable.
@@ -45,7 +45,7 @@ constructor(
 				option_array[ 3 ] =
 					new Option(
 						Request.responseText,
-						primary_key,
+						primary_data,
 						false /* not defaultSelected */,
 						true /* selected */ );
 			}
@@ -62,7 +62,7 @@ function recall_load_ajax_submit_url(
 	login_name,
 	role_name,
 	folder_name,
-	primary_key,
+	primary_data,
 	destination_server )
 {
 	let url =
@@ -72,7 +72,7 @@ function recall_load_ajax_submit_url(
 		'&' + login_name +
 		'&' + role_name +
 		'&' + folder_name +
-		'&' + primary_key;
+		'&' + primary_data;
 
 	return url;
 }
