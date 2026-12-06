@@ -19,6 +19,8 @@
 #include "row_security_role_update.h"
 #include "folder_attribute.h"
 
+/* #define DEBUG_MODE */
+
 #define QUERY_EQUAL			"equals"
 #define QUERY_NOT_EQUAL			"not_equal"
 #define QUERY_LESS_THAN			"less_than"

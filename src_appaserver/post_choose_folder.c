@@ -148,5 +148,7 @@ int main( int argc, char **argv )
 		return
 		system( post_choose_folder->system_string );
 	}
+
+	return 0;
 }
 

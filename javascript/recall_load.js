@@ -53,8 +53,6 @@ constructor(
 					cookie_load_element.name );
 		}
 
-		/* If the element was removed */
-		/* -------------------------- */
 		if ( !element ) continue;
 
 		if ( element.type == 'select-one' )
@@ -74,6 +72,7 @@ constructor(
 						login_name,
 						role_name,
 						folder_name,
+						element.name /* column_name */,
 						cookie_load_element.
 							datum_unescape
 							/* primary_data */,

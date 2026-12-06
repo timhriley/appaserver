@@ -84,6 +84,17 @@ RELATION_MTO1 *relation_mto1_ajax_fill_seek(
 
 /* Usage */
 /* ----- */
+LIST *relation_mto1_ajax_list(
+		LIST *relation_mto1_list );
+
+/* Usage */
+/* ----- */
+RELATION_MTO1 *relation_mto1_related_attribute_seek(
+		char *related_attribute_name,
+		LIST *relation_mto1_list );
+
+/* Usage */
+/* ----- */
 LIST *relation_mto1_folder_name_list(
 		LIST *relation_mto1_list );
 

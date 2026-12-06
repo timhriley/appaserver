@@ -521,6 +521,67 @@ RELATION_MTO1 *relation_mto1_ajax_fill_seek(
 	return NULL;
 }
 
+LIST *relation_mto1_ajax_list( LIST *relation_mto1_list )
+{
+	RELATION_MTO1 *relation_mto1;
+	LIST *list = list_new();
+
+	if ( list_rewind( relation_mto1_list ) )
+	do {
+		relation_mto1 = list_get( relation_mto1_list );
+
+		if ( relation_mto1->relation->ajax_fill_drop_down )
+		{
+			list_set( list, relation_mto1 );
+		}
+
+	} while( list_next( relation_mto1_list ) );
+
+	if ( !list_length( list ) )
+	{
+		list_free( list );
+		list = NULL;
+	}
+
+	return list;
+}
+
+RELATION_MTO1 *relation_mto1_related_attribute_seek(
+		char *related_attribute_name,
+		LIST *relation_mto1_list )
+{
+	RELATION_MTO1 *relation_mto1;
+
+	if ( !related_attribute_name )
+	{
+		char message[ 128 ];
+
+		sprintf(message, "related_attribute_name is empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
+	if ( list_rewind( relation_mto1_list ) )
+	do {
+		relation_mto1 = list_get( relation_mto1_list );
+
+		if ( strcmp(	relation_mto1->
+					relation->
+					related_attribute_name,
+				related_attribute_name ) == 0 )
+		{
+			return relation_mto1;
+		}
+
+	} while( list_next( relation_mto1_list ) );
+
+	return NULL;
+}
+
 RELATION_MTO1 *relation_mto1_seek(
 		char *one_folder_name,
 		LIST *relation_mto1_list )

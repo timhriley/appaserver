@@ -1178,34 +1178,60 @@ char *folder_attribute_list_display( LIST *folder_attribute_list )
 
 		ptr += sprintf(
 			ptr,
+			"%s",
+			/* --------------------- */
+			/* Returns static memory */
+			/* --------------------- */
+			folder_attribute_display( folder_attribute ) );
+
+	} while ( list_next( folder_attribute_list ) );
+
+	return strdup( display );
+}
+
+char *folder_attribute_display( FOLDER_ATTRIBUTE *folder_attribute )
+{
+	static char display[ 1024 ];
+	char *ptr = display;
+
+	if ( !folder_attribute )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: folder_attribute is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	ptr += sprintf(
+		ptr,
 	"folder_name = %s; attribute_name = %s; primary_key_index = %d; ",
 			folder_attribute->folder_name,
 			folder_attribute->attribute_name,
 			folder_attribute->primary_key_index );
 
-		if ( !folder_attribute->attribute )
-		{
-			ptr += sprintf(
-				ptr,
-				"folder_attribute->attribute is empty." );
-		}
-		else
-		{
-			ptr += sprintf(
-				ptr,
-				"attribute_datatype = %s; "
-				"width = %d; "
-				"default_value = '%s'.\n",
-				folder_attribute->attribute->datatype_name,
-				folder_attribute->attribute->width,
-				(folder_attribute->default_value)
-					? folder_attribute->default_value
-					: "" );
-		}
+	if ( !folder_attribute->attribute )
+	{
+		ptr += sprintf(
+			ptr,
+			"folder_attribute->attribute is empty." );
+	}
+	else
+	{
+		ptr += sprintf(
+			ptr,
+			"attribute_datatype = %s; "
+			"width = %d; "
+			"default_value = '%s'.\n",
+			folder_attribute->attribute->datatype_name,
+			folder_attribute->attribute->width,
+			(folder_attribute->default_value)
+				? folder_attribute->default_value
+				: "" );
+	}
 
-	} while ( list_next( folder_attribute_list ) );
-
-	return strdup( display );
+	return display;
 }
 
 char *folder_attribute_prompt(

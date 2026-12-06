@@ -9,12 +9,17 @@
 #include "boolean.h"
 #include "list.h"
 #include "session.h"
+#include "relation_mto1.h"
 #include "folder.h"
 #include "query.h"
 
 typedef struct
 {
 	SESSION_FOLDER *session_folder;
+	LIST *folder_attribute_fetch_primary_key_list;
+	LIST *relation_mto1_list;
+	LIST *relation_mto1_ajax_list;
+	RELATION_MTO1 *relation_mto1_ajax;
 	FOLDER *folder;
 	DICTIONARY *dictionary;
 	QUERY_DROP_DOWN *query_drop_down;
@@ -33,6 +38,7 @@ POST_RECALL *post_recall_new(
 		char *login_name,
 		char *role_name,
 		char *folder_name,
+		char *column_name,
 		char *primary_data );
 
 /* Process */
@@ -52,7 +58,6 @@ char *post_recall_delimited_string(
 /* -------------- */
 DICTIONARY *post_recall_dictionary(
 		const char sql_delimiter,
-		const char *query_relation_operator_prefix,
 		const char *query_equal,
 		char *primary_data,
 		LIST *folder_attribute_primary_key_list );

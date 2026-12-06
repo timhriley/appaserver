@@ -2342,18 +2342,7 @@ QUERY_ATTRIBUTE_LIST *query_attribute_list_new(
 				folder_attribute_append_isa_list );
 
 		if ( !folder_attribute->attribute )
-		{
-			char message[ 128 ];
-
-			sprintf(message,
-				"folder_attribute->attribute is empty." );
-
-			appaserver_error_stderr_exit(
-				__FILE__,
-				__FUNCTION__,
-				__LINE__,
-				message );
-		}
+			return query_attribute_list;
 
 		if ( query_date_time_between_exists(
 			folder_attribute->attribute_name,
@@ -2775,7 +2764,8 @@ LIST *query_date_time_between_list(
 			list_get(
 				folder_attribute_append_isa_list );
 
-		if ( !folder_attribute->attribute )
+		if ( !folder_attribute->attribute ) return NULL;
+/*
 		{
 			fprintf(stderr,
 		"ERROR in %s/%s()/%d: folder_attribute->attribute is empty.\n",
@@ -2784,6 +2774,7 @@ LIST *query_date_time_between_list(
 				__LINE__ );
 			exit( 1 );
 		}
+*/
 
 		query_relation =
 			query_relation_new(
@@ -7357,6 +7348,21 @@ QUERY_DROP_DOWN_PROCESS *query_drop_down_process_new(
 			message );
 	}
 
+#ifdef DEBUG_MODE
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: dictionary=[%s]\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	dictionary_display( dictionary ) );
+msg( (char *)0, message );
+}
+#endif
+
 	query_drop_down_process = query_drop_down_process_calloc();
 
 	query_drop_down_process->query_drop_down_where =
@@ -7412,6 +7418,21 @@ QUERY_DROP_DOWN_PROCESS *query_drop_down_process_new(
 			query_drop_down_process->process->command_line,
 			query_drop_down_process->appaserver_error_filename
 				/* appaserver_error_filespecification */);
+
+#ifdef DEBUG_MODE
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: command_line=[%s]\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	query_drop_down_process->command_line );
+msg( (char *)0, message );
+}
+#endif
 
 	query_drop_down_process->delimited_list =
 		list_pipe_fetch(

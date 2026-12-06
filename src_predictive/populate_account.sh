@@ -18,11 +18,9 @@ then
 	exit 1
 fi
 
-#echo $0 $* 1>&2
-
-if [ "$#" -lt 3 ]
+if [ "$#" -ne 4 ]
 then
-	echo "Usage: $0 many_table related_column subclassification [element]" 1>&2
+	echo "Usage: $0 many_table related_column subclassification where" 1>&2
 	exit 1
 fi
 
@@ -30,11 +28,14 @@ many_table=$1
 related_column=$2
 subclassification="$3"
 
-if [ "$#" -eq 4 -a "$4" != "" -a "$4" != "element" ]
+if [	"$many_table" = "" -a		\
+	"$related_column" = "" -a	\
+	"$4" != "" -a			\
+	"$4" != "where" ]
 then
-	element="$4"
+	parameter_where="$4"
 else
-	element=""
+	parameter_where="1=1"
 fi
 
 # Select
@@ -96,25 +97,10 @@ elif [ "$many_table" = "specific_inventory" -a "$related_column" = "cost_of_good
 then
 	subclassification_where="account.subclassification = 'cost_of_goods_sold'"
 else
-	subclassification_where="1 = 1"
+	subclassification_where="1=1"
 fi
 
-if [ "$element" != "" ]
-then
-	subclassification_join="account.subclassification = subclassification.subclassification"
-
-	element_portion="subclassification.element = '$element'"
-
-	element_where="${subclassification_join} and ${element_portion}"
-
-	# Override from clause
-	# --------------------
-	from="account,subclassification"
-else
-	element_where="1 = 1"
-fi
-
-one2m_where="1 = 1"
+one2m_where="1=1"
 
 if [ "$many_table" = "feeder_account" ]
 then
@@ -167,7 +153,7 @@ then
 	one2m_where="account.subclassification like '%revenue%'"
 fi
 
-where="$one2m_where and $subclassification_where and $element_where"
+where="$one2m_where and $subclassification_where and $parameter_where"
 
 echo "select $select from $from where $where order by $order;"		|
 sql.e									|

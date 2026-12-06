@@ -10,6 +10,7 @@ constructor(
 	login_name,
 	role_name,
 	folder_name,
+	column_name,
 	primary_data,
 	option_array /* Sets [3] */ )
 {
@@ -20,8 +21,11 @@ constructor(
 			login_name,
 			role_name,
 			folder_name,
+			column_name,
 			primary_data,
 			"post_recall" /* destination_server */ );
+
+console.log( this.submit_url );
 
 	// Use a local variable.
 	// This doesn't work if the class variable is used.
@@ -62,6 +66,7 @@ function recall_load_ajax_submit_url(
 	login_name,
 	role_name,
 	folder_name,
+	column_name,
 	primary_data,
 	destination_server )
 {
@@ -72,6 +77,7 @@ function recall_load_ajax_submit_url(
 		'&' + login_name +
 		'&' + role_name +
 		'&' + folder_name +
+		'&' + column_name +
 		'&' + primary_data;
 
 	return url;

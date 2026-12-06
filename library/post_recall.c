@@ -22,6 +22,7 @@ POST_RECALL *post_recall_new(
 		char *login_name,
 		char *role_name,
 		char *folder_name,
+		char *column_name,
 		char *primary_data )
 {
 	POST_RECALL *post_recall;
@@ -31,6 +32,7 @@ POST_RECALL *post_recall_new(
 	||   !login_name
 	||   !role_name
 	||   !folder_name
+	||   !column_name
 	||   !primary_data )
 	{
 		fprintf(stderr,
@@ -59,24 +61,55 @@ POST_RECALL *post_recall_new(
 			APPASERVER_LOOKUP_STATE /* state1 */,
 			APPASERVER_UPDATE_STATE /* state2 */ );
 
-{
-char message[ 65536 ];
-snprintf(
-	message,
-	sizeof ( message ),
-	"%s/%s()/%d: folder_name=[%s]\n",
-	__FILE__,
-	__FUNCTION__,
-	__LINE__,
-	folder_name );
-msg( "timriley", message );
-}
+	post_recall->folder_attribute_fetch_primary_key_list =
+		folder_attribute_fetch_primary_key_list(
+			folder_name );
+
+	post_recall->relation_mto1_list =
+		relation_mto1_list(
+			folder_name,
+			post_recall->
+				folder_attribute_fetch_primary_key_list );
+
+	post_recall->relation_mto1_ajax_list =
+		relation_mto1_ajax_list(
+			post_recall->relation_mto1_list );
+
+	post_recall->relation_mto1_ajax =
+		relation_mto1_related_attribute_seek(
+			column_name /* related_attribute_name */,
+			post_recall->relation_mto1_ajax_list );
+
+	if ( !post_recall->relation_mto1_ajax )
+	{
+		post_recall->relation_mto1_ajax =
+			relation_mto1_related_attribute_seek(
+				"null" /* related_attribute_name */,
+				post_recall->relation_mto1_ajax_list );
+	}
+
+	if ( !post_recall->relation_mto1_ajax )
+	{
+		post_recall->return_string =
+			/* ------------------------- */
+			/* Returns heap memory or "" */
+			/* ------------------------- */
+			post_recall_return_string(
+				ATTRIBUTE_MULTI_KEY_DELIMITER,
+				WIDGET_DROP_DOWN_LABEL_DELIMITER,
+				WIDGET_DROP_DOWN_DASH_DELIMITER,
+				0 /* not no_initial_capital */,
+				(char *)0 /* post_recall_delimited_string */ );
+
+		return post_recall;
+	}
+
 	post_recall->folder =
 		/* -------------- */
 		/* Safely returns */
 		/* -------------- */
 		folder_fetch(
-			folder_name,
+			post_recall->relation_mto1_ajax->one_folder_name,
 			(LIST *)0 /* role_attribute_exclude_lookup_name_list */,
 			/* Sets folder_attribute_primary_list */
 			/* Sets folder_attribute_primary_key_list */
@@ -91,7 +124,6 @@ msg( "timriley", message );
 		/* -------------- */
 		post_recall_dictionary(
 			SQL_DELIMITER,
-			QUERY_RELATION_OPERATOR_PREFIX,
 			QUERY_EQUAL,
 			primary_data,
 			post_recall->
@@ -109,12 +141,13 @@ msg( "timriley", message );
 			(char *)0 /* role_name */,
 			(char *)0 /* state */,
 			(char *)0 /* many_folder_name */,
-			folder_name /* one_folder_name */,
+			post_recall->folder->folder_name /* one_folder_name */,
 			(char *)0 /* related_column */,
 			post_recall->folder->folder_attribute_list
 				/* one_folder_attribute_list */,
 			post_recall->folder->populate_drop_down_process_name,
-			(LIST *)0 /* relation_mto1_to_one */,
+			post_recall->relation_mto1_list
+				/* relation_mto1_to_one */,
 			post_recall->dictionary
 				/* drop_down_dictionary */,
 			(SECURITY_ENTITY *)0,
@@ -207,7 +240,6 @@ char *post_recall_return_string(
 
 DICTIONARY *post_recall_dictionary(
 		const char sql_delimiter,
-		const char *query_relation_operator_prefix,
 		const char *query_equal,
 		char *primary_data,
 		LIST *primary_key_list )
@@ -233,14 +265,20 @@ DICTIONARY *post_recall_dictionary(
 
 	if ( list_length( data_list ) != list_length( primary_key_list ) )
 	{
-		fprintf(stderr,
-	"ERROR in %s/%s()/%d: list_length(%s) != list_length(%s)\n",
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"list_length(%s) != list_length(%s)",
+			list_display( data_list ),
+			list_display( primary_key_list ) );
+
+		appaserver_error_stderr_exit(
 			__FILE__,
 			__FUNCTION__,
 			__LINE__,
-			list_display( data_list ),
-			list_display( primary_key_list ) );
-		exit( 1 );
+			message );
 	}
 
 	return
@@ -248,7 +286,10 @@ DICTIONARY *post_recall_dictionary(
 	/* Returns dictionary_small() */
 	/* -------------------------- */
 	attribute_query_dictionary(
-		query_relation_operator_prefix,
+		/* -------------------------------------------------- */
+		/* Drop-downs don't have this entry in the dictionary */
+		/* -------------------------------------------------- */
+		(char *)0 /* query_relation_operator_prefix */,
 		query_equal,
 		primary_key_list,
 		data_list );

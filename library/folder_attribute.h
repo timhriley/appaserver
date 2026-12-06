@@ -336,6 +336,14 @@ char *folder_attribute_sort_attribute_name(
 char *folder_attribute_list_display(
 		LIST *folder_attribute_list );
 
+/* Process */
+/* ------- */
+
+/* Returns static memory */
+/* --------------------- */
+char *folder_attribute_display(
+		FOLDER_ATTRIBUTE *folder_attring );
+
 /* Usage */
 /* ----- */
 LIST *folder_attribute_fetch_primary_key_list(

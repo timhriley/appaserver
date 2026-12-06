@@ -112,7 +112,7 @@ char *attribute_trim_number_characters(
 /* Returns dictionary_small() */
 /* -------------------------- */
 DICTIONARY *attribute_query_dictionary(
-		const char *query_relation_operator_prefix,
+		char *query_relation_operator_prefix,
 		const char *query_equal,
 		LIST *attribute_name_list,
 		LIST *attribute_data_list );
