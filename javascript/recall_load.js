@@ -18,6 +18,8 @@ constructor(
 	var result;
 	let cookie_string = document.cookie;
 
+console.log( cookie_string );
+
 	if ( !cookie_string.length ) return false;
 
 	this.cookie_load_raw_array =
@@ -63,6 +65,7 @@ constructor(
 				cookie_load_element.datum_unescape );
 
 			if ( !result
+			     // Skip processes
 			&&   folder_name.length )
 			{
 				this.recall_load_ajax =

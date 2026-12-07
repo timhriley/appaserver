@@ -32,12 +32,15 @@ constructor(
 					/* cookie_save_element_array */,
 				recall_equal_delimiter,
 				recall_block_delimiter );
+
 		this.cookie_save =
 			new cookie_save(
 				samesite_string,
 				secure_string,
 				save_element_string );
-	
+
+console.log( this.cookie_save.cookie_string );
+
 		document.cookie = this.cookie_save.cookie_string
 	}
 }

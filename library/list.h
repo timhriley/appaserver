@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef LIST_H
-#define LIST_H
+#pragma once
 
 #include <stdio.h>
 #include "boolean.h"
@@ -899,4 +898,3 @@ void list_display_stream(
 void list_system_string_list_execute(
 		LIST *system_string_list );
 
-#endif

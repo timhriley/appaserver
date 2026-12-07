@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef AJAX_H
-#define AJAX_H
+#pragma once
 
 #include <stdio.h>
 #include "list.h"
@@ -297,4 +296,3 @@ char *ajax_server_format_return_string(
 		char *data_string,
 		char *format_string );
 
-#endif

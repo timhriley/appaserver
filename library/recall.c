@@ -139,10 +139,17 @@ char *recall_save_cookie_key(
 	}
 	else
 	{
+/*		For an unknown reason, this doesn't work with process booleans.
 		string_strcpy(
 			cookie_key,
 			(char *)recall_process_cookie_key,
 			sizeof ( cookie_key ) );
+*/
+		snprintf(
+			cookie_key,
+			sizeof ( cookie_key ),
+			"<%s>",
+			recall_process_cookie_key );
 	}
 
 	return cookie_key;

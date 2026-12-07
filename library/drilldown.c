@@ -1659,7 +1659,7 @@ DICTIONARY *drilldown_query_dictionary(
 		/* Returns dictionary_small() */
 		/* -------------------------- */
 		attribute_query_dictionary(
-			query_relation_operator_prefix,
+			(char *)query_relation_operator_prefix,
 			query_equal,
 			key_list,
 			attribute_data_list ) );
@@ -1827,7 +1827,7 @@ DICTIONARY *drilldown_one_to_many_query_dictionary(
 	/* Returns dictionary_small() */
 	/* -------------------------- */
 	attribute_query_dictionary(
-		query_relation_operator_prefix,
+		(char *)query_relation_operator_prefix,
 		query_equal,
 		relation_foreign_key_list,
 		primary_attribute_data_list );
@@ -1879,7 +1879,7 @@ DICTIONARY *drilldown_many_to_one_query_dictionary(
 	/* Returns dictionary_small() */
 	/* -------------------------- */
 	attribute_query_dictionary(
-		query_relation_operator_prefix,
+		(char *)query_relation_operator_prefix,
 		query_equal,
 		one_folder_primary_key_list,
 		attribute_data_list );

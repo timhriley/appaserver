@@ -15,8 +15,6 @@
 
 int main( int argc, char **argv )
 {
-	char *unescape;
-	char buffer[ 1024 ];
 	char *application_name;
 	char *session_key;
 	char *login_name;
@@ -26,42 +24,21 @@ int main( int argc, char **argv )
 	char *primary_data;
 	POST_RECALL *post_recall;
 
-	if ( argc < 1 )
+	if ( argc != 8 )
 	{
 		fprintf(stderr,
-	"Usage: %s application&session&login&role&folder&column&primary_data\n",
+	"Usage: %s application session login role folder column primary_data\n",
 			argv[ 0 ] );
 		exit ( 1 );
 	}
 
-	unescape =
-		/* ------------------- */
-		/* Returns heap memory */
-		/* ------------------- */
-		security_sql_injection_unescape(
-			SECURITY_ESCAPE_CHARACTER_STRING,
-			argv[ 1 ] /* datum */ );
-
-	piece( buffer, '&', unescape, 0 );
-	application_name = strdup( buffer );
-
-	piece( buffer, '&', unescape, 1 );
-	session_key = strdup( buffer );
-
-	piece( buffer, '&', unescape, 2 );
-	login_name = strdup( buffer );
-
-	piece( buffer, '&', unescape, 3 );
-	role_name = strdup( buffer );
-
-	piece( buffer, '&', unescape, 4 );
-	folder_name = strdup( buffer );
-
-	piece( buffer, '&', unescape, 5 );
-	column_name = strdup( buffer );
-
-	piece( buffer, '&', unescape, 6 );
-	primary_data = strdup( buffer );
+	application_name = argv[ 1 ];
+	session_key = argv[ 2 ];
+	login_name = argv[ 3 ];
+	role_name = argv[ 4 ];
+	folder_name = argv[ 5 ];
+	column_name = argv[ 6 ];
+	primary_data = argv[ 7 ];
 
 	document_content_type_output();
 

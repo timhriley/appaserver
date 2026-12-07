@@ -212,54 +212,6 @@ char *form_verify_notepad_widths_javascript(
 	return strdup( javascript );
 }
 
-char *form_cookie_key(
-		char *form_name,
-		char *folder_name )
-{
-	static char key[ 128 ];
-
-	if ( !form_name || !folder_name )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: parameter is empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-	sprintf(key,
-		"<%s_%s>",
-		form_name,
-		folder_name );
-
-	return key;
-}
-
-char *form_cookie_multi_key(
-		char *form_name,
-		char *folder_name )
-{
-	static char key[ 128 ];
-
-	if ( !form_name || !folder_name )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: parameter is empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-	sprintf(key,
-		"<multi_%s_%s>",
-		form_name,
-		folder_name );
-
-	return key;
-}
-
 char *form_multi_select_all_javascript(
 		const char *appaserver_multi_original_prefix,
 		LIST *widget_container_list )

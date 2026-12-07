@@ -25,8 +25,6 @@ constructor(
 			primary_data,
 			"post_recall" /* destination_server */ );
 
-console.log( this.submit_url );
-
 	// Use a local variable.
 	// This doesn't work if the class variable is used.
 	let Request = new XMLHttpRequest();
@@ -73,12 +71,12 @@ function recall_load_ajax_submit_url(
 	let url =
 		destination_server +
 		'?' + application_name +
-		'&' + session_key +
-		'&' + login_name +
-		'&' + role_name +
-		'&' + folder_name +
-		'&' + column_name +
-		'&' + primary_data;
+		'+' + session_key +
+		'+' + login_name +
+		'+' + role_name +
+		'+' + folder_name +
+		'+' + column_name +
+		'+' + primary_data;
 
 	return url;
 }

@@ -84,24 +84,6 @@ char *form_next_reference_number(
 /* Usage */
 /* ----- */
 
-/* Returns static memory */
-/* --------------------- */
-char *form_cookie_key(
-		char *form_name,
-		char *folder_name );
-
-/* Usage */
-/* ----- */
-
-/* Returns static memory */
-/* --------------------- */
-char *form_cookie_multi_key(
-		char *form_name,
-		char *folder_name );
-
-/* Usage */
-/* ----- */
-
 /* Returns heap memory or null */
 /* --------------------------- */
 char *form_verify_notepad_widths_javascript(

@@ -234,13 +234,14 @@ char *ajax_client_list_javascript(
 		char *role_name,
 		LIST *ajax_client_list )
 {
-	char javascript[ STRING_128K ];
+	char javascript[ STRING_64K ];
 	char *ptr = javascript;
 	AJAX_CLIENT *ajax_client;
 	char *system_string;
 	SPOOL *spool;
 	LIST *list;
 	char *spool_line;
+	LIST *unique_list = list_new();
 
 	if ( !session_key
 	||   !login_name
@@ -262,6 +263,15 @@ char *ajax_client_list_javascript(
 	if ( list_rewind( ajax_client_list ) )
 	do {
 		ajax_client = list_get( ajax_client_list );
+
+		if ( list_string_boolean(
+			ajax_client->ajax_folder_name,
+			unique_list ) )
+		{
+			continue;
+		}
+
+		list_set( unique_list, ajax_client->ajax_folder_name );
 
 		system_string =
 			/* ------------------- */
@@ -320,6 +330,8 @@ char *ajax_client_list_javascript(
 		if ( list ) list_free( list );
 
 	} while ( list_next( ajax_client_list ) );
+
+	list_free_container( unique_list );
 
 	if ( !*javascript )
 		return NULL;
