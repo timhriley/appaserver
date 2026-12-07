@@ -491,28 +491,17 @@ char *document_body_onload_javascript_string(
 		char *apply_javascript,
 		char *post_change_javascript )
 {
-	char *replace;
 	char onload_javascript_string[ STRING_64K ];
 
 	if ( !apply_javascript && !post_change_javascript ) return NULL;
 	if ( !apply_javascript ) return post_change_javascript;
 	if ( !post_change_javascript ) return apply_javascript;
 
-	replace =
-		/* ---------------------------------- */
-		/* Returns static memory[4K] or null  */
-		/* Make sure it ends with a semicolon */
-		/* ---------------------------------- */
-		javascript_replace(
-			apply_javascript /* post_change_javascript */,
-			(char *)0 /* state */,
-			0 /* row_number */ );
-
 	snprintf(
 		onload_javascript_string,
 		sizeof ( onload_javascript_string ),
 		"%s%s",
-		replace,
+		apply_javascript,
 		post_change_javascript );
 
 	return strdup( onload_javascript_string );
