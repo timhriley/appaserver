@@ -191,19 +191,18 @@ PROMPT_PROCESS_NOT_DRILLTHRU *prompt_process_not_drillthru_new(
 			application_name,
 			javascript_filename_list );
 
-	prompt_process_not_drillthru->onload_javascript_string =
-		/* --------------------------- */
-		/* Returns heap memory or null */
-		/* --------------------------- */
-		document_body_set_onload_javascript_string(
-			prompt_process_not_drillthru->
-				form_prompt_process->
-		       		recall_load->
-				javascript
-				/* javascript_string */,
-			prompt_process_not_drillthru->
-				post_change_javascript
-				/* append_javascript_string */ );
+	prompt_process_not_drillthru->
+		document_body_onload_javascript_string =
+			/* --------------------------- */
+			/* Returns heap memory or null */
+			/* --------------------------- */
+			document_body_onload_javascript_string(
+				prompt_process_not_drillthru->
+					form_prompt_process->
+		       			recall_load->
+					apply_javascript,
+				prompt_process_not_drillthru->
+					post_change_javascript );
 
 	prompt_process_not_drillthru->document =
 		/* -------------- */
@@ -221,7 +220,7 @@ PROMPT_PROCESS_NOT_DRILLTHRU *prompt_process_not_drillthru_new(
 			prompt_process_not_drillthru->
 				prompt_process_notepad,
 			prompt_process_not_drillthru->
-				onload_javascript_string,
+				document_body_onload_javascript_string,
 			(menu) ? menu->html : (char *)0,
 			prompt_process_not_drillthru->
 				document_head_menu_setup_string,
@@ -389,19 +388,18 @@ PROMPT_PROCESS_IS_DRILLTHRU *
 			application_name,
 			javascript_filename_list );
 
-	prompt_process_is_drillthru->onload_javascript_string =
-		/* --------------------------- */
-		/* Returns heap memory or null */
-		/* --------------------------- */
-		document_body_set_onload_javascript_string(
-			prompt_process_is_drillthru->
-				form_prompt_process->
-		       		recall_load->
-				javascript
-				/* javascript_string */,
-			prompt_process_is_drillthru->
-				post_change_javascript
-				/* append_javascript_string */ );
+	prompt_process_is_drillthru->
+		document_body_onload_javascript_string =
+			/* --------------------------- */
+			/* Returns heap memory or null */
+			/* --------------------------- */
+			document_body_onload_javascript_string(
+				prompt_process_is_drillthru->
+					form_prompt_process->
+		       			recall_load->
+					apply_javascript,
+				prompt_process_is_drillthru->
+					post_change_javascript );
 
 	prompt_process_is_drillthru->document =
 		/* -------------- */
@@ -417,7 +415,8 @@ PROMPT_PROCESS_IS_DRILLTHRU *
 			(char *)0 /* sub_title_string */,
 			(char *)0 /* sub_sub_title_string */,
 			prompt_process_is_drillthru->prompt_process_notepad,
-			prompt_process_is_drillthru->onload_javascript_string,
+			prompt_process_is_drillthru->
+				document_body_onload_javascript_string,
 			(menu) ? menu->html : (char *)0,
 			prompt_process_is_drillthru->
 				document_head_menu_setup_string,

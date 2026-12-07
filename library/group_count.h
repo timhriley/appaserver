@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* --------------------------------------------------------------------	*/
 
-#ifndef GROUP_COUNT_H
-#define GROUP_COUNT_H
+#pragma once
 
 #define GROUP_COUNT_EXECUTABLE		"output_group"
 
@@ -112,7 +111,7 @@ char *group_relation_html_table_system_string(
 
 /* Returns static memory */
 /* --------------------- */
-char *group_relation_piece_commas_double_string(
+char *group_relation_commas_double_system_string(
 		const char sql_delimiter,
 		int folder_attribute_float_name_list_length );
 
@@ -269,5 +268,3 @@ unsigned long group_count_row_count(
 void group_count_output(
 		char *application_name,
 		GROUP_COUNT *group_count );
-
-#endif

@@ -49,7 +49,7 @@ DOCUMENT *document_new(
 		char *sub_title_string,
 		char *sub_sub_title_string,
 		char *notepad,
-		char *onload_javascript_string,
+		char *document_body_onload_javascript_string,
 		char *menu_html,
 		char *menu_setup_string,
 		char *calendar_setup_string,
@@ -110,7 +110,7 @@ DOCUMENT *document_new(
 			sub_title_string,
 			sub_sub_title_string,
 			notepad,
-			onload_javascript_string );
+			document_body_onload_javascript_string );
 
 	return document;
 }
@@ -325,7 +325,7 @@ DOCUMENT_BODY *document_body_new(
 		char *sub_title_string,
 		char *sub_sub_title_string,
 		char *notepad,
-		char *onload_javascript_string )
+		char *document_body_onload_javascript_string )
 {
 	DOCUMENT_BODY *document_body = document_body_calloc();
 
@@ -350,7 +350,7 @@ DOCUMENT_BODY *document_body_new(
 		/* ------------------- */
 		document_body_onload_open_tag(
 			JAVASCRIPT_WAIT_OVER,
-			onload_javascript_string,
+			document_body_onload_javascript_string,
 			document_body->menu_onload_string );
 
 	if ( notepad )
@@ -382,7 +382,7 @@ DOCUMENT_BODY *document_body_new(
 
 char *document_body_onload_open_tag(
 		const char *javascript_wait_over,
-		char *onload_javascript_string,
+		char *document_body_onload_javascript_string,
 		char *menu_onload_string )
 {
 	char tag[ 4096 ];
@@ -405,12 +405,12 @@ char *document_body_onload_open_tag(
 			menu_onload_string );
 	}
 
-	if ( onload_javascript_string )
+	if ( document_body_onload_javascript_string )
 	{
 		ptr += sprintf(
 			ptr,
 			"%s",
-			onload_javascript_string );
+			document_body_onload_javascript_string );
 	}
 
 	ptr += sprintf( ptr, "\">" );
@@ -487,20 +487,33 @@ char *document_body_html(
 	return strdup( html );
 }
 
-char *document_body_set_onload_javascript_string(
-		char *javascript_string,
-		char *append_javascript_string )
+char *document_body_onload_javascript_string(
+		char *apply_javascript,
+		char *post_change_javascript )
 {
+	char *replace;
 	char onload_javascript_string[ STRING_64K ];
 
-	if ( !javascript_string && !append_javascript_string ) return NULL;
-	if ( !javascript_string ) return append_javascript_string;
-	if ( !append_javascript_string ) return javascript_string;
+	if ( !apply_javascript && !post_change_javascript ) return NULL;
+	if ( !apply_javascript ) return post_change_javascript;
+	if ( !post_change_javascript ) return apply_javascript;
 
-	sprintf(onload_javascript_string,
-		"%s && %s",
-		javascript_string,
-		append_javascript_string );
+	replace =
+		/* ---------------------------------- */
+		/* Returns static memory[4K] or null  */
+		/* Make sure it ends with a semicolon */
+		/* ---------------------------------- */
+		javascript_replace(
+			apply_javascript /* post_change_javascript */,
+			(char *)0 /* state */,
+			0 /* row_number */ );
+
+	snprintf(
+		onload_javascript_string,
+		sizeof ( onload_javascript_string ),
+		"%s%s",
+		replace,
+		post_change_javascript );
 
 	return strdup( onload_javascript_string );
 }

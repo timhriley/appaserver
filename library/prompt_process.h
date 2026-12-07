@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef PROMPT_PROCESS_H
-#define PROMPT_PROCESS_H
+#pragma once
 
 #include "boolean.h"
 #include "list.h"
@@ -40,7 +39,7 @@ typedef struct
 	FORM_PROMPT_PROCESS *form_prompt_process;
 	char *title_string;
 	char *javascript_include_string;
-	char *onload_javascript_string;
+	char *document_body_onload_javascript_string;
 	DOCUMENT *document;
 	char *document_form_html;
 } PROMPT_PROCESS_NOT_DRILLTHRU;
@@ -79,7 +78,7 @@ typedef struct
 	FORM_PROMPT_PROCESS *form_prompt_process;
 	char *title_string;
 	char *javascript_include_string;
-	char *onload_javascript_string;
+	char *document_body_onload_javascript_string;
 	DOCUMENT *document;
 	char *document_form_html;
 } PROMPT_PROCESS_IS_DRILLTHRU;
@@ -181,4 +180,3 @@ char *prompt_process_output_system_string(
 		boolean is_drillthru,
 		char *appaserver_error_filename );
 
-#endif

@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef DOCUMENT_H
-#define DOCUMENT_H
+#pragma once
 
 #include "list.h"
 #include "boolean.h"
@@ -125,7 +124,7 @@ DOCUMENT_BODY *document_body_new(
 		char *sub_title_string,
 		char *sub_sub_title_string,
 		char *notepad,
-		char *onload_javascript_string );
+		char *document_body_onload_javascript_string );
 
 /* Process */
 /* ------- */
@@ -168,17 +167,17 @@ char *document_body_notepad_html(
 /* ------------------- */
 char *document_body_onload_open_tag(
 		const char *javascript_wait_over,
-		char *onload_javascript_string,
+		char *document_body_onload_javascript_string,
 		char *menu_onload_string );
 
 /* Usage */
 /* ----- */
 
-/* Returns javascript_string, append_javascript_string, heap memory or null */
-/* ------------------------------------------------------------------------ */
-char *document_body_set_onload_javascript_string(
-		char *javascript_string,
-		char *append_javascript_string );
+/* Returns parameter, heap memory, or null */
+/* --------------------------------------- */
+char *document_body_onload_javascript_string(
+		char *recall_load_apply_javascript,
+		char *post_change_javascript );
 
 /* Usage */
 /* ----- */
@@ -218,7 +217,7 @@ DOCUMENT *document_new(
 		char *subtitle_string,
 		char *sub_sub_title_string,
 		char *notepad,
-		char *onload_javascript_string,
+		char *document_body_onload_javascript_string,
 		char *menu_html,
 		char *document_head_menu_setup_string,
 		char *document_head_calendar_setup_string,
@@ -352,4 +351,3 @@ double document_capacity(
 		const int max_strlen,
 		int strlen_html );
 
-#endif

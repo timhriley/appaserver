@@ -295,7 +295,7 @@ char *group_relation_html_table_system_string(
 		LIST *foreign_key_list,
 		char *group_relation_title )
 {
-	char *piece_commas_double_string;
+	char *commas_double_system_string;
 	char system_string[ 1024 ];
 	char *html_heading_string;
 	char *html_justify_string;
@@ -314,11 +314,11 @@ char *group_relation_html_table_system_string(
 			message );
 	}
 
-	piece_commas_double_string =
+	commas_double_system_string =
 		/* --------------------- */
 		/* Returns static memory */
 		/* --------------------- */
-		group_relation_piece_commas_double_string(
+		group_relation_commas_double_system_string(
 			sql_delimiter,
 			list_length( folder_attribute_float_name_list )
 				/* folder_attribute_float_name_list_length */ );
@@ -353,7 +353,7 @@ char *group_relation_html_table_system_string(
 		html_table_queue_top_bottom,
 		sql_delimiter,
 		sql_delimiter,
-		piece_commas_double_string,
+		commas_double_system_string,
 		group_relation_title,
 		html_heading_string,
 		sql_delimiter,
@@ -362,45 +362,34 @@ char *group_relation_html_table_system_string(
 	return strdup( system_string );
 }
 
-char *group_relation_piece_commas_double_string(
+char *group_relation_commas_double_system_string(
 		const char sql_delimiter,
 		int name_list_length )
 {
-	static char string[ 128 ];
-	char *ptr = string;
+	static char system_string[ 128 ];
+	char *ptr = system_string;
 	int offset = 3;
 
-	if ( !name_list_length )
+	strcpy( system_string, "cat" );
+
+	if ( name_list_length )
 	{
-		char message[ 1024 ];
+		/* First one is percent that gets two decimal places. */
+		/* -------------------------------------------------- */
+		ptr += sprintf( ptr, "piece_commas_double.e 2" );
 
-		snprintf(
-			message,
-			sizeof ( message ),
-			"name_list_length is zero." );
+		while ( name_list_length-- )
+		{
+			/* Each float name displays sum,average */
+			/* ------------------------------------ */
+			ptr += sprintf( ptr, ",%d,%d", offset, offset + 1 );
+			offset += 2;
+		}
 
-		appaserver_error_stderr_exit(
-			__FILE__,
-			__FUNCTION__,
-			__LINE__,
-			message );
+		ptr += sprintf( ptr, " 2 '%c'", sql_delimiter );
 	}
 
-	/* First one is percent that gets two decimal places. */
-	/* -------------------------------------------------- */
-	ptr += sprintf( ptr, "piece_commas_double.e 2" );
-
-	while ( name_list_length-- )
-	{
-		/* Each float name displays sum,average */
-		/* ------------------------------------ */
-		ptr += sprintf( ptr, ",%d,%d", offset, offset + 1 );
-		offset += 2;
-	}
-
-	ptr += sprintf( ptr, " 2 '%c'", sql_delimiter );
-
-	return string;
+	return system_string;
 }
 
 char *group_relation_html_heading_string(

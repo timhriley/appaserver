@@ -39,8 +39,6 @@ constructor(
 				secure_string,
 				save_element_string );
 
-console.log( this.cookie_save.cookie_string );
-
 		document.cookie = this.cookie_save.cookie_string
 	}
 }

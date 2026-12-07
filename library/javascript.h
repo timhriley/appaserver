@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef JAVASCRIPT_H
-#define JAVASCRIPT_H
+#pragma once
 
 #define JAVASCRIPT_PROMPT_ROW_NUMBER	0
 #define JAVASCRIPT_ONLOAD_ROW_NUMBER	-1
@@ -101,8 +100,8 @@ char *javascript_include_string(
 /* Usage */
 /* ----- */
 
-/* Returns static memory of 4K or null */
-/* ----------------------------------- */
+/* Returns static memory[4K] or null */
+/* --------------------------------- */
 char *javascript_replace(
 		char *post_change_javascript,
 		char *state,
@@ -150,4 +149,3 @@ char *javascript_open_tag(
 char *javascript_close_tag(
 		void );
 
-#endif
