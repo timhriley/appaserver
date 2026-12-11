@@ -206,7 +206,7 @@ char *form_verify_notepad_widths_javascript(
 
 	ptr += sprintf(
 		ptr,
-		"','%s')",
+		"','%s');",
 		form_name );
 
 	return strdup( javascript );
