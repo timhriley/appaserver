@@ -132,7 +132,6 @@ all: 	insert_statement.e						\
 	group.e								\
 	add_line.e							\
 	update_statement.e						\
-	label.e								\
 	group_sum.e							\
 	group_trim.e							\
 	ufw_whitelist.e							\
