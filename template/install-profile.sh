@@ -96,6 +96,6 @@ append_etc_profile $appaserver_home $document_root
 echo "Next:"
 echo "$ . /etc/profile"
 echo "Then:"
-echo "$ sudo ./install-filesystem.sh execute|noexecute"
+echo "$ sudo ./install-filesystem.sh noexecute|execute"
 
 exit 0

@@ -245,6 +245,6 @@ protect_file $apache_user $group /etc appaserver.config
 open_appaserver $APPASERVER_HOME
 
 echo "Next:"
-echo "$ sudo ./install-apache.sh execute|noexecute"
+echo "$ sudo ./install-apache.sh noexecute|execute"
 
 exit 0

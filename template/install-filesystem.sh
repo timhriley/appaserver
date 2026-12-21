@@ -226,6 +226,6 @@ copy_document_root_template $document_root
 copy_menu
 
 echo "Next:"
-echo "$ sudo ./install-protect.sh execute|noexecute"
+echo "$ sudo ./install-protect.sh noexecute|execute"
 
 exit 0

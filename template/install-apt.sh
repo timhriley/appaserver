@@ -44,9 +44,9 @@ sudo apt -y install php
 sudo apt -y install libapache2-mod-php
 sudo apt -y install php-mysql
 sudo apt -y install inotify-tools
-sudo apt -y install imagemagick-6.q16
+sudo apt -y install imagemagick
 
 echo "Next:"
-echo "$ sudo ./install-profile.sh execute|noexecute"
+echo "$ sudo ./install-profile.sh noexecute|execute"
 
 exit 0

@@ -1154,7 +1154,10 @@ boolean list_item_boolean( LIST *list, char *item, int (*compare_fn)() )
 		return 0;
 }
 
-int list_item_offset( LIST *list, char *item, int (*compare_fn)() )
+int list_item_offset(
+		LIST *list,
+		char *item,
+		int (*compare_fn)( void *, void * ) )
 {
 	int offset = 0;
         struct LINKTYPE *save_ptr;
@@ -1604,7 +1607,7 @@ boolean list_set_order(
 boolean list_add_pointer_in_order(
 		LIST *list, 
 		void *this_item, 
-		int (*compare_fn)() )
+		int (*compare_fn)( void *, void * ) )
 {
         struct LINKTYPE *newlink = create_node();
 
@@ -1645,88 +1648,6 @@ boolean list_add_pointer_in_order(
         /* -------------------------------------------------- */
         list_set( list, this_item );
 
-        return 1;
-}
-
-/* To retire */
-/* --------- */
-int list_add_in_order(
-		LIST *list, 
-		void *this_item, 
-		int num_bytes, 
-		int (*compare_fn)() )
-{
-	return add_in_order( list, this_item, num_bytes, compare_fn );
-}
-
-/* To retire */
-/* --------- */
-/* --------------------------------------------------------- */
-/* Add a new link containing this item to the list in order  */
-/* The current pointer is uneffected.                        */
-/* --------------------------------------------------------- */
-int add_in_order(
-		LIST *list, 
-		void *this_item, 
-		int num_bytes,
-		int (*compare_fn)() )
-{
-        /* Create the new link */
-        /* ------------------- */
-	struct LINKTYPE *newlink = create_node();
-
-        if ( !newlink )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: create_node() returned empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-        newlink->item = malloc( num_bytes );
-
-        if ( !newlink->item )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: malloc() returned empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-        moveitem(newlink->item,this_item,num_bytes);
-        newlink->num_bytes = num_bytes;
-
-        /* If list is empty then just add the item */
-        /* --------------------------------------- */
-        if (!go_head(list)){
-                add_item(list,this_item,num_bytes,ADD_HEAD);
-                return 1;
-        }
-        else
-                /* Find where the item needs to go */
-                /* ------------------------------- */
-                do {
-                        if ((*compare_fn) ( list->current->item, 
-					 this_item) >= 0 )
-			{
-                                /* Add someplace in the middle */
-                                /* --------------------------- */
-                                list->current->previous->next = newlink;
-                                newlink->previous = list->current->previous;
-                                newlink->next = list->current;
-                                list->current->previous = newlink;
-                                list->num_in_list++;
-                                return 1;
-                        }
-                } while (next_item(list));
-
-        /* If at the end of the list then just add to the tail */
-        /* -------------------------------------------------- */
-        add_item(list,this_item,num_bytes,ADD_TAIL);
         return 1;
 }
 

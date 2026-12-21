@@ -69,7 +69,7 @@ E) Tell Appaserver the MySQL password:
 ------------------------------------
 F) Create Appaserver user for MySQL:
 ------------------------------------
-$ head -4 appaserver.config # to display the password
+$ head -4 /etc/appaserver.config # to display the password
 $ sudo mysql -s
 
 mysql> create user 'appaserver'@'localhost' identified with caching_sha2_password by 'mysqlPassword';
@@ -84,12 +84,12 @@ mysql> exit
 G) Run the Appaserver scripts:
 ------------------------------
 1) cd /var/appaserver/template
-2) $ ./install-apt.sh execute|noexecute
-3) $ sudo ./install-profile.sh execute|noexecute
+2) $ ./install-apt.sh noexecute|execute
+3) $ sudo ./install-profile.sh noexecute|execute
 4) $ . /etc/profile
-5) $ sudo ./install-filesystem.sh execute|noexecute
-6) $ sudo ./install-protect.sh execute|noexecute
-7) $ sudo ./install-apache.sh execute|noexecute
+5) $ sudo ./install-filesystem.sh noexecute|execute
+6) $ sudo ./install-protect.sh noexecute|execute
+7) $ sudo ./install-apache.sh noexecute|execute
 
 ----------------------
 H) Compile Appaserver:
@@ -110,7 +110,7 @@ vi> export APPASERVER_LINK_FLAGS=-s
 I) Install template database:
 -----------------------------
 1) $ . set-database template
-2) $ template/install-template-database.sh execute|noexecute
+2) $ template/install-template-database.sh noexecute|execute
 3) $ appaserver-upgrade
 
 ------------------------------

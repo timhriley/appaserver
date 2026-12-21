@@ -122,7 +122,7 @@ boolean list_item_boolean(
 int list_item_offset(
 		LIST *list,
 		char *item,
-		int (*compare_fn)() );
+		int (*compare_fn)( void *, void * ) );
 
 void *list_match_seek(
 		LIST *list,
@@ -554,26 +554,14 @@ void list_add_string(
 		LIST *list,
 		char *string );
 
-int list_add_in_order(
-		LIST *list, 
-		void *this_item, 
-		int num_bytes, 
-		int (*compare_fn)() );
-
 boolean list_add_pointer_in_order(
 		LIST *list, 
 		void *this_item, 
-		int (*compare_fn)() );
+		int (*compare_fn)( void *, void * ) );
 
 boolean list_set_order(
 		LIST *list /* in/out */,
 		void *this_item, 
-		int (*compare_fn)() );
-
-int add_in_order(
-		LIST *list, 
-		void *this_item, 
-		int num_bytes,
 		int (*compare_fn)() );
 
 void list_double_forward(
