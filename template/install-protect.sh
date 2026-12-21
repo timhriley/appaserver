@@ -196,49 +196,48 @@ fi
 . $profile_file
 
 apache_user="www-data"
-apache_group="www-data"
-group="appaserver"
+appaserver_group="appaserver"
 
 if [ "$execute" != "execute" ]
 then
-	integrity_check $apache_user $group
+	integrity_check $apache_user $appaserver_group
 	less $0
 	exit 0
 fi
 
-integrity_check $apache_user $group
+integrity_check $apache_user $appaserver_group
 
-protect_cgi_home $apache_user $group
+protect_cgi_home $apache_user $appaserver_group
 
 protect_menu
 
-protect_directory $apache_user $group $appaserver_log
+protect_directory $apache_user $appaserver_group $appaserver_log
 open_directory_read $appaserver_log
-protect_file $apache_user $group $appaserver_log appaserver_template.err
+protect_file $apache_user $appaserver_group $appaserver_log appaserver_template.err
 
-protect_directory $apache_user $group $appaserver_data
+protect_directory $apache_user $appaserver_group $appaserver_data
 open_directory_read $appaserver_data
-protect_directory $apache_user $group $appaserver_data/template
+protect_directory $apache_user $appaserver_group $appaserver_data/template
 
-protect_directory $apache_user $group $appaserver_upload
+protect_directory $apache_user $appaserver_group $appaserver_upload
 open_directory_read $appaserver_upload
-protect_directory $apache_user $group $appaserver_upload/template
+protect_directory $apache_user $appaserver_group $appaserver_upload/template
 
 protect_directory $apache_user $apache_user $appaserver_backup
 protect_directory $apache_user $apache_user $appaserver_backup/template
 protect_file $apache_user $apache_user $appaserver_backup mysqldump_template.config
 
-protect_directory $apache_user $group $document_root
-protect_directory $apache_user $group $document_root/appaserver
-protect_directory $apache_user $group $document_root/appaserver/template
-protect_file $apache_user $group $document_root/appaserver/template index.php
-protect_file $apache_user $group $document_root/appaserver/template style.css
+protect_directory $apache_user $appaserver_group $document_root
+protect_directory $apache_user $appaserver_group $document_root/appaserver
+protect_directory $apache_user $appaserver_group $document_root/appaserver/template
+protect_file $apache_user $appaserver_group $document_root/appaserver/template index.php
+protect_file $apache_user $appaserver_group $document_root/appaserver/template style.css
 open_directory_read $document_root
 open_directory_execute $document_root
 open_directory_read $document_root/appaserver
 open_directory_execute $document_root/appaserver
 
-protect_file $apache_user $group /etc appaserver.config
+protect_file $apache_user $appaserver_group /etc appaserver.config
 
 # Anyone can read or execute all of Appaserver
 # --------------------------------------------

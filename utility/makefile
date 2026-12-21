@@ -1053,15 +1053,6 @@ date_subtract.e: date_subtract.c
 		${APPASERVER_LIBRARY}					\
 		-o date_subtract.e
 
-label.e: label.c							\
-	${LIBRARY}/name_arg.o
-	$(CC)    ${CFLAGS} -I${LIBRARY} 				\
-		${APPASERVER_ERROR_FILE_FLAG}				\
-		label.c 						\
-		${APPASERVER_LIBRARY}					\
-		${LIBRARY}/name_arg.o 					\
-		-o label.e
-
 add_line.e: add_line.c							\
 	${LIBRARY}/name_arg.o
 	$(CC)    ${CFLAGS} -I${LIBRARY} 				\
