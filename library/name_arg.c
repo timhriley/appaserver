@@ -34,7 +34,10 @@ void add_possible_value( NAME_ARG *arg, int ticket, char *value )
 
 void add_valid_value( NAME_ARG *arg, int ticket, char *value )
 {
-        struct valid_option *find_ticket(), *v_option = find_ticket(arg,ticket);
+        struct valid_option *find_ticket( NAME_ARG *, int );
+	struct valid_option *v_option;
+       
+	v_option = find_ticket( arg, ticket );
 
         if (v_option)
         {
@@ -82,10 +85,12 @@ int add_valid_option( NAME_ARG *arg, char *option )
 
 }
 
-
 void set_default_value( NAME_ARG *arg, int ticket, char *default_value )
 {
-        struct valid_option *find_ticket(), *v_option = find_ticket(arg,ticket);
+        struct valid_option *find_ticket( NAME_ARG *, int );
+	struct valid_option *v_option;
+       
+	v_option = find_ticket(arg,ticket);
 
         if (v_option)
                 v_option->default_value = default_value;
@@ -98,7 +103,8 @@ void set_default_value( NAME_ARG *arg, int ticket, char *default_value )
 char *fetch_arg( NAME_ARG *arg, char *option )
 {
         struct command_line_args *this_arg;
-        struct valid_option *v_option, *find_option();
+	struct valid_option *find_option( NAME_ARG *, char * );
+        struct valid_option *v_option;
 
         if ( list_rewind( arg->command_list_arg ) )
         do {
@@ -212,7 +218,8 @@ void ins_arg( NAME_ARG *arg, char *this_arg )
 /* --------------------------------- */
 {
         struct command_line_args new_arg;
-        struct valid_option *v_option, *find_option();
+        struct valid_option *find_option( NAME_ARG *, char * );
+        struct valid_option *v_option;
         char *v_value;
         int str_len;
         int ok_add;
@@ -307,7 +314,8 @@ struct valid_option *find_option( NAME_ARG *arg, char *option )
 
 void exit_usage( NAME_ARG *arg )
 {
-        struct valid_option *find_ticket(), *v_option;
+        struct valid_option *find_ticket( NAME_ARG *, int );
+        struct valid_option *v_option;
         char *v_value;
         int ticket = 0;
 

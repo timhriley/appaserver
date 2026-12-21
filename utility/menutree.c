@@ -24,7 +24,7 @@
 static struct
 {
 	char *fn_name;
-	int (*fn)();
+	int (*fn)( NODE *, char * );
 } fn_array[] = {{"executable",			executable},
 		{"list_values",			list_values},
 		{"confirm",			confirm},
@@ -249,7 +249,6 @@ int menu_tree_load_recursive( MENU_TREE *m, FILE *infile, NODE *root )
 
 	return 1;
 }
-
 
 int set_other_node_info( NODE *node_ptr, char *process_string )
 {

@@ -4,7 +4,7 @@
 CC=gcc
 #WARN=-Wstrict-prototypes -Wmissing-prototypes -Wmissing-declarations
 #WARN=-Wall -Wextra -Wtype-limits ${APPASERVER_UNUSED_PARAMETER_FLAG}
-WARN=-Wall -Wextra -Wunused-parameter -Wno-incompatible-pointer-types
+WARN=-Wall -Wextra -Wunused-parameter -Wno-incompatible-pointer-types -Wno-shift-negative-value -Wno-infinite-recursion -Wno-format-truncation -Wno-format-overflow
 #CFLAGS=-g
 #CFLAGS=-O3 -s -Wall -W
 CFLAGS=-O3 -s ${WARN}

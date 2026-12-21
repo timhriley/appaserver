@@ -912,7 +912,6 @@ MERGE_PURGE_PROCESS *merge_purge_process_new(
 
 	if ( !merge_purge_process->merge_purge_update )
 	{
-		free( merge_purge_process );
 		return merge_purge_process;
 	}
 

@@ -2096,7 +2096,7 @@ char *update_changed_set_string(
 		char *datatype_name,
 		char *post_datum )
 {
-	char *format_string;
+	char *format_string = {0};
 	char set_string[ STRING_64K ];
 
 	if ( !attribute_name

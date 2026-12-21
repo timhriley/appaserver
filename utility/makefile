@@ -4,7 +4,7 @@
 CC=gcc
 #WARN=-Wstrict-prototypes -Wmissing-prototypes -Wmissing-declarations
 #WARN=-Wall -Wextra -Wtype-limits
-WARN=-Wall -Wextra -Wunused-parameter -Wno-incompatible-pointer-types
+WARN=-Wall -Wextra -Wunused-parameter -Wno-incompatible-pointer-types -Wno-shift-negative-value -Wno-infinite-recursion -Wno-format-truncation -Wno-format-overflow
 #CFLAGS=-g
 CFLAGS=-O3 -s ${WARN}
 
@@ -187,7 +187,6 @@ all: 	insert_statement.e						\
 	remove_cr.e 							\
 	append_escaped_backslash_cr.e					\
 	joinfiles.e							\
-	count_alpha.e							\
 	isolate_line.e							\
 	delete_statement.e						\
 	remove_duplicate_rows.e						\
@@ -653,13 +652,6 @@ joinfiles.e: joinfiles.c
 		joinfiles.c 						\
 		${APPASERVER_LIBRARY}					\
 		-o joinfiles.e
-
-count_alpha.e: count_alpha.c
-	$(CC)    ${CFLAGS} -I${LIBRARY} 				\
-		${APPASERVER_ERROR_FILE_FLAG}				\
-		count_alpha.c 						\
-		${APPASERVER_LIBRARY}					\
-		-o count_alpha.e
 
 column2pipe.e: column2pipe.c
 	$(CC)    ${CFLAGS} -I${LIBRARY} 				\

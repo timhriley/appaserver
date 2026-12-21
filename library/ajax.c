@@ -1060,7 +1060,7 @@ char *ajax_server_format_return_string(
 		char *data_string,
 		char *format_string )
 {
-	char format_return_string[ STRING_64K ];
+	char format_return_string[ STRING_66K ];
 
 	if ( !data_string
 	||   !format_string )
@@ -1082,13 +1082,13 @@ char *ajax_server_format_return_string(
 
 	if (	strlen( data_string ) +
 		strlen( format_string ) +
-		1 >= STRING_64K )
+		1 >= STRING_66K )
 	{
 		char message[ 128 ];
 
 		sprintf(message,
 			STRING_OVERFLOW_TEMPLATE,
-			STRING_64K );
+			STRING_66K );
 
 		fprintf(stderr,
 			"ERROR in %s/%s()/%d: %s\n",
@@ -1101,7 +1101,9 @@ char *ajax_server_format_return_string(
 		exit( 1 );
 	}
 
-	sprintf(format_return_string,
+	snprintf(
+		format_return_string,
+		sizeof ( format_return_string ),
 		"%s%c%s",
 		data_string,
 		ajax_server_format_delimiter,

@@ -5,8 +5,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* ---------------------------------------------------------------	*/
 
-#ifndef MENU_TREE_H
-#define MENU_TREE_H
+#pragma once
 
 #include "list.h"
 #include "stack.h"
@@ -48,13 +47,13 @@ typedef struct
 
 /* Function prototypes */
 /* ------------------- */
-int executable();
-int list_values();
-int confirm();
-int directory();
-int prompt();
-int text();
-int save();
+int executable( NODE *, char * );
+int list_values( NODE *, char * );
+int confirm( NODE *, char * );
+int directory( NODE *, char * );
+int prompt( NODE *, char * );
+int text( NODE *, char * );
+int save( NODE *, char * );
 
 /* Operations */
 /* ---------- */
@@ -85,4 +84,3 @@ int change_the_directory( NODE *n );
 int menu_tree_load( MENU_TREE *m, char *filename );
 void interact( MENU_TREE *m );
 
-#endif

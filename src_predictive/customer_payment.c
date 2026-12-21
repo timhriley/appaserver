@@ -254,7 +254,6 @@ CUSTOMER_PAYMENT *customer_payment_fetch(
 
 	free( system_string );
 	customer_payment = customer_payment_parse( input );
-	free( input );
 
 	if ( !customer_payment )
 	{
@@ -273,6 +272,7 @@ CUSTOMER_PAYMENT *customer_payment_fetch(
 			message );
 	}
 
+	free( input );
 	return customer_payment;
 }
 

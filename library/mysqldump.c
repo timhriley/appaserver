@@ -1982,7 +1982,7 @@ char *mysqldump_this_run_filename(
 		char *mysqldump_input_date_yyyymmdd,
 		char *mysqldump_input_son )
 {
-	static char filename[ 128 ];
+	static char filename[ 256 ];
 
 	if ( !mysqldump_input_date_yyyymmdd
 	||   !mysqldump_input_son )

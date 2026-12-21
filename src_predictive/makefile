@@ -2,7 +2,7 @@
 # ----------------------------------------
 
 CC=gcc
-WARN=-Wall -Wextra -Wunused-parameter -Wno-incompatible-pointer-types
+WARN=-Wall -Wextra -Wunused-parameter -Wno-incompatible-pointer-types -Wno-shift-negative-value -Wno-infinite-recursion -Wno-format-truncation -Wno-format-overflow
 CFLAGS=-O3 -s ${WARN}
 
 LIBRARY=${APPASERVER_HOME}/library

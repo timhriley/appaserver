@@ -278,6 +278,9 @@ char *group_relation_csv_heading_system_string(
 			__FUNCTION__,
 			__LINE__,
 			message );
+
+		/* Stub */
+		exit( 1 );
 	}
 
 	sprintf(system_string,
