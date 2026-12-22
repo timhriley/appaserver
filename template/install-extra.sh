@@ -42,7 +42,7 @@ echo "vi> SHELL=/bin/bash"
 echo ""
 echo "# By default, PHP generates too many messages to the log file."
 echo "# ------------------------------------------------------------"
-echo "$ php_ini=`find / -name php.ini 2>/dev/null | grep apache2`"
+echo "$ php_ini=\`find / -name php.ini 2>/dev/null | grep apache2\`"
 echo "$ sudo vi \$php_ini"
 echo "vi> error_reporting = E_STRICT"
 
