@@ -26,7 +26,7 @@ fi
 
 if [ "$#" -ne 1 ]
 then
-	echo "Usage: $0 execute|noexecute" 1>&2
+	echo "Usage: $0 noexecute|execute" 1>&2
 	exit 1
 fi
 
@@ -36,7 +36,6 @@ profile_file="/etc/profile"
 appaserver_config_file="/etc/appaserver.config"
 
 full_name="No Body"
-street_address="1234 Nowhere"
 login_name="nobody"
 password="changeit"
 date_format="american"
@@ -96,40 +95,40 @@ load_mysqldump_template ()
 insert_user_nobody ()
 {
 	table="entity"
-	field="full_name,street_address"
+	field="full_name"
 
-	echo "$full_name|$street_address"		|
+	echo "$full_name"				|
 	insert_statement.e table=$table field=$field	|
 	sql.e
 
 	table="self"
-	field="full_name,street_address"
+	field="full_name"
 
-	echo "$full_name|$street_address"		|
+	echo "$full_name"				|
 	insert_statement.e table=$table field=$field	|
 	sql.e
 
 	table="appaserver_user"
-	field="full_name,street_address,login_name,password,user_date_format"
+	field="full_name,login_name,password,user_date_format"
 
-	echo "$full_name|$street_address|$login_name|$password|$date_format" |
+	echo "$full_name|$login_name|$password|$date_format" |
 	insert_statement.e table=$table field=$field			     |
 	sql.e
 
 	table="role_appaserver_user"
-	field="full_name,street_address,role"
+	field="full_name,role"
 
 	(
-	echo "$full_name|$street_address|system"
-	echo "$full_name|$street_address|supervisor"
+	echo "$full_name|system"
+	echo "$full_name|supervisor"
 	)						|
 	insert_statement.e table=$table field=$field	|
 	sql.e
 
 	table="login_default_role"
-	field="full_name,street_address,role"
+	field="full_name,role"
 
-	echo "$full_name|$street_address|supervisor"	|
+	echo "$full_name|supervisor"			|
 	insert_statement.e table=$table field=$field	|
 	sql.e
 }
