@@ -147,8 +147,8 @@ http://localhost/appaserver/template
 -----------------------------------
 M) Insert your login_name/password:
 -----------------------------------
-1) <Role> <Supervisor>
-2) <Insert> <Entity> <Appaserver User>
+1) <Role> <System>
+2) <Insert> <Security> <Appaserver User>
 3) Set Login Name = yourLoginName
 4) Set Password = yourPassword
 5) <Role Appaserver User>
@@ -158,13 +158,12 @@ M) Insert your login_name/password:
 ---------------------------------
 N) Delete APPASERVER_USER=nobody:
 ---------------------------------
-1) <Role> <Supervisor>
-2) <Lookup> <Entity> <Appaserver User>
-3) Query where login_name = 'nobody'
+1) <Role> <System>
+2) <Lookup> <Security> <Appaserver User>
+3) Query where login_name <Equals> 'nobody'
 4) <Delete>
 
-Note 1: APPASERVER_USER=nobody was deleted, so login again.
-Note 2: From this point forward, every CGI submit will generate an error.
+Note: APPASERVER_USER=nobody was deleted, so login again.
 
 Point your browser to:
 http://localhost/appaserver/template
@@ -191,9 +190,9 @@ menu> ^C and 99 and 99 # exit to shell
 $ cd `appaserver_log_directory`
 $ tail -f appaserver_$firstApplication.err
 
-Note:
+Add $firstApplication to menu:
 1) $ vi ~/menu.dat
-2) vi> add instruction to tail -f $firstApplication
+2) vi> add menu syntax to tail -f $firstApplication
 
 ----------------------------------------------------------------
 R) From the command line, you can switch between databases with:
