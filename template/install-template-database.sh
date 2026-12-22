@@ -104,32 +104,32 @@ insert_user_nobody ()
 	table="self"
 	field="full_name"
 
-	echo "$full_name"				|
-	insert_statement.e table=$table field=$field	|
+	echo "$full_name"					|
+	insert_statement.e table=$table field=$field		|
 	sql.e
 
 	table="appaserver_user"
-	field="full_name,login_name,password,user_date_format"
+	field="appaserver_full_name,login_name,password,user_date_format"
 
-	echo "$full_name|$login_name|$password|$date_format" |
-	insert_statement.e table=$table field=$field			     |
+	echo "$full_name|$login_name|$password|$date_format"	|
+	insert_statement.e table=$table field=$field		|
 	sql.e
 
 	table="role_appaserver_user"
-	field="full_name,role"
+	field="appaserver_full_name,role"
 
 	(
 	echo "$full_name|system"
 	echo "$full_name|supervisor"
-	)						|
-	insert_statement.e table=$table field=$field	|
+	)							|
+	insert_statement.e table=$table field=$field		|
 	sql.e
 
 	table="login_default_role"
-	field="full_name,role"
+	field="appaserver_full_name,role"
 
-	echo "$full_name|supervisor"			|
-	insert_statement.e table=$table field=$field	|
+	echo "$full_name|supervisor"				|
+	insert_statement.e table=$table field=$field		|
 	sql.e
 }
 
