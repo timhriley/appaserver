@@ -9,6 +9,9 @@ function post_change_insert_expense_transaction()
 
 	// Turn on edits
 	// -------------
+	element = document.getElementById( "feeder_account" );
+	element.disabled = 0;
+
 	element = document.getElementById( "full_name" );
 	element.disabled = 0;
 
@@ -27,18 +30,24 @@ function post_change_insert_expense_transaction()
 	{
 		element = document.getElementById( "new_full_name" );
 		element.disabled = 1;
+	}
+	else
+	{
+		element = document.getElementById( "new_full_name" );
 
-		return true;
+		if ( element.value != "" )
+		{
+			element = document.getElementById( "full_name" );
+			element.disabled = 1;
+		}
 	}
 
-	element = document.getElementById( "new_full_name" );
+	element = document.getElementById( "check_number" );
 
 	if ( element.value != "" )
 	{
-		element = document.getElementById( "full_name" );
+		element = document.getElementById( "feeder_account" );
 		element.disabled = 1;
-
-		return true;
 	}
 
 	return true;

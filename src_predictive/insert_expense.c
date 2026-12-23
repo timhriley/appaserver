@@ -62,7 +62,8 @@ INSERT_EXPENSE_INPUT *
 
 	insert_expense_input->feeder_empty_boolean =
 		insert_expense_input_feeder_empty_boolean(
-			feeder_account );
+			feeder_account,
+			check_number );
 
 	if ( insert_expense_input->feeder_empty_boolean )
 		return insert_expense_input;
@@ -202,15 +203,19 @@ INSERT_EXPENSE_INPUT *
 }
 
 boolean insert_expense_input_feeder_empty_boolean(
-		char *feeder_account )
+		char *feeder_account,
+		int check_number )
 {
 	boolean empty_boolean = 0;
 
-	if ( !feeder_account
-	||   !*feeder_account
-	||   strcmp( feeder_account, "feeder_account" ) == 0 )
+	if ( !check_number )
 	{
-		empty_boolean = 1;
+		if ( !feeder_account
+		||   !*feeder_account
+		||   strcmp( feeder_account, "feeder_account" ) == 0 )
+		{
+			empty_boolean = 1;
+		}
 	}
 
 	return empty_boolean;
@@ -576,7 +581,10 @@ INSERT_EXPENSE *insert_expense_new(
 				transaction_amount,
 				memo,
 				debit_account,
-				feeder_account /* credit_account_name */ );
+				insert_expense->
+					insert_expense_input->
+					credit_account
+						/* credit_account_name */ );
 
 		insert_expense->transaction_binary->check_number = check_number;
 	}

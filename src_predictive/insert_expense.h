@@ -54,7 +54,8 @@ INSERT_EXPENSE_INPUT *
 		void );
 
 boolean insert_expense_input_feeder_empty_boolean(
-		char *feeder_account );
+		char *feeder_account,
+		int check_number );
 
 boolean insert_expense_input_new_name_boolean(
 		char *new_full_name );
