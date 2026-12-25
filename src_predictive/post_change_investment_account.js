@@ -7,6 +7,7 @@ function post_change_investment_account( row )
 	var element_name;
 	var element;
 	var element_value;
+	let all_done = true;
 
 	if ( row <= 0 )
 	{
@@ -19,16 +20,24 @@ function post_change_investment_account( row )
 	element_name = 'certificate_maturity_months_' + row;
 	element = document.getElementById( element_name );
 
-	// All done
-	// --------
-	if ( !element ) return false;
-
-	element.disabled = false;
+	if ( element )
+	{
+		element.disabled = false;
+		all_done = false;
+	}
 
 	element_name = 'certificate_maturity_date_' + row;
 	element = document.getElementById( element_name );
 
-	element.disabled = false;
+	if ( element )
+	{
+		element.disabled = false;
+		all_done = false;
+	}
+
+	// Return false to break out of loop
+	// ---------------------------------
+	if ( all_done ) return false;
 
 	// Turn off if not certificate
 	// ---------------------------
@@ -52,11 +61,11 @@ function post_change_investment_account( row )
 	{
 		element_name = 'certificate_maturity_months_' + row;
 		element = document.getElementById( element_name );
-		element.disabled = true;
+		if ( element ) element.disabled = true;
 
 		element_name = 'certificate_maturity_date_' + row;
 		element = document.getElementById( element_name );
-		element.disabled = true;
+		if ( element ) element.disabled = true;
 	}
 
 	return true;
