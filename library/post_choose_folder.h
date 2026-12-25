@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* --------------------------------------------------------------------	*/
 
-#ifndef POST_CHOOSE_FOLDER_H
-#define POST_CHOOSE_FOLDER_H
+#pragma once
 
 #include "boolean.h"
 #include "list.h"
@@ -67,8 +66,10 @@ boolean post_choose_folder_fetch_relation_mto1_isa(
 /* Returns either const parameter or appaserver_form */
 /* ------------------------------------------------- */
 char *post_choose_folder_form_name(
+		const char *appaserver_insert_state,
 		const char *form_appaserver_prompt,
 		const char *form_appaserver_table,
+		char *state,
 		int relation_pair_one2m_list_length,
 		char *appaserver_form );
 
@@ -137,5 +138,3 @@ char *post_choose_folder_action_string(
 		char *role_name,
 		char *state,
 		char *folder_name );
-
-#endif

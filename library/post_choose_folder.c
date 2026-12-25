@@ -137,8 +137,10 @@ POST_CHOOSE_FOLDER *post_choose_folder_new(
 		/* Returns either const parameter or appaserver_form */
 		/* ------------------------------------------------- */
 		post_choose_folder_form_name(
+			APPASERVER_INSERT_STATE,
 			FORM_APPASERVER_PROMPT,
 			FORM_APPASERVER_TABLE,
+			state,
 			list_length(
 				post_choose_folder->
 					relation_one2m_pair_list )
@@ -218,12 +220,33 @@ POST_CHOOSE_FOLDER *post_choose_folder_new(
 }
 
 char *post_choose_folder_form_name(
+		const char *appaserver_insert_state,
 		const char *form_appaserver_prompt,
 		const char *form_appaserver_table,
+		char *state,
 		int relation_pair_one2m_list_length,
 		char *appaserver_form )
 {
-	if ( relation_pair_one2m_list_length )
+	if ( !appaserver_form
+	||   !state )
+	{
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"parameter is empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
+	if ( strcmp(	appaserver_insert_state,
+			state ) == 0
+	&&   relation_pair_one2m_list_length )
 		return (char *)form_appaserver_prompt;
 	else
 	if ( !appaserver_form || !*appaserver_form )
