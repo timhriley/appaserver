@@ -8,7 +8,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include "String.h"
-#include "timlib.h"
 #include "piece.h"
 #include "environ.h"
 #include "dictionary.h"

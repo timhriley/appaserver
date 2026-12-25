@@ -154,18 +154,6 @@ char *pair_one2m_button_action_string(
 		pair_one2m_many_folder_key,
 		many_folder_name );
 
-{
-char message[ 65536 ];
-snprintf(
-	message,
-	sizeof ( message ),
-	"%s/%s()/%d: action_string=[%s]\n",
-	__FILE__,
-	__FUNCTION__,
-	__LINE__,
-	action_string );
-msg( (char *)0, message );
-}
 	return strdup( action_string );
 }
 

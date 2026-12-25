@@ -4175,7 +4175,7 @@ char *widget_checkbox_submit_javascript(
 		char *form_name,
 		char *recall_save_javascript )
 {
-	char javascript[ STRING_64K ];
+	char javascript[ STRING_8K ];
 	char *ptr = javascript;
 
 	if ( !form_name
@@ -4192,7 +4192,7 @@ char *widget_checkbox_submit_javascript(
 	if ( recall_save_javascript )
 	{
 		ptr += sprintf( ptr,
-			"%s && ",
+			"%s ",
 			recall_save_javascript );
 	}
 
