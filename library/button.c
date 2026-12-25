@@ -125,13 +125,13 @@ char *button_reset_html(
 		"<input type=button "
 		"value=Reset "
 		"title=\"%s\" "
-		"onClick=\"%s\"",
+		"onClick=\"%s",
 		button_reset_message,
 		reset_javascript );
 
-	if ( javascript ) ptr += sprintf( ptr, "%s;", javascript );
+	if ( javascript ) ptr += sprintf( ptr, "%s", javascript );
 
-	ptr += sprintf( ptr, ">" );
+	ptr += sprintf( ptr, "\">" );
 
 	return strdup( html );
 }

@@ -17,41 +17,45 @@ function post_change_investment_account( row )
 	// Turn on each edit.
 	// ------------------
 	element_name = 'certificate_maturity_months_' + row;
-	element = timlib_get_element( element_name );
+	element = document.getElementById( element_name );
 
 	// All done
 	// --------
-	if ( element == "" ) return false;
+	if ( !element ) return false;
 
 	element.disabled = false;
 
 	element_name = 'certificate_maturity_date_' + row;
-	element = timlib_get_element( element_name );
+	element = document.getElementById( element_name );
+
 	element.disabled = false;
 
 	// Turn off if not certificate
 	// ---------------------------
-	element_name = 'investment_classification_' + row;
+	element_name = 'investment_medium_' + row;
 
-	element = timlib_get_element( element_name );
+	element = document.getElementById( element_name );
 
-	element_value =
-		// ---------------------------------
-		// Returns 'undefined' if not found.
-		// ---------------------------------
-		timlib_get_drop_down_element_value(
-			element.options );
+	if ( element )
+	{
+		element_value =
+			// --------------------------
+			// Returns false if not found.
+			// --------------------------
+			timlib_drop_down_element_value(
+				element.options );
+	}
 
-	if ( element_value == 'undefined' ) return false;
+	if ( !element || !element_value ) return false;
 
 	if ( element_value != 'certificate' )
 	{
 		element_name = 'certificate_maturity_months_' + row;
-		element = timlib_get_element( element_name );
+		element = document.getElementById( element_name );
 		element.disabled = true;
 
 		element_name = 'certificate_maturity_date_' + row;
-		element = timlib_get_element( element_name );
+		element = document.getElementById( element_name );
 		element.disabled = true;
 	}
 
@@ -60,10 +64,9 @@ function post_change_investment_account( row )
 
 function post_change_investment_account_each_row()
 {
-	var row;
+	let row = 1;
 	var results;
 
-	row = 1;
 	while( true )
 	{
 		results = post_change_investment_account( row );
