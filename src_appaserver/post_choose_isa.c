@@ -47,6 +47,11 @@ int main( int argc, char **argv )
 	document_content_type_output();
 
 	session_folder =
+		/* --------------------------------------------- */
+		/* Sets appaserver environment and outputs argv. */
+		/* Each parameter is security inspected.	 */
+		/* Any error will exit(1).			 */
+		/* --------------------------------------------- */
 		session_folder_integrity_exit(
 			argc,
 			argv,

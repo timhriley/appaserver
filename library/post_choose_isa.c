@@ -6,6 +6,7 @@
 
 #include "all.h"
 #include "String.h"
+#include "appaserver.h"
 #include "appaserver_error.h"
 #include "widget.h"
 #include "sql.h"
@@ -15,6 +16,7 @@
 #include "prompt_insert.h"
 #include "table_edit.h"
 #include "execute_system_string.h"
+#include "post_choose_folder.h"
 #include "post_choose_isa.h"
 
 POST_CHOOSE_ISA *post_choose_isa_new(
@@ -87,6 +89,10 @@ POST_CHOOSE_ISA *post_choose_isa_new(
 					post_choose_isa_input->
 					folder->
 					appaserver_form,
+				post_choose_isa->
+					post_choose_isa_input->
+					folder->
+					folder_attribute_primary_key_list,
 				post_choose_isa->
 					post_choose_isa_input->
 					appaserver_error_filespecification );
@@ -665,8 +671,11 @@ char *post_choose_isa_skip_system_string(
 		char *role_name,
 		char *folder_name,
 		char *folder_appaserver_form,
+		LIST *folder_attribute_primary_key_list,
 		char *appaserver_error_filespecification )
 {
+	LIST *one2m_pair_list;
+	char *choose_folder_form_name;
 	char *skip_system_string;
 
 	if ( !session_key
@@ -674,6 +683,7 @@ char *post_choose_isa_skip_system_string(
 	||   !role_name
 	||   !folder_name
 	||   !folder_appaserver_form
+	||   !list_length( folder_attribute_primary_key_list )
 	||   !appaserver_error_filespecification )
 	{
 		char message[ 128 ];
@@ -690,9 +700,29 @@ char *post_choose_isa_skip_system_string(
 			message );
 	}
 
+	one2m_pair_list =
+		relation_one2m_pair_list(
+			folder_name
+				/* one_folder_name */,
+			folder_attribute_primary_key_list
+				/* one_primary_key_list */ );
+
+	choose_folder_form_name =
+		/* ------------------------------------------------- */
+		/* Returns either const parameter or appaserver_form */
+		/* ------------------------------------------------- */
+		post_choose_folder_form_name(
+			APPASERVER_INSERT_STATE,
+			FORM_APPASERVER_PROMPT,
+			FORM_APPASERVER_TABLE,
+			APPASERVER_INSERT_STATE /* state */,
+			list_length( one2m_pair_list )
+				/* relation_pair_one2m_list_length */,
+			folder_appaserver_form );
+
 	if ( strcmp(
 		FORM_APPASERVER_TABLE,
-		folder_appaserver_form ) == 0 )
+		choose_folder_form_name ) == 0 )
 	{
 		skip_system_string =
 			/* ------------------- */

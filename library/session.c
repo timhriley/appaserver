@@ -741,8 +741,6 @@ SESSION_FOLDER *session_folder_integrity_exit(
 {
 	SESSION_FOLDER *session_folder;
 
-	session_folder = session_folder_calloc();
-
 	if ( !application_name )
 	{
 		fprintf(stderr,
@@ -753,6 +751,8 @@ SESSION_FOLDER *session_folder_integrity_exit(
 
 		exit( 1 );
 	}
+
+	session_folder = session_folder_calloc();
 
 	session_folder->application_name =
 		/* ---------------------------- */

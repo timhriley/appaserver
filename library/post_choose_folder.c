@@ -161,6 +161,18 @@ POST_CHOOSE_FOLDER *post_choose_folder_new(
 			state,
 			post_choose_folder->form_name );
 
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: prompt_insert_boolean=%d\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	post_choose_folder->prompt_insert_boolean );
+msg( "timriley", message );
+}
 	post_choose_folder->table_insert_boolean =
 		post_choose_folder_table_insert_boolean(
 			APPASERVER_INSERT_STATE,
@@ -227,15 +239,16 @@ char *post_choose_folder_form_name(
 		int relation_pair_one2m_list_length,
 		char *appaserver_form )
 {
-	if ( !appaserver_form
-	||   !state )
+	char *form_name = appaserver_form;
+
+	if ( !state )
 	{
 		char message[ 1024 ];
 
 		snprintf(
 			message,
 			sizeof ( message ),
-			"parameter is empty." );
+			"state is empty." );
 
 		appaserver_error_stderr_exit(
 			__FILE__,
@@ -247,12 +260,12 @@ char *post_choose_folder_form_name(
 	if ( strcmp(	appaserver_insert_state,
 			state ) == 0
 	&&   relation_pair_one2m_list_length )
-		return (char *)form_appaserver_prompt;
+		form_name = (char *)form_appaserver_prompt;
 	else
-	if ( !appaserver_form || !*appaserver_form )
-		return (char *)form_appaserver_table;
-	else
-		return appaserver_form;
+	if ( !appaserver_form )
+		form_name = (char *)form_appaserver_table;
+
+	return form_name;
 }
 
 boolean post_choose_folder_prompt_insert_boolean(

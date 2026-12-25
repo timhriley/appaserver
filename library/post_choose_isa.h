@@ -156,4 +156,5 @@ char *post_choose_isa_skip_system_string(
 		char *role_name,
 		char *folder_name,
 		char *folder_appaserver_form,
+		LIST *folder_attribute_primary_key_list,
 		char *appaserver_error_filespecification );
