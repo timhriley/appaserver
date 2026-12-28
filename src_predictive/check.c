@@ -505,7 +505,7 @@ char *check_vendor_amount_due_latex(
 	snprintf(
 		latex,
 		sizeof ( latex ),
-"\\begin{tabular}{p{0.2in}p{2.5in}p{4.1in}l}\n"
+"\\begin{tabular}{p{0.2in}p{2.5in}p{3.8in}l}\n"
 "& %.26s & %s & ***%s\n"
 "\\end{tabular}\n",
 		payable_to,
