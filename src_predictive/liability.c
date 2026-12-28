@@ -55,9 +55,9 @@ LIABILITY *liability_entity_fetch(
 			account_current_liability_name_list );
 
 	liability->entity_where =
-		/* --------------------- */
-		/* Returns static memory */
-		/* --------------------- */
+		/* -------------------------- */
+		/* Returns static[512] memory */
+		/* -------------------------- */
 		liability_entity_where(
 			full_name,
 			contact_key,
@@ -183,9 +183,9 @@ LIABILITY *liability_account_fetch(
 	liability = liability_calloc();
 
 	liability->account_where =
-		/* --------------------- */
-		/* Returns static memory */
-		/* --------------------- */
+		/* -------------------------- */
+		/* Returns static[128] memory */
+		/* -------------------------- */
 		liability_account_where(
 			liability_account_name );
 
@@ -239,7 +239,9 @@ char *liability_account_where( char *liability_account_name )
 {
 	static char where[ 128 ];
 
-	sprintf(where,
+	snprintf(
+		where,
+		sizeof ( where ),
 		"account = '%s'",
 		liability_account_name );
 
@@ -1658,26 +1660,13 @@ LIST *liability_entity_distinct_entity_list(
 			list_get(
 				journal_account_distinct_entity_list );
 
-		if ( entity_self->entity_contact_key_boolean )
+		if ( entity_match_boolean(
+			entity_self->full_name,
+			entity_self->contact_key,
+			entity->full_name,
+			entity->contact_key ) )
 		{
-			if ( string_strcmp(
-				entity->full_name,
-				entity_self->full_name ) == 0
-			&&   string_strcmp(
-				entity->contact_key,
-				entity_self->contact_key ) == 0 )
-			{
-				continue;
-			}
-		}
-		else
-		{
-			if ( string_strcmp(
-				entity->full_name,
-				entity_self->full_name ) == 0 )
-			{
-				continue;
-			}
+			continue;
 		}
 
 		if ( ( liability_entity =

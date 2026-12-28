@@ -298,9 +298,9 @@ CHECK *check_new(
 			check->amount );
 
 	check->vendor_amount_due_latex =
-		/* --------------------- */
-		/* Returns static memory */
-		/* --------------------- */
+		/* -------------------------- */
+		/* Returns static[256] memory */
+		/* -------------------------- */
 		check_vendor_amount_due_latex(
 			/* ------------------- */
 			/* Returns heap memory */
@@ -506,7 +506,7 @@ char *check_vendor_amount_due_latex(
 		latex,
 		sizeof ( latex ),
 "\\begin{tabular}{p{0.2in}p{2.5in}p{4.1in}l}\n"
-"& %.26s & %s & %s\n"
+"& %.26s & %s & ***%s\n"
 "\\end{tabular}\n",
 		payable_to,
 		payable_to,

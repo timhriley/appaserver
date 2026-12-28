@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef RECEIVABLE_H
-#define RECEIVABLE_H
+#pragma once
 
 #include "list.h"
 #include "boolean.h"
@@ -86,4 +85,3 @@ char *receivable_where(
 		boolean entity_contact_key_boolean,
 		char *string_in_clause );
 
-#endif

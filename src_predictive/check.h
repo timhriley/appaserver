@@ -12,7 +12,7 @@
 
 #define CHECK_PROMPT			"Press here to view the check(s)."
 #define CHECK_DATE_COMMAND		"now.sh pretty | column.e 0"
-#define CHECK_STUB_MEMO_MAX_LENGTH	30
+#define CHECK_STUB_MEMO_MAX_LENGTH	29
 
 typedef struct
 {
@@ -64,8 +64,8 @@ char *check_move_down_latex(
 char *check_date_latex(
 		char *check_date );
 
-/* Returns static memory */
-/* --------------------- */
+/* Returns static[256] memory */
+/* -------------------------- */
 char *check_vendor_amount_due_latex(
 		char *check_escape_payable_to,
 		char *string_commas_money );

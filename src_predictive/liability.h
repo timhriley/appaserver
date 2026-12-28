@@ -88,8 +88,8 @@ LIABILITY *liability_account_fetch(
 LIABILITY *liability_calloc(
 		void );
 
-/* Returns static memory */
-/* --------------------- */
+/* Returns static[128] memory */
+/* -------------------------- */
 char *liability_account_where(
 		char *liability_account_name );
 
@@ -108,8 +108,8 @@ LIABILITY *liability_entity_fetch(
 /* Process */
 /* ------- */
 
-/* Returns static memory */
-/* --------------------- */
+/* Returns static[512] memory */
+/* -------------------------- */
 char *liability_entity_where(
 		char *full_name,
 		char *contact_key,
