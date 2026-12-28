@@ -12,7 +12,7 @@
 
 #define CHECK_PROMPT			"Press here to view the check(s)."
 #define CHECK_DATE_COMMAND		"now.sh pretty | column.e 0"
-#define CHECK_STUB_MEMO_MAX_LENGTH	29
+#define CHECK_STUB_MEMO_MAX_LENGTH	28
 
 typedef struct
 {

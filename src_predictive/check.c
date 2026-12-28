@@ -566,7 +566,7 @@ char *check_dollar_text_latex( char *dollar_text )
 		sizeof ( latex ),
 "\\vspace{0.10in}\n\n"
 "\\begin{tabular}{p{0.2in}p{2.5in}l}\n"
-"& & %s\n"
+"& & ***%s\n"
 "\\end{tabular}\n",
 		dollar_text );
 
