@@ -1161,7 +1161,7 @@ FEEDER_ROW *feeder_row_new(
 					feeder_load_row->
 						international_date,
 					minimum_transaction_date_time );
-	
+
 			feeder_row->feeder_transaction =
 				/* -------------- */
 				/* Safely returns */
@@ -1189,37 +1189,6 @@ FEEDER_ROW *feeder_row_new(
 	if ( feeder_row->feeder_match->feeder_journal_amount )
 	{
 		feeder_row->feeder_match->feeder_journal_amount->taken = 1;
-
-		feeder_row->transaction_date_time =
-			/* ------------------- */
-			/* Returns heap memory */
-			/* ------------------- */
-			feeder_row_transaction_date_time(
-				feeder_load_row->
-					international_date,
-				minimum_transaction_date_time );
-	
-		feeder_row->feeder_transaction =
-			/* -------------- */
-			/* Safely returns */
-			/* -------------- */
-			feeder_transaction_cleared_check_new(
-				fund_name,
-				feeder_account_name,
-				account_uncleared_checks_string,
-				0 /* check_number */,
-				feeder_load_row->
-					exchange_journal_amount,
-				feeder_row->
-					feeder_match->
-					feeder_journal_amount->
-					full_name,
-				feeder_row->
-					feeder_match->
-					feeder_journal_amount->
-					contact_key,
-				feeder_row->
-					transaction_date_time );
 	}
 
 	if ( feeder_row->feeder_match->feeder_phrase_seek

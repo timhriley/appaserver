@@ -277,14 +277,14 @@ FEEDER_JOURNAL *feeder_journal_check_seek(
 	return NULL;
 }
 
-FEEDER_JOURNAL *
-	feeder_journal_amount_seek(
+FEEDER_JOURNAL *feeder_journal_amount_seek(
 		double amount,
+		int check_number,
 		LIST *feeder_journal_list )
 {
 	FEEDER_JOURNAL *feeder_journal;
 
-	if ( !amount )
+	if ( float_dollar_virtually_zero( amount ) )
 	{
 		char message[ 128 ];
 
@@ -304,12 +304,21 @@ FEEDER_JOURNAL *
 				feeder_journal_list );
 
 		if ( feeder_journal->taken ) continue;
-		if ( feeder_journal->check_number ) continue;
 
 		if ( float_money_virtually_same(
 			feeder_journal->amount,
 			amount ) )
 		{
+			/* -------------------- */
+			/* Three tiered boolean */
+			/* -------------------- */
+			if ( !feeder_journal_check_match_boolean(
+				check_number,
+				feeder_journal->check_number ) )
+			{
+				continue;
+			}
+
 			return feeder_journal;
 		}
 
@@ -406,5 +415,22 @@ char *feeder_journal_contact_join(
 	}
 
 	return contact_join;
+}
+
+boolean feeder_journal_check_match_boolean(
+		int check_number,
+		int feeder_journal_check_number )
+{
+	boolean match = 1;
+
+	if ( check_number && feeder_journal_check_number )
+	{
+		if ( feeder_journal_check_number != check_number )
+		{
+			match = 0;
+		}
+	}
+
+	return match;
 }
 

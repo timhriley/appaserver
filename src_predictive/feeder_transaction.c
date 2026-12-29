@@ -284,7 +284,13 @@ FEEDER_TRANSACTION *feeder_transaction_cleared_check_new(
 		snprintf(
 			message,
 			sizeof ( message ),
-			"parameter is empty." );
+			"parameter is empty: %x, %x, %d, %.2lf, %x, %x",
+			(unsigned int)(long)feeder_account_name,
+			(unsigned int)(long)account_uncleared_checks_string,
+			check_number,
+			exchange_journal_amount,
+			(unsigned int)(long)full_name,
+			(unsigned int)(long)feeder_row_transaction_date_time );
 
 		appaserver_error_stderr_exit(
 			__FILE__,

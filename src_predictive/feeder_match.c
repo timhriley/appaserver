@@ -67,6 +67,14 @@ FEEDER_MATCH *feeder_match_new(
 
 	if ( list_length( feeder_journal_list ) )
 	{
+		feeder_match->feeder_journal_amount =
+			feeder_journal_amount_seek(
+				exchange_journal_amount,
+				check_number,
+				feeder_journal_list );
+
+		if ( feeder_match->feeder_journal_amount ) return feeder_match;
+
 		if ( check_number )
 		{
 			feeder_match->feeder_journal_check =
@@ -82,13 +90,6 @@ FEEDER_MATCH *feeder_match_new(
 		}
 
 		if ( feeder_match->feeder_journal_check ) return feeder_match;
-
-		feeder_match->feeder_journal_amount =
-			feeder_journal_amount_seek(
-				exchange_journal_amount,
-				feeder_journal_list );
-
-		if ( feeder_match->feeder_journal_amount ) return feeder_match;
 	}
 
 	if ( list_length( feeder_phrase_list ) )

@@ -82,6 +82,7 @@ FEEDER_JOURNAL *feeder_journal_check_seek(
 /* ----- */
 FEEDER_JOURNAL *feeder_journal_amount_seek(
 		double exchange_journal_amount,
+		int check_number,
 		LIST *feeder_journal_list );
 
 /* Usage */
@@ -108,3 +109,13 @@ char *feeder_journal_contact_join(
 		const char *feeder_row_table,
 		const char *entity_contact_key_column,
 		boolean entity_contact_key_boolean );
+
+/* Usage */
+/* ----- */
+
+/* Three tiered boolean */
+/* -------------------- */
+boolean feeder_journal_check_match_boolean(
+		int check_number,
+		int feeder_journal_check_number );
+
