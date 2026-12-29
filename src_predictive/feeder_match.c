@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <ctype.h>
 #include "String.h"
+#include "float.h"
 #include "appaserver_error.h"
 #include "feeder_match.h"
 
@@ -22,6 +23,7 @@ FEEDER_MATCH *feeder_match_new(
 		int check_number,
 		char *description_space_trim,
 		char *description_embedded,
+		LIST *feeder_phrase_list,
 		LIST *feeder_row_exist_list,
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
@@ -83,8 +85,7 @@ FEEDER_MATCH *feeder_match_new(
 
 		feeder_match->feeder_journal_amount =
 			feeder_journal_amount_seek(
-				feeder_load_row->
-					exchange_journal_amount,
+				exchange_journal_amount,
 				feeder_journal_list );
 
 		if ( feeder_match->feeder_journal_amount ) return feeder_match;
@@ -113,6 +114,10 @@ FEEDER_MATCH *feeder_match_new(
 		{
 			feeder_match->feeder_phrase_seek = NULL;
 		}
+	}
+	else
+	{
+		feeder_match->non_match_boolean = 1;
 	}
 
 	return feeder_match;

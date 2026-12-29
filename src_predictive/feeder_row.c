@@ -32,128 +32,6 @@
 #include "feeder.h"
 #include "feeder_row.h"
 
-char *feeder_row_exist_where(
-		char *feeder_account_name,
-		char *feeder_match_minimum_date )
-{
-	static char where[ 128 ];
-
-	if ( !feeder_account_name
-	||   strcmp( feeder_account_name, "feeder_account" ) == 0
-	||   !feeder_match_minimum_date )
-	{
-		char message[ 128 ];
-
-		sprintf(message, "parameter is empty." );
-
-		appaserver_error_stderr_exit(
-			__FILE__,
-			__FUNCTION__,
-			__LINE__,
-			message );
-	}
-
-	snprintf(
-		where,
-		sizeof ( where ),
-		"feeder_account = '%s' and "
-		"feeder_date >= '%s'",
-		feeder_account_name,
-		feeder_match_minimum_date );
-
-	return where;
-}
-
-FEEDER_ROW_EXIST *feeder_row_exist_parse( char *input )
-{
-	FEEDER_ROW_EXIST *feeder_row_exist;
-	char buffer[ 256 ];
-
-	if ( !input || !*input ) return NULL;
-
-	feeder_row_exist = feeder_row_exist_calloc();
-
-	/* See FEEDER_ROW_EXIST_SELECT */
-	/* --------------------------- */
-	piece( buffer, SQL_DELIMITER, input, 0 );
-	feeder_row_exist->feeder_date = strdup( buffer );
-
-	piece( buffer, SQL_DELIMITER, input, 1 );
-	feeder_row_exist->file_row_description = strdup( buffer );
-
-	piece( buffer, SQL_DELIMITER, input, 2 );
-	feeder_row_exist->transaction_date_time = strdup( buffer );
-
-	piece( buffer, SQL_DELIMITER, input, 3 );
-	feeder_row_exist->file_row_amount = atof( buffer );
-
-	piece( buffer, SQL_DELIMITER, input, 4 );
-	feeder_row_exist->file_row_balance = atof( buffer );
-
-	return feeder_row_exist;
-}
-
-FEEDER_ROW_EXIST *feeder_row_exist_calloc( void )
-{
-	FEEDER_ROW_EXIST *feeder_row_exist;
-
-	if ( ! ( feeder_row_exist = calloc( 1, sizeof ( FEEDER_ROW_EXIST ) ) ) )
-	{
-		char message[ 128 ];
-
-		sprintf(message, "calloc() returned empty." );
-
-		appaserver_error_stderr_exit(
-			__FILE__,
-			__FUNCTION__,
-			__LINE__,
-			message );
-	}
-
-	return feeder_row_exist;
-}
-
-FEEDER_ROW_EXIST *feeder_row_exist_seek(
-		char *international_date,
-		char *description_embedded,
-		LIST *feeder_row_exist_list )
-{
-	FEEDER_ROW_EXIST *feeder_row_exist;
-
-	if ( !international_date
-	||   !description_embedded )
-	{
-		char message[ 128 ];
-
-		sprintf(message, "parameter is empty." );
-
-		appaserver_error_stderr_exit(
-			__FILE__,
-			__FUNCTION__,
-			__LINE__,
-			message );
-	}
-
-	if ( list_rewind( feeder_row_exist_list ) )
-	do {
-		feeder_row_exist =
-			list_get(
-				feeder_row_exist_list );
-
-		if ( strcmp(	feeder_row_exist->feeder_date,
-				international_date ) == 0
-		&&   strcmp(	feeder_row_exist->file_row_description,
-				description_embedded ) == 0 )
-		{
-			return feeder_row_exist;
-		}
-
-	} while ( list_next( feeder_row_exist_list ) );
-
-	return NULL;
-}
-
-
 void feeder_row_list_insert(
 		char *fund_name,
 		char *feeder_account_name,
@@ -249,7 +127,9 @@ void feeder_row_list_insert(
 				/* Safely returns */
 				/* -------------- */
 				feeder_row_phrase(
-					feeder_row->feeder_phrase_seek ) );
+					feeder_row->
+						feeder_match->
+						feeder_phrase_seek ) );
 
 		fprintf(output_pipe,
 			"%s\n",
@@ -479,85 +359,6 @@ char *feeder_row_transaction_date_time(
 	}
 
 	return strdup( transaction_date_time );
-}
-
-LIST *feeder_row_exist_list(
-		const char *feeder_row_table,
-		char *feeder_account_name,
-		char *feeder_match_minimum_date )
-{
-	LIST *list;
-	char *tmp;
-	FILE *input_pipe;
-	char input[ 1024 ];
-
-	if ( !feeder_account_name
-	||   !feeder_match_minimum_date )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: parameter is empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-	list = list_new();
-
-	input_pipe =
-		appaserver_input_pipe(
-			/* ------------------- */
-			/* Returns heap memory */
-			/* ------------------- */
-			( tmp = feeder_row_exist_system_string(
-				FEEDER_ROW_EXIST_SELECT,
-				feeder_row_table,
-				/* --------------------- */
-				/* Returns static memory */
-				/* --------------------- */
-				feeder_row_exist_where(
-					feeder_account_name,
-					feeder_match_minimum_date ) ) ) );
-
-	while ( string_input( input, input_pipe, sizeof ( input ) ) )
-	{
-		list_set(
-			list,
-			feeder_row_exist_parse(
-				input ) );
-	}
-
-	pclose( input_pipe );
-
-	return list;
-}
-
-char *feeder_row_exist_system_string(
-		const char *select,
-		const char *table,
-		char *where )
-{
-	char system_string[ 1024 ];
-
-	if ( !where )
-	{
-		fprintf(stderr,
-			"ERROR in %s/%s()/%d: where is empty.\n",
-			__FILE__,
-			__FUNCTION__,
-			__LINE__ );
-		exit( 1 );
-	}
-
-	snprintf(
-		system_string,
-		sizeof ( system_string ),
-		"select.sh \"%s\" %s \"%s\" feeder_date",
-		select,
-		table,
-		where );
-
-	return strdup( system_string );
 }
 
 JOURNAL *feeder_row_journal(
@@ -1075,10 +876,11 @@ double feeder_row_calculate_balance(
 {
 	double calculate_balance;
 
-	if ( feeder_row->feeder_row_exist_seek )
+	if ( feeder_row->feeder_match->feeder_row_exist_seek )
 	{
 		calculate_balance =
 			feeder_row->
+				feeder_match->
 				feeder_row_exist_seek->
 				file_row_balance;
 	}
@@ -1169,24 +971,25 @@ void feeder_row_error_display(
 
 LIST *feeder_row_error_extract_list( LIST *feeder_row_list )
 {
-	LIST *extract_list = {0};
+	LIST *extract_list = list_new();
 	FEEDER_ROW *feeder_row;
 
 	if ( list_rewind( feeder_row_list ) )
 	do {
 		feeder_row = list_get( feeder_row_list );
 
-		if ( !feeder_row->feeder_row_exist_seek
-		&&   !feeder_row->feeder_journal
-		&&   !feeder_row->feeder_phrase_seek
-		&&   !feeder_row->liability_entity )
+		if ( feeder_row->feeder_match->non_match_boolean )
 		{
-			if ( !extract_list ) extract_list = list_new();
-
 			list_set( extract_list, feeder_row );
 		}
 
 	} while ( list_next( feeder_row_list ) );
+
+	if ( !list_length( extract_list ) )
+	{
+		list_free( extract_list );
+		extract_list = NULL;
+	}
 
 	return extract_list;
 }
@@ -1311,126 +1114,116 @@ FEEDER_ROW *feeder_row_new(
 	feeder_row->feeder_load_row = feeder_load_row;
 	feeder_row->feeder_row_number = feeder_row_number;
 
-	if ( list_length( feeder_row_exist_list ) )
-	{
-		feeder_row->feeder_row_exist_seek =
-			feeder_row_exist_seek(
-				feeder_load_row->international_date,
-				feeder_load_row->description_embedded,
-				feeder_row_exist_list );
-	}
+	feeder_row->feeder_match =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
+		feeder_match_new(
+			feeder_account_name,
+			financial_institution_full_name,
+			financial_institution_contact_key,
+			feeder_load_row->exchange_journal_amount,
+			feeder_load_row->international_date,
+			feeder_load_row->check_number,
+			feeder_load_row->description_space_trim,
+			feeder_load_row->description_embedded,
+			feeder_phrase_list,
+			feeder_row_exist_list,
+			account_uncleared_checks_string,
+			feeder_journal_list,
+			liability_entity_list );
 
-	if ( feeder_row->feeder_row_exist_seek )
-	{
+	if ( feeder_row->feeder_match->non_match_boolean )
 		return feeder_row;
-	}
 
-	if ( list_length( feeder_journal_list ) )
+	if ( feeder_row->feeder_match->feeder_journal_check )
 	{
-		if ( feeder_load_row->check_number )
+		feeder_row->
+			feeder_match->
+			feeder_journal_check->
+			taken = 1;
+
+		/* ------------------------------- */
+		/* Exclude manually written checks */
+		/* ------------------------------- */
+		if ( strcmp(
+			feeder_row->
+				feeder_match->
+				feeder_journal_check->
+				account_name,
+			feeder_account_name ) != 0 )
 		{
-			feeder_row->feeder_journal =
+			feeder_row->transaction_date_time =
 				/* ------------------- */
-				/* Independent of fund */
+				/* Returns heap memory */
 				/* ------------------- */
-				feeder_journal_check_seek(
+				feeder_row_transaction_date_time(
+					feeder_load_row->
+						international_date,
+					minimum_transaction_date_time );
+	
+			feeder_row->feeder_transaction =
+				/* -------------- */
+				/* Safely returns */
+				/* -------------- */
+				feeder_transaction_cleared_check_new(
+					fund_name,
 					feeder_account_name,
 					account_uncleared_checks_string,
 					feeder_load_row->check_number,
 					feeder_load_row->
 						exchange_journal_amount,
-					feeder_journal_list );
+					feeder_row->
+						feeder_match->
+						feeder_journal_check->
+						full_name,
+					feeder_row->
+						feeder_match->
+						feeder_journal_check->
+						contact_key,
+					feeder_row->
+						transaction_date_time );
 		}
+	}
 
-		if ( feeder_row->feeder_journal )
-		{
-			/* ------------------------------- */
-			/* Exclude manually written checks */
-			/* ------------------------------- */
-			if ( strcmp(
-				feeder_row->feeder_journal->account_name,
-				feeder_account_name ) != 0 )
-			{
-				feeder_row->transaction_date_time =
-					/* ------------------- */
-					/* Returns heap memory */
-					/* ------------------- */
-					feeder_row_transaction_date_time(
-						feeder_load_row->
-							international_date,
-						minimum_transaction_date_time );
+	if ( feeder_row->feeder_match->feeder_journal_amount )
+	{
+		feeder_row->feeder_match->feeder_journal_amount->taken = 1;
+
+		feeder_row->transaction_date_time =
+			/* ------------------- */
+			/* Returns heap memory */
+			/* ------------------- */
+			feeder_row_transaction_date_time(
+				feeder_load_row->
+					international_date,
+				minimum_transaction_date_time );
 	
-				feeder_row->feeder_transaction =
-					/* -------------- */
-					/* Safely returns */
-					/* -------------- */
-					feeder_transaction_cleared_check_new(
-						fund_name,
-						feeder_account_name,
-						account_uncleared_checks_string,
-						feeder_load_row->check_number,
-						feeder_load_row->
-							exchange_journal_amount,
-						feeder_row->
-							feeder_journal->
-							full_name,
-						feeder_row->
-							feeder_journal->
-							contact_key,
-						feeder_row->
-							transaction_date_time );
-			}
-		}
-		else
-		{
-			feeder_row->feeder_journal =
-				feeder_journal_amount_seek(
-					feeder_load_row->
-						exchange_journal_amount,
-					feeder_journal_list );
-		}
-
-		if ( feeder_row->feeder_journal )
-		{
-			feeder_row->feeder_journal->taken = 1;
-		}
+		feeder_row->feeder_transaction =
+			/* -------------- */
+			/* Safely returns */
+			/* -------------- */
+			feeder_transaction_cleared_check_new(
+				fund_name,
+				feeder_account_name,
+				account_uncleared_checks_string,
+				0 /* check_number */,
+				feeder_load_row->
+					exchange_journal_amount,
+				feeder_row->
+					feeder_match->
+					feeder_journal_amount->
+					full_name,
+				feeder_row->
+					feeder_match->
+					feeder_journal_amount->
+					contact_key,
+				feeder_row->
+					transaction_date_time );
 	}
 
-	if ( !feeder_row->feeder_journal
-	&&   list_length( feeder_phrase_list ) )
-	{
-		feeder_row->feeder_phrase_seek =
-			feeder_phrase_seek(
-				financial_institution_full_name,
-				financial_institution_contact_key,
-				feeder_load_row->description_space_trim,
-				feeder_phrase_list );
-	}
-
-	if ( list_length( liability_entity_list )
-	&&   feeder_row->feeder_phrase_seek )
-	{
-		feeder_row->liability_entity =
-			feeder_row_liability_entity(
-				feeder_load_row->exchange_journal_amount,
-				liability_entity_list,
-				feeder_row->feeder_phrase_seek );
-
-		if ( feeder_row->liability_entity )
-		{
-			feeder_row->feeder_phrase_seek = NULL;
-		}
-	}
-
-	if ( !feeder_row->feeder_journal
-	&&   !feeder_row->feeder_phrase_seek
-	&&   !feeder_row->liability_entity )
-	{
-		return feeder_row;
-	}
-
-	if ( feeder_row->feeder_phrase_seek
-	||   feeder_row->liability_entity )
+	if ( feeder_row->feeder_match->feeder_phrase_seek
+	||   feeder_row->feeder_match->liability_entity )
 	{
 		feeder_row->transaction_date_time =
 			/* ------------------- */
@@ -1444,23 +1237,18 @@ FEEDER_ROW *feeder_row_new(
 			feeder_transaction_new(
 				fund_name,
 				feeder_account_name,
-				feeder_row->feeder_phrase_seek,
-				feeder_row->liability_entity,
+				feeder_row->
+					feeder_match->
+					feeder_phrase_seek
+					/* Mutually exclusive */,
+				feeder_row->
+					feeder_match->
+					liability_entity
+					/* Mutually exclusive */,
 				feeder_load_row->exchange_journal_amount,
 				feeder_row->transaction_date_time,
 				feeder_load_row->description_embedded
 					/* memo */ );
-	}
-	else
-	if ( feeder_row->feeder_journal )
-	{
-		feeder_row->transaction_date_time =
-			/* --------------------------------------- */
-			/* Returns a component of either parameter */
-			/* --------------------------------------- */
-			feeder_row_journal_transaction_date_time(
-				feeder_row->feeder_transaction,
-				feeder_row->feeder_journal );
 	}
 
 	return feeder_row;
@@ -1497,11 +1285,8 @@ int feeder_row_insert_count( LIST *feeder_row_list )
 	do {
 		feeder_row = list_get( feeder_row_list );
 
-		if ( feeder_row->feeder_journal
-		||   feeder_row->feeder_phrase_seek )
-		{
-			insert_count++;
-		}
+		if ( feeder_row->feeder_transaction ) insert_count++;
+
 	} while ( list_next( feeder_row_list ) );
 
 	return insert_count;
@@ -2046,19 +1831,25 @@ char *feeder_row_raw_display( FEEDER_ROW *feeder_row )
 	ptr += sprintf(
 		ptr,
 		"feeder_row_exist_seek?=%d; ",
-		(feeder_row->feeder_row_exist_seek)
+		(feeder_row->feeder_match->feeder_row_exist_seek)
 			? 1 : 0 );
 
 	ptr += sprintf(
 		ptr,
-		"feeder_journal?=%d; ",
-		(feeder_row->feeder_journal)
+		"feeder_journal_check?=%d; ",
+		(feeder_row->feeder_match->feeder_journal_check)
+			? 1 : 0 );
+
+	ptr += sprintf(
+		ptr,
+		"feeder_journal_amount?=%d; ",
+		(feeder_row->feeder_match->feeder_journal_amount)
 			? 1 : 0 );
 
 	ptr += sprintf(
 		ptr,
 		"feeder_phrase_seek?=%d; ",
-		(feeder_row->feeder_phrase_seek)
+		(feeder_row->feeder_match->feeder_phrase_seek)
 			? 1 : 0 );
 
 	ptr += sprintf(
@@ -2089,28 +1880,6 @@ char *feeder_row_raw_display( FEEDER_ROW *feeder_row )
 	return strdup( display );
 }
 
-double feeder_row_exist_sum( LIST *feeder_row_list )
-{
-	FEEDER_ROW *feeder_row;
-	double sum = 0.0;
-
-	if ( list_rewind( feeder_row_list ) )
-	do {
-		feeder_row = list_get( feeder_row_list );
-
-		if ( feeder_row->feeder_row_exist_seek )
-		{
-			sum +=
-				feeder_row->
-					feeder_row_exist_seek->
-					file_row_amount;
-		}
-
-	} while ( list_next( feeder_row_list ) );
-
-	return sum;
-}
-
 boolean feeder_row_list_status_out_of_balance_boolean( LIST *feeder_row_list )
 {
 	FEEDER_ROW *feeder_row;
@@ -2138,13 +1907,7 @@ boolean feeder_row_list_non_match_boolean( LIST *feeder_row_list )
 	do {
 		feeder_row = list_get( feeder_row_list );
 
-		if (	!feeder_row->feeder_row_exist_seek
-		&&	!feeder_row->feeder_journal
-		&&	!feeder_row->feeder_phrase_seek
-		&&	!feeder_row->liability_entity )
-		{
-			return 1;
-		}
+		if ( feeder_row->feeder_match->non_match_boolean ) return 1;
 
 	} while ( list_next( feeder_row_list ) );
 

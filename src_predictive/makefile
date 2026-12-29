@@ -129,7 +129,8 @@ FEEDER_LIBRARY=								\
 		exchange_csv.o						\
 		feeder.o						\
 		feeder_row.o						\
-		feeder_branch.o						\
+		feeder_match.o						\
+		feeder_row_exist.o					\
 		feeder_load_row.o					\
 		feeder_journal.o					\
 		feeder_account.o					\
@@ -946,9 +947,13 @@ feeder_row.o: feeder_row.c feeder_row.h
 	${CC}	${CFLAGS} -I${LIBRARY}					\
 		-c feeder_row.c
 
-feeder_branch.o: feeder_branch.c feeder_branch.h
+feeder_match.o: feeder_match.c feeder_match.h
 	${CC}	${CFLAGS} -I${LIBRARY}					\
-		-c feeder_branch.c
+		-c feeder_match.c
+
+feeder_row_exist.o: feeder_row_exist.c feeder_row_exist.h
+	${CC}	${CFLAGS} -I${LIBRARY}					\
+		-c feeder_row_exist.c
 
 feeder_transaction.o: feeder_transaction.c feeder_transaction.h
 	${CC}	${CFLAGS} -I${LIBRARY}					\

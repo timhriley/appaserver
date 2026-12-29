@@ -22,6 +22,7 @@
 #include "feeder_transaction.h"
 #include "feeder_phrase.h"
 #include "feeder_journal.h"
+#include "feeder_match.h"
 
 #define FEEDER_ROW_TABLE		"feeder_row"
 
@@ -64,59 +65,11 @@ enum feeder_row_status {
 
 typedef struct
 {
-	char *feeder_date;
-	char *file_row_description;
-	char *transaction_date_time;
-	double file_row_amount;
-	double file_row_balance;
-} FEEDER_ROW_EXIST;
-
-/* Usage */
-/* ----- */
-LIST *feeder_row_exist_list(
-		const char *feeder_row_table,
-		char *feeder_account_name,
-		char *feeder_match_minimum_date );
-
-/* Process */
-/* ------- */
-
-/* Returns static memory */
-/* --------------------- */
-char *feeder_row_exist_where(
-		char *feeder_account_name,
-		char *feeder_match_minimum_date );
-
-/* Returns heap memory */
-/* ------------------- */
-char *feeder_row_exist_system_string(
-		const char *feeder_row_exist_select,
-		const char *feeder_row_table,
-		char *feeder_row_exist_where );
-
-FEEDER_ROW_EXIST *feeder_row_exist_parse(
-		char *input );
-
-FEEDER_ROW_EXIST *feeder_row_exist_calloc(
-		void );
-
-/* Usage */
-/* ----- */
-FEEDER_ROW_EXIST *feeder_row_exist_seek(
-		char *international_date,
-		char *description_embedded,
-		LIST *feeder_row_exist_list );
-
-typedef struct
-{
 	char *fund_name;
 	char *feeder_account_name;
+	FEEDER_MATCH *feeder_match;
 	FEEDER_LOAD_ROW *feeder_load_row;
 	int feeder_row_number;
-	FEEDER_ROW_EXIST *feeder_row_exist_seek;
-	FEEDER_JOURNAL *feeder_journal;
-	FEEDER_PHRASE *feeder_phrase_seek;
-	LIABILITY_ENTITY *liability_entity;
 	FEEDER_TRANSACTION *feeder_transaction;
 	char *transaction_date_time;
 
@@ -469,11 +422,6 @@ char *feeder_row_insert_string(
 		char *contact_key,
 		char *transaction_date_time,
 		char *feeder_row_phrase );
-
-/* Usage */
-/* ----- */
-double feeder_row_exist_sum(
-		LIST *feeder_row_list );
 
 /* Usage */
 /* ----- */

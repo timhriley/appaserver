@@ -8,9 +8,10 @@
 
 #include "list.h"
 #include "boolean.h"
+#include "feeder_row_exist.h"
 #include "feeder_phrase.h"
 #include "feeder_journal.h"
-
+#include "liability.h"
 
 typedef struct
 {
@@ -19,6 +20,7 @@ typedef struct
 	FEEDER_JOURNAL *feeder_journal_amount;
 	FEEDER_PHRASE *feeder_phrase_seek;
 	LIABILITY_ENTITY *liability_entity;
+	boolean non_match_boolean;
 } FEEDER_MATCH;
 
 /* Usage */
@@ -35,6 +37,7 @@ FEEDER_MATCH *feeder_match_new(
 		int check_number,
 		char *description_space_trim,
 		char *description_embedded,
+		LIST *feeder_phrase_list,
 		LIST *feeder_row_exist_list,
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
