@@ -365,13 +365,6 @@ FILE *feeder_row_list_display_pipe(
 
 /* Usage */
 /* ----- */
-LIABILITY_ENTITY *feeder_row_liability_entity(
-		double exchange_journal_amount,
-		LIST *liability_entity_list,
-		FEEDER_PHRASE *feeder_phrase_seek );
-
-/* Usage */
-/* ----- */
 
 /* Returns display_pipe or null */
 /* ---------------------------- */
@@ -386,7 +379,8 @@ FILE *feeder_row_display_output(
 /* ------------------- */
 char *feeder_row_display_results(
 		FEEDER_ROW_EXIST *feeder_exist_row_seek,
-		FEEDER_JOURNAL *feeder_journal,
+		FEEDER_JOURNAL *feeder_journal_check,
+		FEEDER_JOURNAL *feeder_journal_amount,
 		FEEDER_PHRASE *feeder_phrase_seek,
 		LIABILITY_ENTITY *liability_entity );
 
@@ -407,6 +401,18 @@ void feeder_row_list_insert(
 		LIST *feeder_row_list,
 		boolean predictive_fund_boolean,
 		boolean entity_contact_key_boolean );
+
+/* Process */
+/* ------- */
+JOURNAL *feeder_row_journal(
+		char *fund_name,
+		FEEDER_JOURNAL *feeder_journal_check,
+		FEEDER_JOURNAL *feeder_journal_amount,
+		FEEDER_PHRASE *feeder_phrase_seek,
+		/* ------------------------------------------ */
+		/* See feeder_row_transaction_date_time_set() */
+		/* ------------------------------------------ */
+		char *transaction_date_time );
 
 /* Usage */
 /* ----- */
@@ -433,20 +439,6 @@ char *feeder_row_list_insert_field(
 		const char *entity_contact_key_column,
 		boolean predictive_fund_boolean,
 		boolean entity_contact_key_boolean );
-
-/* Usage */
-/* ----- */
-
-/* Safely returns */
-/* -------------- */
-JOURNAL *feeder_row_journal(
-		char *fund_name,
-		FEEDER_JOURNAL *feeder_journal,
-		FEEDER_PHRASE *feeder_phrase_seek,
-		/* ------------------------------------------ */
-		/* See feeder_row_transaction_date_time_set() */
-		/* ------------------------------------------ */
-		char *transaction_date_time );
 
 /* Usage */
 /* ----- */

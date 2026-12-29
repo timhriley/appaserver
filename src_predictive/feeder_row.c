@@ -193,29 +193,23 @@ void feeder_row_list_insert(
 	do {
 		feeder_row = list_get( feeder_row_list );
 
-		if ( feeder_row->feeder_row_exist_seek )
-		{
-			continue;
-		}
-
-		if ( !feeder_row->feeder_phrase_seek
-		&&   !feeder_row->feeder_journal )
+		if ( feeder_row->feeder_match->feeder_row_exist_seek )
 		{
 			continue;
 		}
 
 		journal =
-		   /* -------------- */
-		   /* Safely returns */
-		   /* -------------- */
 		   feeder_row_journal(
 			fund_name,
-			feeder_row->feeder_journal,
-			feeder_row->feeder_phrase_seek,
+			feeder_row->feeder_match->feeder_journal_check,
+			feeder_row->feeder_match->feeder_journal_amount,
+			feeder_row->feeder_match->feeder_phrase_seek,
 			/* ------------------------------------------ */
 			/* See feeder_row_transaction_date_time_set() */
 			/* ------------------------------------------ */
 			feeder_row->transaction_date_time );
+
+		if ( !journal ) continue;
 
 		insert_string =
 			/* ------------------- */
@@ -568,10 +562,13 @@ char *feeder_row_exist_system_string(
 
 JOURNAL *feeder_row_journal(
 		char *fund_name,
-		FEEDER_JOURNAL *feeder_journal,
+		FEEDER_JOURNAL *feeder_journal_check,
+		FEEDER_JOURNAL *feeder_journal_amount,
 		FEEDER_PHRASE *feeder_phrase_seek,
 		char *transaction_date_time )
 {
+	JOURNAL *journal = {0};
+
 	if ( !transaction_date_time )
 	{
 		char message[ 128 ];
@@ -587,24 +584,47 @@ JOURNAL *feeder_row_journal(
 
 	if ( feeder_phrase_seek )
 	{
-		return
-		journal_new(
-			fund_name,
-			feeder_phrase_seek->full_name,
-			feeder_phrase_seek->contact_key,
-			transaction_date_time,
-			(char *)0 /* account_name */ );
+		journal =
+			/* -------------- */
+			/* Safely returns */
+			/* -------------- */
+			journal_new(
+				fund_name,
+				feeder_phrase_seek->full_name,
+				feeder_phrase_seek->contact_key,
+				transaction_date_time,
+				(char *)0 /* account_name */ );
 	}
 	else
+	if ( feeder_journal_check )
 	{
-		return
-		journal_new(
-			fund_name,
-			feeder_journal->full_name,
-			feeder_journal->contact_key,
-			transaction_date_time,
-			(char *)0 /* account_name */ );
+		journal =
+			/* -------------- */
+			/* Safely returns */
+			/* -------------- */
+			journal_new(
+				fund_name,
+				feeder_journal_check->full_name,
+				feeder_journal_check->contact_key,
+				transaction_date_time,
+				(char *)0 /* account_name */ );
 	}
+	else
+	if ( feeder_journal_amount )
+	{
+		journal =
+			/* -------------- */
+			/* Safely returns */
+			/* -------------- */
+			journal_new(
+				fund_name,
+				feeder_journal_amount->full_name,
+				feeder_journal_amount->contact_key,
+				transaction_date_time,
+				(char *)0 /* account_name */ );
+	}
+
+	return journal;
 }
 
 char *feeder_row_phrase( FEEDER_PHRASE *feeder_phrase_seek )
@@ -835,10 +855,11 @@ FILE *feeder_row_display_output(
 		/* Returns heap memory */
 		/* ------------------- */
 		feeder_row_display_results(
-			feeder_row->feeder_row_exist_seek,
-			feeder_row->feeder_journal,
-			feeder_row->feeder_phrase_seek,
-			feeder_row->liability_entity );
+			feeder_row->feeder_match->feeder_row_exist_seek,
+			feeder_row->feeder_match->feeder_journal_check,
+			feeder_row->feeder_match->feeder_journal_amount,
+			feeder_row->feeder_match->feeder_phrase_seek,
+			feeder_row->feeder_match->liability_entity );
 
 	strcpy(	feeder_row_calculate_balance_string,
 		/* --------------------- */
@@ -947,7 +968,8 @@ char *feeder_row_status_string(
 
 char *feeder_row_display_results(
 		FEEDER_ROW_EXIST *feeder_row_exist_seek,
-		FEEDER_JOURNAL *feeder_journal,
+		FEEDER_JOURNAL *feeder_journal_check,
+		FEEDER_JOURNAL *feeder_journal_amount,
 		FEEDER_PHRASE *feeder_phrase,
 		LIABILITY_ENTITY *liability_entity )
 {
@@ -963,28 +985,26 @@ char *feeder_row_display_results(
 			feeder_row_exist_seek->transaction_date_time );
 	}
 	else
-	if ( feeder_journal )
+	if ( feeder_journal_check )
 	{
-		if ( feeder_journal->check_number )
-		{
-			snprintf(
-				buffer,
-				sizeof ( buffer ),
-				"Matched check# %d/%s/%s",
-				feeder_journal->check_number,
-				feeder_journal->full_name,
-				feeder_journal->transaction_date_time );
-		}
-		else
-		{
-			snprintf(
-				buffer,
-				sizeof ( buffer ),
-				"Matched amount: %.2lf/%s/%s",
-				feeder_journal->amount,
-				feeder_journal->full_name,
-				feeder_journal->transaction_date_time );
-		}
+		snprintf(
+			buffer,
+			sizeof ( buffer ),
+			"Matched check# %d/%s/%s",
+			feeder_journal_check->check_number,
+			feeder_journal_check->full_name,
+			feeder_journal_check->transaction_date_time );
+	}
+	else
+	if ( feeder_journal_amount )
+	{
+		snprintf(
+			buffer,
+			sizeof ( buffer ),
+			"Matched amount: %.2lf/%s/%s",
+			feeder_journal_amount->amount,
+			feeder_journal_amount->full_name,
+			feeder_journal_amount->transaction_date_time );
 	}
 	else
 	if ( feeder_phrase )
