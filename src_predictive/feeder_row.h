@@ -26,12 +26,6 @@
 
 #define FEEDER_ROW_TABLE		"feeder_row"
 
-#define FEEDER_ROW_EXIST_SELECT		"feeder_date,"			\
-					"file_row_description,"		\
-					"transaction_date_time,"	\
-					"file_row_amount,"		\
-					"file_row_balance"
-
 #define FEEDER_ROW_SELECT		"feeder_account,"		\
 					"feeder_load_date_time,"	\
 					"feeder_row_number,"		\

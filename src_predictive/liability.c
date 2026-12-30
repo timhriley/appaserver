@@ -1117,7 +1117,7 @@ LIABILITY_CALCULATE *liability_calculate_new( void )
 	if ( !list_length( liability_calculate->liability_entity_list ) )
 	{
 		free( liability_calculate );
-		return (LIABILITY_CALCULATE *)0;
+		return NULL;
 	}
 	else
 	{

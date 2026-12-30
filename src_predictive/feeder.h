@@ -61,7 +61,6 @@ typedef struct
 	char *account_uncleared_checks_string;
 	LIST *feeder_journal_list;
 	LIABILITY_CALCULATE *liability_calculate;
-	LIST *liability_entity_list;
 	LIST *feeder_row_list;
 	int feeder_row_count;
 	boolean feeder_row_list_non_match_boolean;
