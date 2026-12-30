@@ -23,6 +23,7 @@
 #include "account.h"
 #include "journal.h"
 #include "predictive.h"
+#include "receivable.h"
 #include "liability.h"
 
 LIABILITY *liability_entity_fetch(
@@ -107,6 +108,9 @@ LIABILITY *liability_entity_fetch(
 			liability->journal_credit_debit_difference_sum );
 
 	liability->liability_account_list =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
 		liability_account_list_new(
 			liability->journal_system_list );
 
@@ -229,6 +233,9 @@ LIABILITY *liability_account_fetch(
 			liability->journal_credit_debit_difference_sum );
 
 	liability->liability_account_list =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
 		liability_account_list_new(
 			liability->journal_system_list );
 
@@ -858,8 +865,8 @@ LIABILITY_PAYMENT *liability_payment_calloc( void )
 }
 
 LIABILITY_ACCOUNT *liability_account_getset(
-			LIST *list,
-			char *account_name )
+		LIST *list,
+		char *account_name )
 {
 	LIABILITY_ACCOUNT *liability_account;
 
@@ -874,19 +881,7 @@ LIABILITY_ACCOUNT *liability_account_getset(
 		exit( 1 );
 	}
 
-	if ( !list_rewind( list ) )
-	{
-		liability_account =
-			liability_account_new(
-				account_name );
-
-		list_set(
-			list,
-			liability_account );
-
-		return liability_account;
-	}
-
+	if ( list_rewind( list ) )
 	do {
 		liability_account = list_get( list );
 
@@ -955,21 +950,17 @@ LIABILITY_ACCOUNT_LIST *liability_account_list_new(
 	JOURNAL *journal;
 	LIABILITY_ACCOUNT *liability_account;
 
-	if ( !list_rewind( journal_system_list ) )
-	{
-		return (LIABILITY_ACCOUNT_LIST *)0;
-	}
-
 	liability_account_list = liability_account_list_calloc();
 	liability_account_list->list = list_new();
 
+	if ( list_rewind( journal_system_list ) )
 	do {
 		journal = list_get( journal_system_list );
 
 		liability_account =
-			/* --------------- */
-			/* Always succeeds */
-			/* --------------- */
+			/* -------------- */
+			/* Safely returns */
+			/* -------------- */
 			liability_account_getset(
 				liability_account_list->list,
 				journal->account_name );
@@ -986,6 +977,12 @@ LIABILITY_ACCOUNT_LIST *liability_account_list_new(
 		}
 
 	} while( list_next( journal_system_list ) );
+
+	if ( !list_length( liability_account_list->list ) )
+	{
+		list_free( liability_account_list->list );
+		liability_account_list->list = NULL;
+	}
 
 	return liability_account_list;
 }
@@ -1526,6 +1523,9 @@ void liability_calculate_stdout(
 		&&   liability_entity->amount_due > 0.0 )
 		{
 			printf(	"%s\n",
+				/* -------------------------- */
+				/* Returns static[128] memory */
+				/* -------------------------- */
 				liability_entity_display(
 					contact_key_boolean,
 					liability_entity ) );

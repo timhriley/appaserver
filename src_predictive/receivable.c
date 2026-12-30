@@ -10,6 +10,7 @@
 #include "timlib.h"
 #include "String.h"
 #include "appaserver_error.h"
+#include "sql.h"
 #include "entity.h"
 #include "predictive.h"
 #include "journal.h"
@@ -124,6 +125,9 @@ RECEIVABLE *receivable_fetch(
 			receivable->journal_debit_credit_difference_sum );
 
 	receivable->receivable_account_list =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
 		receivable_account_list_new(
 			receivable->journal_system_list );
 
@@ -195,17 +199,7 @@ RECEIVABLE_ACCOUNT *receivable_account_getset(
 			message );
 	}
 
-	if ( !list_rewind( list ) )
-	{
-		receivable_account =
-			receivable_account_new(
-				account_name );
-
-		list_set( list, receivable_account );
-
-		return receivable_account;
-	}
-
+	if ( list_rewind( list ) )
 	do {
 		receivable_account = list_get( list );
 
@@ -274,21 +268,17 @@ RECEIVABLE_ACCOUNT_LIST *receivable_account_list_new(
 	JOURNAL *journal;
 	RECEIVABLE_ACCOUNT *receivable_account;
 
-	if ( !list_rewind( journal_system_list ) )
-	{
-		return (RECEIVABLE_ACCOUNT_LIST *)0;
-	}
-
 	receivable_account_list = receivable_account_list_calloc();
 	receivable_account_list->list = list_new();
 
+	if ( list_rewind( journal_system_list ) )
 	do {
 		journal = list_get( journal_system_list );
 
 		receivable_account =
-			/* --------------- */
-			/* Always succeeds */
-			/* --------------- */
+			/* -------------- */
+			/* Safely returns */
+			/* -------------- */
 			receivable_account_getset(
 				receivable_account_list->list,
 				journal->account_name );
@@ -305,6 +295,12 @@ RECEIVABLE_ACCOUNT_LIST *receivable_account_list_new(
 		}
 
 	} while ( list_next( journal_system_list ) );
+
+	if ( !list_length( receivable_account_list->list ) )
+	{
+		list_free( receivable_account_list->list );
+		receivable_account_list->list = NULL;
+	}
 
 	return receivable_account_list;
 }
@@ -330,5 +326,234 @@ RECEIVABLE_ACCOUNT_LIST *receivable_account_list_calloc( void )
 double receivable_expected( double journal_debit_credit_difference_sum )
 {
 	return journal_debit_credit_difference_sum;
+}
+
+char *receivable_entity_display(
+		boolean contact_key_boolean,
+		RECEIVABLE_ENTITY *receivable_entity )
+{
+	static char display[ 128 ];
+
+	if ( !receivable_entity )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: receivable_entity is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	snprintf(
+		display,
+		sizeof ( display ),
+		"%s [%.2lf]",
+		/* --------------------- */
+		/* Returns static memory */
+		/* --------------------- */
+		entity_name_display(
+			SQL_DELIMITER,
+			receivable_entity->
+				entity->
+				full_name,
+			receivable_entity->
+				entity->
+				contact_key,
+			contact_key_boolean ),
+		receivable_entity->amount_expected );
+
+	return display;
+}
+
+LIST *receivable_entity_distinct_entity_list(
+		LIST *account_receivable_name_list,
+		LIST *journal_account_distinct_entity_list,
+		boolean fund_boolean,
+		boolean contact_key_boolean,
+		ENTITY_SELF *entity_self )
+{
+	ENTITY *entity;
+	RECEIVABLE_ENTITY *receivable_entity;
+	LIST *receivable_entity_list = list_new();
+
+	if ( !entity_self )
+	{
+		char message[ 128 ];
+
+		sprintf(message, "entity_self is empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
+	if ( list_rewind( journal_account_distinct_entity_list ) )
+	do {
+		entity =
+			list_get(
+				journal_account_distinct_entity_list );
+
+		if ( entity_match_boolean(
+			entity_self->full_name,
+			entity_self->contact_key,
+			entity->full_name,
+			entity->contact_key ) )
+		{
+			continue;
+		}
+
+		if ( ( receivable_entity =
+				receivable_entity_account_list_new(
+					account_receivable_name_list,
+					fund_boolean,
+					contact_key_boolean,
+					entity ) ) )
+		{
+			list_set( receivable_entity_list, receivable_entity );
+		}
+
+	} while ( list_next( journal_account_distinct_entity_list ) );
+
+	if ( !list_length( receivable_entity_list ) )
+	{
+		list_free( receivable_entity_list );
+		receivable_entity_list = NULL;
+	}
+
+	return receivable_entity_list;
+}
+
+LIST *receivable_entity_distinct_account_name_list(
+		LIST *receivable_account_list )
+{
+	LIST *list = list_new();
+	RECEIVABLE_ACCOUNT *receivable_account;
+
+	if ( list_rewind( receivable_account_list ) )
+	do {
+		receivable_account =
+			list_get(
+				receivable_account_list );
+
+		list_set_unique(
+			list,
+			receivable_account->account_name );
+
+	} while ( list_next( receivable_account_list ) );
+
+	if ( !list_length( list ) )
+	{
+		list_free( list );
+		list = NULL;
+	}
+
+	return list;
+}
+
+RECEIVABLE_ENTITY *receivable_entity_account_list_new(
+		LIST *account_receivable_name_list,
+		boolean fund_boolean,
+		boolean contact_key_boolean,
+		ENTITY *entity )
+{
+	RECEIVABLE_ENTITY *receivable_entity;
+
+	if ( !entity )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: entity is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	if ( !list_length( account_receivable_name_list ) ) return NULL;
+
+	receivable_entity = receivable_entity_calloc();
+	receivable_entity->entity = entity;
+
+	if ( ! ( receivable_entity->receivable =
+			receivable_fetch(
+				entity->full_name,
+				entity->contact_key,
+				fund_boolean,
+				contact_key_boolean,
+				account_receivable_name_list ) ) )
+	{
+		free( receivable_entity );
+		return NULL;
+	}
+
+	if ( !receivable_entity->
+		receivable->
+		receivable_account_list )
+	{
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"receivable_entity->receivable is incomplete." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
+	receivable_entity->amount_expected =
+		receivable_entity_amount_expected(
+			receivable_entity->receivable->expected );
+
+	receivable_entity->distinct_account_name_list =
+		receivable_entity_distinct_account_name_list(
+			receivable_entity->
+				receivable->
+				receivable_account_list->
+				list
+				/* receivable_account_list */ );
+
+	if ( list_length(
+		receivable_entity->distinct_account_name_list ) == 1 )
+	{
+		receivable_entity->single_account_name =
+			list_first(
+				receivable_entity->distinct_account_name_list );
+	}
+
+	return receivable_entity;
+}
+
+double receivable_entity_amount_expected( double receivable_expected )
+{
+	return receivable_expected;
+}
+
+RECEIVABLE_ENTITY *receivable_entity_calloc( void )
+{
+	RECEIVABLE_ENTITY *receivable_entity;
+
+	if ( ! ( receivable_entity =
+			calloc( 1, sizeof ( RECEIVABLE_ENTITY ) ) ) )
+	{
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"calloc() returned empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
+	return receivable_entity;
 }
 

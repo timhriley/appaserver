@@ -54,6 +54,9 @@ typedef struct
 
 /* Usage */
 /* ----- */
+
+/* Safely returns */
+/* -------------- */
 LIABILITY_ACCOUNT_LIST *
 	liability_account_list_new(
 		LIST *journal_system_list );
@@ -186,23 +189,6 @@ typedef struct
 
 /* Usage */
 /* ----- */
-LIST *liability_entity_account_list(
-		LIST *liability_account_entity_list,
-		boolean predictive_fund_boolean,
-		boolean entity_contact_key_boolean );
-
-/* Usage */
-/* ----- */
-LIST *liability_entity_distinct_entity_list(
-		LIST *account_current_liability_name_list,
-		LIST *journal_account_distinct_entity_list,
-		LIST *account_receivable_name_list,
-		boolean predictive_fund_boolean,
-		boolean entity_contact_key_boolean,
-		ENTITY_SELF *entity_self );
-
-/* Usage */
-/* ----- */
 LIABILITY_ENTITY *liability_entity_account_name_new(
 		char *account_name,
 		ENTITY *entity,
@@ -238,17 +224,34 @@ LIABILITY_ENTITY *liability_entity_seek(
 
 /* Usage */
 /* ----- */
-LIST *liability_entity_distinct_account_name_list(
-		LIST *liability_account_list );
 
-/* Driver */
-/* ------ */
-
-/* Returns static memory */
-/* --------------------- */
+/* Returns static[128] memory */
+/* -------------------------- */
 char *liability_entity_display(
 		boolean entity_contact_key_boolean,
 		LIABILITY_ENTITY *liability_entity );
+
+/* Usage */
+/* ----- */
+LIST *liability_entity_account_list(
+		LIST *liability_account_entity_list,
+		boolean predictive_fund_boolean,
+		boolean entity_contact_key_boolean );
+
+/* Usage */
+/* ----- */
+LIST *liability_entity_distinct_entity_list(
+		LIST *account_current_liability_name_list,
+		LIST *journal_account_distinct_entity_list,
+		LIST *account_receivable_name_list,
+		boolean predictive_fund_boolean,
+		boolean entity_contact_key_boolean,
+		ENTITY_SELF *entity_self );
+
+/* Usage */
+/* ----- */
+LIST *liability_entity_distinct_account_name_list(
+		LIST *liability_account_list );
 
 typedef struct
 {
