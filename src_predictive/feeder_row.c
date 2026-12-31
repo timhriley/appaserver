@@ -1218,6 +1218,10 @@ FEEDER_ROW *feeder_row_new(
 					feeder_match->
 					liability_entity
 					/* Mutually exclusive */,
+				feeder_row->
+					feeder_match->
+					receivable_entity
+					/* Mutually exclusive */,
 				feeder_load_row->exchange_journal_amount,
 				feeder_row->transaction_date_time,
 				feeder_load_row->description_embedded

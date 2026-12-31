@@ -15,6 +15,7 @@
 #include "journal.h"
 #include "account.h"
 #include "liability.h"
+#include "receivable.h"
 #include "feeder_phrase.h"
 #include "feeder_transaction.h"
 
@@ -35,7 +36,9 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 		char *feeder_account_name,
 		FEEDER_PHRASE *feeder_phrase_seek
 			/* Mutually exclusive */,
-		LIABILITY_ENTITY *liability_entity
+		LIABILITY_ENTITY *feeder_row_liability_entity
+			/* Mutually exclusive */,
+		RECEIVABLE_ENTITY *feeder_row_receivable_entity
 			/* Mutually exclusive */,
 		double exchange_journal_amount,
 		char *transaction_date_time,

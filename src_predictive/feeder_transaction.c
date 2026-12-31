@@ -49,6 +49,7 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 		char *feeder_account_name,
 		FEEDER_PHRASE *feeder_phrase_seek,
 		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity,
 		double amount,
 		char *transaction_date_time,
 		char *memo )
