@@ -161,18 +161,6 @@ POST_CHOOSE_FOLDER *post_choose_folder_new(
 			state,
 			post_choose_folder->form_name );
 
-{
-char message[ 65536 ];
-snprintf(
-	message,
-	sizeof ( message ),
-	"%s/%s()/%d: prompt_insert_boolean=%d\n",
-	__FILE__,
-	__FUNCTION__,
-	__LINE__,
-	post_choose_folder->prompt_insert_boolean );
-msg( "timriley", message );
-}
 	post_choose_folder->table_insert_boolean =
 		post_choose_folder_table_insert_boolean(
 			APPASERVER_INSERT_STATE,

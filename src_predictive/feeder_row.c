@@ -660,7 +660,8 @@ FILE *feeder_row_display_output(
 			feeder_row->feeder_match->feeder_journal_check,
 			feeder_row->feeder_match->feeder_journal_amount,
 			feeder_row->feeder_match->feeder_phrase_seek,
-			feeder_row->feeder_match->liability_entity );
+			feeder_row->feeder_match->liability_entity,
+			feeder_row->feeder_match->receivable_entity );
 
 	strcpy(	feeder_row_calculate_balance_string,
 		/* --------------------- */
@@ -772,9 +773,11 @@ char *feeder_row_display_results(
 		FEEDER_JOURNAL *feeder_journal_check,
 		FEEDER_JOURNAL *feeder_journal_amount,
 		FEEDER_PHRASE *feeder_phrase,
-		LIABILITY_ENTITY *liability_entity )
+		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity )
 {
 	char buffer[ STRING_1K ];
+	char destination[ 256 ];
 
 	if ( feeder_row_exist_seek )
 	{
@@ -793,7 +796,9 @@ char *feeder_row_display_results(
 			sizeof ( buffer ),
 			"Matched check# %d/%s/%s",
 			feeder_journal_check->check_number,
-			feeder_journal_check->full_name,
+			string_initial_capital(
+				destination,
+				feeder_journal_check->full_name ),
 			feeder_journal_check->transaction_date_time );
 	}
 	else
@@ -804,7 +809,9 @@ char *feeder_row_display_results(
 			sizeof ( buffer ),
 			"Matched amount: %.2lf/%s/%s",
 			feeder_journal_amount->amount,
-			feeder_journal_amount->full_name,
+			string_initial_capital(
+				destination,
+				feeder_journal_amount->full_name ),
 			feeder_journal_amount->transaction_date_time );
 	}
 	else
@@ -815,7 +822,9 @@ char *feeder_row_display_results(
 			sizeof ( buffer ),
 			"Matched feeder phrase: %s<br>Entity: %s",
 			feeder_phrase->phrase,
-			feeder_phrase->full_name );
+			string_initial_capital(
+				destination,
+				feeder_phrase->full_name ) );
 	}
 	else
 	if ( liability_entity )
@@ -824,7 +833,20 @@ char *feeder_row_display_results(
 			buffer,
 			sizeof ( buffer ),
 			"Matched liability for Entity: %s",
-			liability_entity->entity->full_name );
+			string_initial_capital(
+				destination,
+				liability_entity->entity->full_name ) );
+	}
+	else
+	if ( receivable_entity )
+	{
+		snprintf(
+			buffer,
+			sizeof ( buffer ),
+			"Matched receivable for Entity: %s",
+			string_initial_capital(
+				destination,
+				receivable_entity->entity->full_name ) );
 	}
 	else
 	{
@@ -1196,7 +1218,8 @@ FEEDER_ROW *feeder_row_new(
 	}
 
 	if ( feeder_row->feeder_match->feeder_phrase_seek
-	||   feeder_row->feeder_match->liability_entity )
+	||   feeder_row->feeder_match->liability_entity
+	||   feeder_row->feeder_match->receivable_entity )
 	{
 		feeder_row->transaction_date_time =
 			/* ------------------- */

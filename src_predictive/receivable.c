@@ -646,7 +646,7 @@ RECEIVABLE_CALCULATE *receivable_calculate_calloc( void )
 	return receivable_calculate;
 }
 
-void receivable_calculate_stdout(
+void receivable_calculate_stderr(
 		boolean contact_key_boolean,
 		LIST *receivable_entity_list )
 {
@@ -662,7 +662,8 @@ void receivable_calculate_stdout(
 			receivable_entity->amount_expected )
 		&&   receivable_entity->amount_expected > 0.0 )
 		{
-			printf(	"%s\n",
+			fprintf(stderr,
+				"%s\n",
 				/* -------------------------- */
 				/* Returns static[128] memory */
 				/* -------------------------- */

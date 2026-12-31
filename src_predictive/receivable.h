@@ -162,9 +162,9 @@ RECEIVABLE_CALCULATE *receivable_calculate_new(
 RECEIVABLE_CALCULATE *receivable_calculate_calloc(
 		void );
 
-/* Driver */
-/* ------ */
-void receivable_calculate_stdout(
+/* Usage */
+/* ----- */
+void receivable_calculate_stderr(
 		boolean entity_contact_key_boolean,
 		LIST *receivable_entity_list );
 

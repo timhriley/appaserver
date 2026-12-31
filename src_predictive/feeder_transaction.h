@@ -36,9 +36,9 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 		char *feeder_account_name,
 		FEEDER_PHRASE *feeder_phrase_seek
 			/* Mutually exclusive */,
-		LIABILITY_ENTITY *feeder_row_liability_entity
+		LIABILITY_ENTITY *feeder_match_liability_entity
 			/* Mutually exclusive */,
-		RECEIVABLE_ENTITY *feeder_row_receivable_entity
+		RECEIVABLE_ENTITY *feeder_match_receivable_entity
 			/* Mutually exclusive */,
 		double exchange_journal_amount,
 		char *transaction_date_time,
@@ -49,26 +49,29 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 FEEDER_TRANSACTION *feeder_transaction_calloc(
 		void );
 
-/* Returns a component of either parameter */
-/* --------------------------------------- */
+/* Returns a component of a parameter */
+/* ---------------------------------- */
 char *feeder_transaction_full_name(
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *feeder_row_liability_entity );
+		LIABILITY_ENTITY *feeder_match_liability_entity,
+		RECEIVABLE_ENTITY *feeder_match_receivable_entity );
 
-/* Returns a component of either parameter */
-/* --------------------------------------- */
+/* Returns a component of a parameter */
+/* ---------------------------------- */
 char *feeder_transaction_contact_key(
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *feeder_row_liability_entity );
+		LIABILITY_ENTITY *feeder_match_liability_entity,
+		RECEIVABLE_ENTITY *feeder_match_receivable_entity );
 
 /* Usage */
 /* ----- */
 
-/* Returns a component of either parameter */
-/* --------------------------------------- */
+/* Returns a component of a parameter */
+/* ---------------------------------- */
 char *feeder_transaction_nominal_account_name(
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *feeder_row_liability_entity );
+		LIABILITY_ENTITY *feeder_match_liability_entity,
+		RECEIVABLE_ENTITY *feeder_match_receivable_entity );
 
 /* Usage */
 /* ----- */

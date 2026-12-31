@@ -331,7 +331,8 @@ char *feeder_row_display_results(
 		FEEDER_JOURNAL *feeder_journal_check,
 		FEEDER_JOURNAL *feeder_journal_amount,
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *liability_entity );
+		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity );
 
 /* Usage */
 /* ----- */

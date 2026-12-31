@@ -74,14 +74,15 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 	}
 
 	if ( !feeder_phrase_seek
-	&&   !liability_entity )
+	&&   !liability_entity
+	&&   !receivable_entity )
 	{
 		char message[ 1024 ];
 
 		snprintf(
 			message,
 			sizeof ( message ),
-		"both feeder_phrase_seek and liability_entity are empty." );
+			"all parameters are empty." );
 
 		appaserver_error_stderr_exit(
 			__FILE__,
@@ -106,15 +107,32 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 			message );
 	}
 
+	if ( receivable_entity && !receivable_entity->entity )
+	{
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"receivable_entity->entity is empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
 	feeder_transaction = feeder_transaction_calloc();
 
 	feeder_transaction->nominal_account_name =
-		/* --------------------------------------- */
-		/* Returns a component of either parameter */
-		/* --------------------------------------- */
+		/* ---------------------------------- */
+		/* Returns a component of a parameter */
+		/* ---------------------------------- */
 		feeder_transaction_nominal_account_name(
 			feeder_phrase_seek,
-			liability_entity );
+			liability_entity,
+			receivable_entity );
 
 	if ( amount < 0.0 )
 	{
@@ -168,12 +186,14 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 	feeder_transaction->full_name =
 		feeder_transaction_full_name(
 			feeder_phrase_seek,
-			liability_entity );
+			liability_entity,
+			receivable_entity );
 
 	feeder_transaction->contact_key =
 		feeder_transaction_contact_key(
 			feeder_phrase_seek,
-			liability_entity );
+			liability_entity,
+			receivable_entity );
 
 	feeder_transaction->transaction =
 		transaction_binary(
@@ -207,17 +227,41 @@ FEEDER_TRANSACTION *feeder_transaction_new(
 
 char *feeder_transaction_nominal_account_name(
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *feeder_row_liability_entity )
+		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity )
 {
 	char *account_name;
+
+	if ( !feeder_phrase_seek
+	&&   !liability_entity
+	&&   !receivable_entity )
+	{
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"parameter is empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
 
 	if ( feeder_phrase_seek )
 		account_name =
 			feeder_phrase_seek->
 				nominal_account;
 	else
+	if ( liability_entity )
 		account_name =
-			feeder_row_liability_entity->
+			liability_entity->
+				single_account_name;
+	else
+		account_name =
+			receivable_entity->
 				single_account_name;
 
 	return account_name;
@@ -225,17 +269,43 @@ char *feeder_transaction_nominal_account_name(
 
 char *feeder_transaction_full_name(
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *feeder_row_liability_entity )
+		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity )
 {
 	char *full_name;
+
+	if ( !feeder_phrase_seek
+	&&   !liability_entity
+	&&   !receivable_entity )
+	{
+		char message[ 1024 ];
+
+		snprintf(
+			message,
+			sizeof ( message ),
+			"all parameters are empty." );
+
+		appaserver_error_stderr_exit(
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			message );
+	}
+
 
 	if ( feeder_phrase_seek )
 		full_name =
 			feeder_phrase_seek->
 				full_name;
 	else
+	if ( liability_entity )
 		full_name =
-			feeder_row_liability_entity->
+			liability_entity->
+				entity->
+				full_name;
+	else
+		full_name =
+			receivable_entity->
 				entity->
 				full_name;
 
@@ -244,7 +314,8 @@ char *feeder_transaction_full_name(
 
 char *feeder_transaction_contact_key(
 		FEEDER_PHRASE *feeder_phrase_seek,
-		LIABILITY_ENTITY *feeder_row_liability_entity )
+		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity )
 {
 	char *contact_key;
 
@@ -253,8 +324,14 @@ char *feeder_transaction_contact_key(
 			feeder_phrase_seek->
 				contact_key;
 	else
+	if ( liability_entity )
 		contact_key =
-			feeder_row_liability_entity->
+			liability_entity->
+				entity->
+				contact_key;
+	if ( receivable_entity )
+		contact_key =
+			receivable_entity->
 				entity->
 				contact_key;
 
