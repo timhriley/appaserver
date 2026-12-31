@@ -557,3 +557,143 @@ RECEIVABLE_ENTITY *receivable_entity_calloc( void )
 	return receivable_entity;
 }
 
+RECEIVABLE_CALCULATE *receivable_calculate_new( void )
+{
+	RECEIVABLE_CALCULATE *receivable_calculate;
+
+	receivable_calculate = receivable_calculate_calloc();
+
+	receivable_calculate->entity_contact_key_boolean =
+		entity_contact_key_boolean(
+			ENTITY_TABLE,
+			ENTITY_CONTACT_KEY_COLUMN );
+
+	receivable_calculate->account_receivable_name_list =
+		account_receivable_name_list(
+			ACCOUNT_TABLE,
+			SUBCLASSIFICATION_RECEIVABLE );
+
+	receivable_calculate->journal_account_distinct_entity_list =
+		journal_account_distinct_entity_list(
+			JOURNAL_TABLE,
+			receivable_calculate->
+				account_receivable_name_list
+					/* account_name_list */ );
+
+	if ( ! ( receivable_calculate->entity_self =
+			entity_self_fetch(
+				receivable_calculate->
+					entity_contact_key_boolean,
+				0 /* not fetch_entity_boolean */ ) ) )
+	{
+		fprintf(stderr,
+		"ERROR in %s/%s()/%d: entity_self_fetch() returned empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	receivable_calculate->predictive_fund_boolean =
+		predictive_fund_boolean(
+			PREDICTIVE_FUND_TABLE,
+			PREDICTIVE_FUND_COLUMN );
+
+	if ( list_length(
+		receivable_calculate->
+			journal_account_distinct_entity_list ) )
+	{
+		receivable_calculate->receivable_entity_list =
+			receivable_entity_distinct_entity_list(
+				receivable_calculate->
+					account_receivable_name_list,
+				receivable_calculate->
+					journal_account_distinct_entity_list,
+				receivable_calculate->
+					predictive_fund_boolean,
+				receivable_calculate->
+					entity_contact_key_boolean,
+				receivable_calculate->
+					entity_self );
+	}
+
+	if ( !list_length( receivable_calculate->receivable_entity_list ) )
+	{
+		free( receivable_calculate );
+		return NULL;
+	}
+	else
+	{
+		return receivable_calculate;
+	}
+}
+
+RECEIVABLE_CALCULATE *receivable_calculate_calloc( void )
+{
+	RECEIVABLE_CALCULATE *receivable_calculate;
+
+	if ( ! ( receivable_calculate =
+			calloc( 1, sizeof ( RECEIVABLE_CALCULATE ) ) ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: calloc() returned empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	return receivable_calculate;
+}
+
+void receivable_calculate_stdout(
+		boolean contact_key_boolean,
+		LIST *receivable_entity_list )
+{
+	RECEIVABLE_ENTITY *receivable_entity;
+
+	if ( list_rewind( receivable_entity_list ) )
+	do {
+		receivable_entity =
+			list_get(
+				receivable_entity_list );
+
+		if ( !float_virtually_zero(
+			receivable_entity->amount_expected )
+		&&   receivable_entity->amount_expected > 0.0 )
+		{
+			printf(	"%s\n",
+				/* -------------------------- */
+				/* Returns static[128] memory */
+				/* -------------------------- */
+				receivable_entity_display(
+					contact_key_boolean,
+					receivable_entity ) );
+		}
+
+	} while ( list_next( receivable_entity_list ) );
+}
+
+RECEIVABLE_ENTITY *receivable_entity_seek(
+		double amount_expected,
+		LIST *receivable_entity_list )
+{
+	RECEIVABLE_ENTITY *receivable_entity;
+
+	if ( list_rewind( receivable_entity_list ) )
+	do {
+		receivable_entity =
+			list_get(
+				receivable_entity_list );
+
+		if ( float_money_virtually_same(
+			amount_expected,
+			receivable_entity->amount_expected ) )
+		{
+			return receivable_entity;
+		}
+
+	} while ( list_next( receivable_entity_list ) );
+
+	return NULL;
+}

@@ -99,7 +99,8 @@ LIST *feeder_row_list(
 		LIST *feeder_exist_row_list,
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
-		LIST *liability_entity_list );
+		LIST *liability_entity_list,
+		LIST *receivable_entity_list );
 
 /* Process */
 /* ------- */
@@ -123,6 +124,7 @@ FEEDER_ROW *feeder_row_new(
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
 		LIST *liability_entity_list,
+		LIST *receivable_entity_list,
 		char *minimum_transaction_date_time,
 		int feeder_row_number );
 

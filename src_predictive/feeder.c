@@ -147,6 +147,7 @@ feeder_load_row_list_raw_display(
 			feeder->account_uncleared_checks_string );
 
 	feeder->liability_calculate = liability_calculate_new();
+	feeder->receivable_calculate = receivable_calculate_new();
 
 	feeder->feeder_row_list =
 		feeder_row_list(
@@ -168,6 +169,11 @@ feeder_load_row_list_raw_display(
 				? feeder->
 					liability_calculate->
 					liability_entity_list
+				: NULL,
+			(feeder->receivable_calculate)
+				? feeder->
+					receivable_calculate->
+					receivable_entity_list
 				: NULL );
 
 	feeder->feeder_row_count =

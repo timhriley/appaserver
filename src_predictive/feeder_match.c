@@ -27,7 +27,8 @@ FEEDER_MATCH *feeder_match_new(
 		LIST *feeder_row_exist_list,
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
-		LIST *liability_entity_list )
+		LIST *liability_entity_list,
+		LIST *receivable_entity_list )
 {
 	FEEDER_MATCH *feeder_match;
 
@@ -102,21 +103,31 @@ FEEDER_MATCH *feeder_match_new(
 				feeder_phrase_list );
 	}
 
-	if ( list_length( liability_entity_list )
-	&&   feeder_match->feeder_phrase_seek )
+	if ( feeder_match->feeder_phrase_seek )
 	{
-		feeder_match->liability_entity =
-			feeder_match_liability_entity(
-				exchange_journal_amount,
-				liability_entity_list,
-				feeder_match->feeder_phrase_seek );
-
-		if ( feeder_match->liability_entity )
+		if ( list_length( liability_entity_list ) )
 		{
-			feeder_match->feeder_phrase_seek = NULL;
+			feeder_match->liability_entity =
+				feeder_match_liability_entity(
+					exchange_journal_amount,
+					liability_entity_list,
+					feeder_match->feeder_phrase_seek );
+
+			if ( feeder_match->liability_entity )
+			{
+				feeder_match->feeder_phrase_seek = NULL;
+			}
 		}
+
+		return feeder_match;
 	}
-	else
+
+	feeder_match->receivable_entity =
+		feeder_match_receivable_entity(
+			exchange_journal_amount,
+			receivable_entity_list );
+
+	if ( !feeder_match->receivable_entity )
 	{
 		feeder_match->non_match_boolean = 1;
 	}
@@ -176,23 +187,37 @@ LIABILITY_ENTITY *feeder_match_liability_entity(
 			feeder_phrase_seek->contact_key,
 			liability_entity_list );
 
-	if ( liability_entity )
+	if ( liability_entity
+	&&   liability_entity->single_account_name )
 	{
-		if ( !liability_entity->single_account_name )
+		if ( float_money_virtually_same(
+			-exchange_journal_amount,
+			liability_entity->amount_due ) )
 		{
-			liability_entity = NULL;
-		}
-		else
-		{
-			if ( !float_money_virtually_same(
-				-exchange_journal_amount,
-				liability_entity->amount_due ) )
-			{
-				liability_entity = NULL;
-			}
+			return liability_entity;
 		}
 	}
 
-	return liability_entity;
+	return NULL;
 }
 
+RECEIVABLE_ENTITY *feeder_match_receivable_entity(
+		double exchange_journal_amount,
+		LIST *receivable_entity_list )
+{
+	RECEIVABLE_ENTITY *receivable_entity;
+
+	receivable_entity =
+		receivable_entity_seek(
+			exchange_journal_amount
+				/* amount_expected */,
+			receivable_entity_list );
+
+	if ( receivable_entity
+	&&   receivable_entity->single_account_name )
+	{
+		return receivable_entity;
+	}
+
+	return NULL;
+}

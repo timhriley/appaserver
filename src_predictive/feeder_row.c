@@ -1005,7 +1005,8 @@ LIST *feeder_row_list(
 		LIST *feeder_row_exist_list,
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
-		LIST *liability_entity_list )
+		LIST *liability_entity_list,
+		LIST *receivable_entity_list )
 {
 	LIST *list = list_new();
 	FEEDER_LOAD_ROW *feeder_load_row;
@@ -1045,6 +1046,7 @@ LIST *feeder_row_list(
 				account_uncleared_checks_string,
 				feeder_journal_list,
 				liability_entity_list,
+				receivable_entity_list,
 				minimum_transaction_date_time,
 				feeder_row_feeder_row_number(
 					reverse_order_boolean,
@@ -1083,6 +1085,7 @@ FEEDER_ROW *feeder_row_new(
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
 		LIST *liability_entity_list,
+		LIST *receivable_entity_list,
 		char *minimum_transaction_date_time,
 		int feeder_row_number )
 {
@@ -1131,7 +1134,8 @@ FEEDER_ROW *feeder_row_new(
 			feeder_row_exist_list,
 			account_uncleared_checks_string,
 			feeder_journal_list,
-			liability_entity_list );
+			liability_entity_list,
+			receivable_entity_list );
 
 	if ( feeder_row->feeder_match->non_match_boolean )
 		return feeder_row;
@@ -1254,7 +1258,8 @@ int feeder_row_insert_count( LIST *feeder_row_list )
 	do {
 		feeder_row = list_get( feeder_row_list );
 
-		if ( feeder_row->feeder_transaction ) insert_count++;
+		if ( !feeder_row->feeder_match->non_match_boolean )
+			insert_count++;
 
 	} while ( list_next( feeder_row_list ) );
 

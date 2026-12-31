@@ -123,8 +123,7 @@ LIST *receivable_entity_distinct_account_name_list(
 /* Usage */
 /* ----- */
 RECEIVABLE_ENTITY *receivable_entity_seek(
-		char *full_name,
-		char *contact_key,
+		double amount_expected,
 		LIST *receivable_entity_list );
 
 /* Usage */
@@ -144,4 +143,28 @@ LIST *receivable_entity_distinct_entity_list(
 		boolean predictive_fund_boolean,
 		boolean entity_contact_key_boolean,
 		ENTITY_SELF *entity_self );
+
+typedef struct
+{
+	boolean entity_contact_key_boolean;
+	LIST *account_receivable_name_list;
+	LIST *journal_account_distinct_entity_list;
+	boolean predictive_fund_boolean;
+	ENTITY_SELF *entity_self;
+	LIST *receivable_entity_list;
+} RECEIVABLE_CALCULATE;
+
+/* Usage */
+/* ----- */
+RECEIVABLE_CALCULATE *receivable_calculate_new(
+		void );
+
+RECEIVABLE_CALCULATE *receivable_calculate_calloc(
+		void );
+
+/* Driver */
+/* ------ */
+void receivable_calculate_stdout(
+		boolean entity_contact_key_boolean,
+		LIST *receivable_entity_list );
 

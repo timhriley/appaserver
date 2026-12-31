@@ -12,6 +12,7 @@
 #include "feeder_phrase.h"
 #include "feeder_journal.h"
 #include "liability.h"
+#include "receivable.h"
 
 typedef struct
 {
@@ -20,6 +21,7 @@ typedef struct
 	FEEDER_JOURNAL *feeder_journal_amount;
 	FEEDER_PHRASE *feeder_phrase_seek;
 	LIABILITY_ENTITY *liability_entity;
+	RECEIVABLE_ENTITY *receivable_entity;
 	boolean non_match_boolean;
 } FEEDER_MATCH;
 
@@ -41,7 +43,8 @@ FEEDER_MATCH *feeder_match_new(
 		LIST *feeder_row_exist_list,
 		char *account_uncleared_checks_string,
 		LIST *feeder_journal_list,
-		LIST *liability_entity_list );
+		LIST *liability_entity_list,
+		LIST *receivable_entity_list );
 
 /* Process */
 /* ------- */
@@ -54,4 +57,10 @@ LIABILITY_ENTITY *feeder_match_liability_entity(
 		double exchange_journal_amount,
 		LIST *liability_entity_list,
 		FEEDER_PHRASE *feeder_phrase_seek );
+
+/* Usage */
+/* ----- */
+RECEIVABLE_ENTITY *feeder_match_receivable_entity(
+		double exchange_journal_amount,
+		LIST *receivable_entity_list );
 
