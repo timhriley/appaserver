@@ -171,9 +171,10 @@ EXCHANGE_JOURNAL *exchange_journal_new(
 	exchange_journal->amount = atof( amount_string );
 
 	exchange_journal->journal->transaction_date_time =
-		/* ------------------- */
-		/* Returns heap memory */
-		/* ------------------- */
+		/* --------------------------------------------- */
+		/* Returns heap memory				 */
+		/* Not used. Needed to fill attribute in JOURNAL */
+		/* --------------------------------------------- */
 		exchange_journal_transaction_date_time(
 			date_posted );
 

@@ -675,11 +675,6 @@ char *feeder_load_row_raw_display( FEEDER_LOAD_ROW *feeder_load_row )
 
 	ptr += sprintf(
 		ptr,
-		"transaction_date_time=%s; ",
-		feeder_load_row->transaction_date_time );
-
-	ptr += sprintf(
-		ptr,
 		"international_date=%s; ",
 		feeder_load_row->international_date );
 

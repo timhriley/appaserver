@@ -63,6 +63,7 @@ FEEDER *feeder_fetch(
 
 	feeder = feeder_calloc();
 
+	feeder->reverse_order_boolean = reverse_order_boolean;
 	feeder->feeder_account_name = feeder_account_name;
 
 	feeder->predictive_fund_boolean =
@@ -293,6 +294,14 @@ void feeder_execute(
 			message );
 	}
 
+#ifdef NOT_DEFINED
+feeder_row_list_raw_display(
+	stderr,
+	feeder->feeder_row_list,
+	1 /* transaction_only_boolean */ );
+return;
+#endif
+
 	/* ---------------------------- */
 	/* May reset			*/
 	/* feeder_row->			*/
@@ -357,6 +366,11 @@ void feeder_execute(
 	printf( "<h3>Execute feeder row count: %d</h3>\n",
 		feeder->feeder_row_count );
 
+	feeder_row_list_display(
+		feeder->reverse_order_boolean,
+		feeder->feeder_row_list,
+		1 /* transaction_only_boolean */ );
+
 	process_execution_count_increment(
 		process_name );
 }
@@ -391,7 +405,8 @@ void feeder_display(
 
 	feeder_row_list_display(
 		reverse_order_boolean,
-		feeder->feeder_row_list );
+		feeder->feeder_row_list,
+		0 /* not transaction_only_boolean */ );
 
 	printf( "<h3>Non-execute feeder row count: %d</h3>\n",
 		feeder->feeder_row_count );

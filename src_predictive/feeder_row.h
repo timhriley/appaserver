@@ -249,10 +249,9 @@ double feeder_row_account_end_balance(
 /* Usage */
 /* ----- */
 
-/* Returns a component of either parameter */
-/* --------------------------------------- */
+/* Return component of parameter */
+/* ----------------------------- */
 char *feeder_row_journal_transaction_date_time(
-		FEEDER_TRANSACTION *feeder_transaction,
 		FEEDER_JOURNAL *feeder_journal );
 
 /* Usage */
@@ -297,7 +296,8 @@ LIST *feeder_row_error_extract_list(
 /* ----- */
 void feeder_row_list_display(
 		boolean reverse_order_boolean,
-		LIST *feeder_row_list );
+		LIST *feeder_row_list,
+		boolean transaction_only_boolean );
 
 /* Process */
 /* ------- */
@@ -354,14 +354,16 @@ void feeder_row_list_insert(
 
 /* Process */
 /* ------- */
+
+/* Should return something  */
+/* ------------------------ */
 JOURNAL *feeder_row_journal(
 		char *fund_name,
 		FEEDER_JOURNAL *feeder_journal_check,
 		FEEDER_JOURNAL *feeder_journal_amount,
 		FEEDER_PHRASE *feeder_phrase_seek,
-		/* ------------------------------------------ */
-		/* See feeder_row_transaction_date_time_set() */
-		/* ------------------------------------------ */
+		LIABILITY_ENTITY *liability_entity,
+		RECEIVABLE_ENTITY *receivable_entity,
 		char *transaction_date_time );
 
 /* Usage */
@@ -438,14 +440,6 @@ void feeder_row_transaction_insert(
 		boolean entity_contact_key_boolean,
 		LIST *feeder_row_list );
 
-/* Process */
-/* ------- */
-
-/* Set each feeder_row->transaction_date_time */
-/* ------------------------------------------ */
-void feeder_row_transaction_date_time_set(
-		LIST *feeder_row_list /* in/out */ );
-
 /* Usage */
 /* ----- */
 void feeder_row_journal_propagate(
@@ -466,7 +460,8 @@ LIST *feeder_row_extract_transaction_list(
 /* ----- */
 void feeder_row_list_raw_display(
 		FILE *stream,
-		LIST *feeder_row_list );
+		LIST *feeder_row_list,
+		boolean transaction_only_boolean );
 
 /* Process */
 /* ------- */
@@ -475,3 +470,20 @@ void feeder_row_list_raw_display(
 /* ------------------- */
 char *feeder_row_raw_display(
 		FEEDER_ROW *feeder_row );
+
+/* Usage */
+/* ----- */
+
+/* Set each feeder_row->transaction_date_time */
+/* ------------------------------------------ */
+void feeder_row_transaction_date_time_set(
+		LIST *feeder_row_list /* in/out */ );
+
+/* Process */
+/* ------- */
+
+/* Returns parameter or a component of a parameter */
+/* ----------------------------------------------- */
+char *feeder_row_execute_transaction_date_time(
+		char *transaction_date_time,
+		FEEDER_TRANSACTION *feeder_transaction );

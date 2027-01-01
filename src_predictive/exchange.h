@@ -4,8 +4,7 @@
 /* No warranty and freely available software. Visit appaserver.org	*/
 /* -------------------------------------------------------------------- */
 
-#ifndef EXCHANGE_H
-#define EXCHANGE_H
+#pragma once
 
 #include "list.h"
 #include "boolean.h"
@@ -56,8 +55,9 @@ boolean exchange_open_tag_boolean(
 		const char *exchange_ofx_tag,
 		LIST *exchange_file_list );
 
-/* Returns heap memory */
-/* ------------------- */
+/* Returns heap memory				 */
+/* Not used. Needed to fill attribute in JOURNAL */
+/* --------------------------------------------- */
 char *exchange_journal_transaction_date_time(
 		char *date_posted );
 
@@ -227,5 +227,3 @@ EXCHANGE_TRANSACTION *exchange_transaction_new(
 /* ------- */
 EXCHANGE_TRANSACTION *exchange_transaction_calloc(
 	void );
-
-#endif

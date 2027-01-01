@@ -49,6 +49,7 @@
 
 typedef struct
 {
+	boolean reverse_order_boolean;
 	char *feeder_account_name;
 	boolean predictive_fund_boolean;
 	char *predictive_fund_name;

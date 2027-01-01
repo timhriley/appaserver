@@ -178,4 +178,3 @@ void feeder_load_row_list_raw_display(
 /* ------------------- */
 char *feeder_load_row_raw_display(
 		FEEDER_LOAD_ROW *feeder_load_row );
-

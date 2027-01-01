@@ -1,6 +1,6 @@
 :
-# $APPASERVER_HOME/utility/git_merge_main.sh
-# ------------------------------------------
+# $APPASERVER_HOME/utility/git_destination_main.sh
+# ------------------------------------------------
 
 current_branch=$(git branch | grep '^*' | column.e 1)
 

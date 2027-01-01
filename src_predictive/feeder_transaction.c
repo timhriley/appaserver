@@ -317,7 +317,7 @@ char *feeder_transaction_contact_key(
 		LIABILITY_ENTITY *liability_entity,
 		RECEIVABLE_ENTITY *receivable_entity )
 {
-	char *contact_key;
+	char *contact_key = {0};;
 
 	if ( feeder_phrase_seek )
 		contact_key =
