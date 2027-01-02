@@ -115,7 +115,7 @@ POST_RECALL *post_recall_new(
 		return post_recall;
 	}
 
-	post_recall->one_folder =
+	post_recall->recall_folder =
 		/* -------------- */
 		/* Safely returns */
 		/* -------------- */
@@ -138,41 +138,22 @@ POST_RECALL *post_recall_new(
 			QUERY_EQUAL,
 			primary_data,
 			post_recall->
-				one_folder->
+				recall_folder->
 				folder_attribute_primary_key_list );
 
-	post_recall->query_drop_down =
+	post_recall->query_recall =
 		/* -------------- */
 		/* Safely returns */
 		/* -------------- */
-		query_drop_down_new(
+		query_recall_new(
 			application_name,
-			(char *)0 /* session_key */,
 			login_name,
-			(char *)0 /* role_name */,
-			(char *)0 /* state */,
-			post_recall->one_folder->folder_name
-				/* many_folder_name */,
-			(char *)0
-				/* one_folder_name */,
-			(char *)0 /* related_column */,
-			post_recall->one_folder->folder_attribute_list
-				/* one_folder_attribute_list */,
+			post_recall->recall_folder->folder_name,
+			post_recall->recall_folder->folder_attribute_list,
 			post_recall->
-				one_folder->
+				recall_folder->
 				populate_drop_down_process_name,
-			(LIST *)0 /* relation_mto1_list */,
-			post_recall->dictionary
-				/* drop_down_dictionary */,
-			(SECURITY_ENTITY *)0,
-			(LIST *)0 /* common_name_list */ );
-
-	post_recall->delimited_string =
-		/* -------------------------------------- */
-		/* Returns component of parameter or null */
-		/* -------------------------------------- */
-		post_recall_delimited_string(
-			post_recall->query_drop_down->delimited_list );
+			post_recall->dictionary );
 
 	post_recall->return_string =
 		/* ------------------------- */
@@ -182,8 +163,8 @@ POST_RECALL *post_recall_new(
 			ATTRIBUTE_MULTI_KEY_DELIMITER,
 			WIDGET_DROP_DOWN_LABEL_DELIMITER,
 			WIDGET_DROP_DOWN_DASH_DELIMITER,
-			post_recall->one_folder->no_initial_capital,
-			post_recall->delimited_string );
+			post_recall->recall_folder->no_initial_capital,
+			post_recall->query_recall->delimited_string );
 
 	return post_recall;
 }

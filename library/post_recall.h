@@ -20,10 +20,9 @@ typedef struct
 	LIST *relation_mto1_list;
 	LIST *relation_mto1_ajax_list;
 	RELATION_MTO1 *relation_mto1_ajax;
-	FOLDER *one_folder;
+	FOLDER *recall_folder;
 	DICTIONARY *dictionary;
-	QUERY_DROP_DOWN *query_drop_down;
-	char *delimited_string;
+	QUERY_RECALL *query_recall;
 	char *return_string;
 } POST_RECALL;
 

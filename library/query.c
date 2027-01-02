@@ -4684,18 +4684,6 @@ QUERY_DROP_DOWN_WHERE *query_drop_down_where_new(
 			0 /* relation_mto1_isa_list_length */,
 			(char *)0 /* attribute_not_null */ );
 
-{
-char message[ 65536 ];
-snprintf(
-	message,
-	sizeof ( message ),
-	"%s/%s()/%d: query_table_name=[%s]\n",
-	__FILE__,
-	__FUNCTION__,
-	__LINE__,
-	query_drop_down_where->query_table_name );
-msg( (char *)0, message );
-}
 	query_drop_down_where->
 		query_drop_down_list =
 			/* -------------- */
@@ -9072,3 +9060,250 @@ DICTIONARY *query_prompt_query_dictionary(
 
 	return query_dictionary;
 }
+
+QUERY_RECALL_FETCH *query_recall_fetch_new(
+		char *application_name,
+		char *login_name,
+		char *folder_name,
+		LIST *folder_attribute_list,
+		DICTIONARY *dictionary )
+{
+	QUERY_RECALL_FETCH *query_recall_fetch;
+
+	if ( !application_name
+	||   !login_name
+	||   !folder_name
+	||   !list_length( folder_attribute_list )
+	||   !dictionary_length( dictionary ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: parameter is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	query_recall_fetch = query_recall_fetch_calloc();
+
+	query_recall_fetch->destination_enum =
+		date_convert_login_name_enum(
+			application_name,
+			login_name );
+
+	query_recall_fetch->folder_attribute_primary_list =
+		folder_attribute_primary_list(
+			folder_name,
+			folder_attribute_list );
+
+	query_recall_fetch->query_select_list =
+		query_select_list(
+			query_recall_fetch->
+				folder_attribute_primary_list );
+
+	query_recall_fetch->query_select_list_string =
+		/* ------------------- */
+		/* Returns heap memory */
+		/* ------------------- */
+		query_select_list_string(
+			query_recall_fetch->query_select_list,
+			(LIST *)0 /* common_name_list */ );
+
+	query_recall_fetch->query_select_name_list =
+		query_select_name_list(
+			query_recall_fetch->query_select_list );
+
+	query_recall_fetch->where_string =
+		/* ------------------- */
+		/* Returns heap memory */
+		/* ------------------- */
+		query_recall_fetch_where_string(
+			query_recall_fetch->
+				folder_attribute_primary_list,
+			dictionary );
+
+	query_recall_fetch->query_system_string =
+		query_system_string(
+			application_name,
+			query_recall_fetch->query_select_list_string,
+			folder_name /* from_string */,
+			query_recall_fetch->where_string,
+			(char *)0 /* group_by_string */,
+			(char *)0 /* query_order_string */,
+			0 /* QUERY_DROP_DOWN_FETCH_MAX_ROWS */ );
+
+	query_recall_fetch->query_fetch =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
+		query_fetch_new(
+			folder_name,
+			folder_attribute_list,
+			query_recall_fetch->destination_enum,
+			query_recall_fetch->query_select_name_list,
+			query_recall_fetch->query_system_string,
+			0 /* not input_save_boolean */ );
+
+	query_recall_fetch->query_row_delimited_list =
+		query_row_delimited_list(
+			ATTRIBUTE_MULTI_KEY_DELIMITER,
+			query_recall_fetch->query_fetch->row_list );
+
+	query_recall_fetch->delimited_string =
+		/* -------------------------------------- */
+		/* Returns component of parameter or null */
+		/* -------------------------------------- */
+		query_recall_fetch_delimited_string(
+			query_recall_fetch->query_row_delimited_list );
+
+	return query_recall_fetch;
+}
+
+QUERY_RECALL_FETCH *query_recall_fetch_calloc( void )
+{
+	QUERY_RECALL_FETCH *query_recall_fetch;
+
+	if ( ! ( query_recall_fetch =
+			calloc( 1,
+				sizeof ( QUERY_RECALL_FETCH ) ) ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: calloc() returned empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	return query_recall_fetch;
+}
+
+char *query_recall_fetch_where_string(
+		LIST *folder_attribute_primary_list,
+		DICTIONARY *dictionary )
+{
+	char where_string[ 2048 ];
+	char *ptr = where_string;
+	FOLDER_ATTRIBUTE *folder_attribute;
+	char *get;
+
+	*ptr = '\0';
+
+	if ( list_rewind( folder_attribute_primary_list ) )
+	do {
+		folder_attribute =
+			list_get(
+				folder_attribute_primary_list );
+
+		get = dictionary_get(
+			folder_attribute->attribute_name,
+			dictionary );
+
+		if ( !get )
+		{
+			fprintf(stderr,
+		"ERROR in %s/%s()/%d: dictionary_get(%s) returned empty.\n",
+				__FILE__,
+				__FUNCTION__,
+				__LINE__,
+				folder_attribute->attribute_name );
+			exit( 1 );
+		}
+
+		if ( ptr != where_string ) ptr += sprintf( ptr, " and " );
+
+		ptr += sprintf(
+			ptr,
+			"%s = '%s'",
+			folder_attribute->attribute_name,
+			get );
+
+	} while ( list_next( folder_attribute_primary_list ) );
+
+	return strdup( where_string );
+}
+
+char *query_recall_fetch_delimited_string( LIST *delimited_list )
+{
+	int length;
+
+	length = list_length( delimited_list );
+
+	if ( !length ) return NULL;
+
+	if ( length > 1 )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: invalid list_length()=%d\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__,
+			length );
+		exit( 1 );
+	}
+
+	return (char *)list_first( delimited_list );
+}
+
+QUERY_RECALL *query_recall_new(
+		char *application_name,
+		char *login_name,
+		char *folder_name,
+		LIST *folder_attribute_list,
+		char *populate_drop_down_process_name,
+		DICTIONARY *dictionary )
+{
+	QUERY_RECALL *query_recall;
+
+	if ( !application_name
+	||   !login_name
+	||   !folder_name
+	||   !list_length( folder_attribute_list )
+	||   !dictionary_length( dictionary ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: parameter is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	if ( populate_drop_down_process_name ){}
+
+	query_recall = query_recall_calloc();
+
+	query_recall->query_recall_fetch =
+		/* -------------- */
+		/* Safely returns */
+		/* -------------- */
+		query_recall_fetch_new(
+			application_name,
+			login_name,
+			folder_name,
+			folder_attribute_list,
+			dictionary );
+
+	query_recall->delimited_string =
+		query_recall->query_recall_fetch->delimited_string;
+
+	return query_recall;
+}
+
+QUERY_RECALL *query_recall_calloc( void )
+{
+	QUERY_RECALL *query_recall;
+
+	if ( ! ( query_recall = calloc( 1, sizeof ( QUERY_RECALL ) ) ) )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: calloc() returned empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	return query_recall;
+}
+

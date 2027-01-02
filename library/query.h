@@ -19,7 +19,7 @@
 #include "row_security_role_update.h"
 #include "folder_attribute.h"
 
-#define DEBUG_MODE
+/* #define DEBUG_MODE */
 
 #define QUERY_EQUAL			"equals"
 #define QUERY_NOT_EQUAL			"not_equal"
@@ -1852,4 +1852,73 @@ char *query_dictionary_system_string(
 		char *query_dictionary_select_string,
 		char *appaserver_table_name,
 		char *query_drop_down_datum_list_where );
+
+typedef struct
+{
+	LIST *folder_attribute_primary_list;
+	LIST *query_select_list;
+	char *query_select_list_string;
+	LIST *query_select_name_list;
+	char *where_string;
+	char *query_system_string;
+	enum date_convert_format_enum destination_enum;
+	QUERY_FETCH *query_fetch;
+	LIST *query_row_delimited_list;
+	char *delimited_string;
+} QUERY_RECALL_FETCH;
+
+/* Usage */
+/* ----- */
+
+/* Safely returns */
+/* -------------- */
+QUERY_RECALL_FETCH *query_recall_fetch_new(
+		char *application_name,
+		char *login_name,
+		char *folder_name,
+		LIST *folder_attribute_list,
+		DICTIONARY *post_recall_dictionary );
+
+/* Process */
+/* ------- */
+QUERY_RECALL_FETCH *query_recall_fetch_calloc(
+		void );
+
+/* Returns component of parameter or null */
+/* -------------------------------------- */
+char *query_recall_fetch_delimited_string(
+		LIST *query_row_delimited_list );
+
+/* Usage */
+/* ----- */
+
+/* Returns heap memory */
+/* ------------------- */
+char *query_recall_fetch_where_string(
+		LIST *folder_attribute_primary_list,
+		DICTIONARY *post_recall_dictionary );
+
+typedef struct
+{
+	QUERY_RECALL_FETCH *query_recall_fetch;
+	char *delimited_string;
+} QUERY_RECALL;
+
+/* Usage */
+/* ----- */
+
+/* Safely returns */
+/* -------------- */
+QUERY_RECALL *query_recall_new(
+		char *application_name,
+		char *login_name,
+		char *folder_name,
+		LIST *folder_attribute_list,
+		char *populate_drop_down_process_name,
+		DICTIONARY *post_recall_dictionary );
+
+/* Process */
+/* ------- */
+QUERY_RECALL *query_recall_calloc(
+		void );
 
