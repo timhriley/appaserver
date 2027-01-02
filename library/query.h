@@ -19,7 +19,7 @@
 #include "row_security_role_update.h"
 #include "folder_attribute.h"
 
-/* #define DEBUG_MODE */
+#define DEBUG_MODE
 
 #define QUERY_EQUAL			"equals"
 #define QUERY_NOT_EQUAL			"not_equal"
@@ -853,7 +853,7 @@ typedef struct
 /* Safely returns */
 /* -------------- */
 QUERY_DROP_DOWN_LIST *query_drop_down_list_new(
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *dictionary,
 		char *many_table_name /* optional */ );
 
@@ -1268,7 +1268,7 @@ QUERY_DROP_DOWN_WHERE *query_drop_down_where_new(
 		char *application_name,
 		char *one_folder_name,
 		LIST *one_folder_attribute_list,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		char *security_entity_where,
 		DICTIONARY *dictionary );
 
@@ -1342,7 +1342,7 @@ QUERY_DROP_DOWN_PROCESS *query_drop_down_process_new(
 		char *related_column,
 		LIST *one_folder_attribute_list,
 		char *populate_drop_down_process_name,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *dictionary,
 		SECURITY_ENTITY *security_entity );
 
@@ -1394,7 +1394,7 @@ QUERY_DROP_DOWN *query_drop_down_new(
 		char *related_column,
 		LIST *one_folder_attribute_list,
 		char *populate_drop_down_process_name,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *drop_down_dictionary,
 		SECURITY_ENTITY *security_entity,
 		LIST *common_name_list );

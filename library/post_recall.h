@@ -20,7 +20,7 @@ typedef struct
 	LIST *relation_mto1_list;
 	LIST *relation_mto1_ajax_list;
 	RELATION_MTO1 *relation_mto1_ajax;
-	FOLDER *folder;
+	FOLDER *one_folder;
 	DICTIONARY *dictionary;
 	QUERY_DROP_DOWN *query_drop_down;
 	char *delimited_string;
@@ -45,6 +45,13 @@ POST_RECALL *post_recall_new(
 /* ------- */
 POST_RECALL *post_recall_calloc(
 			void );
+
+/* Returns static[256] memory */
+/* -------------------------- */
+char *post_recall_message(
+		char *folder_name,
+		char *column_name,
+		char *primary_data );
 
 /* Returns component of parameter or null */
 /* -------------------------------------- */

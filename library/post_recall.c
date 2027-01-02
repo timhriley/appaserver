@@ -61,6 +61,17 @@ POST_RECALL *post_recall_new(
 			APPASERVER_LOOKUP_STATE /* state1 */,
 			APPASERVER_UPDATE_STATE /* state2 */ );
 
+	appaserver_error_message_file(
+		application_name,
+		login_name,
+		/* -------------------------- */
+		/* Returns static[256] memory */
+		/* -------------------------- */
+		post_recall_message(
+			folder_name,
+			column_name,
+			primary_data ) );
+
 	post_recall->folder_attribute_fetch_primary_key_list =
 		folder_attribute_fetch_primary_key_list(
 			folder_name );
@@ -104,7 +115,7 @@ POST_RECALL *post_recall_new(
 		return post_recall;
 	}
 
-	post_recall->folder =
+	post_recall->one_folder =
 		/* -------------- */
 		/* Safely returns */
 		/* -------------- */
@@ -127,7 +138,7 @@ POST_RECALL *post_recall_new(
 			QUERY_EQUAL,
 			primary_data,
 			post_recall->
-				folder->
+				one_folder->
 				folder_attribute_primary_key_list );
 
 	post_recall->query_drop_down =
@@ -140,14 +151,17 @@ POST_RECALL *post_recall_new(
 			login_name,
 			(char *)0 /* role_name */,
 			(char *)0 /* state */,
-			(char *)0 /* many_folder_name */,
-			post_recall->folder->folder_name /* one_folder_name */,
+			post_recall->one_folder->folder_name
+				/* many_folder_name */,
+			(char *)0
+				/* one_folder_name */,
 			(char *)0 /* related_column */,
-			post_recall->folder->folder_attribute_list
+			post_recall->one_folder->folder_attribute_list
 				/* one_folder_attribute_list */,
-			post_recall->folder->populate_drop_down_process_name,
-			post_recall->relation_mto1_list
-				/* relation_mto1_to_one */,
+			post_recall->
+				one_folder->
+				populate_drop_down_process_name,
+			(LIST *)0 /* relation_mto1_list */,
 			post_recall->dictionary
 				/* drop_down_dictionary */,
 			(SECURITY_ENTITY *)0,
@@ -168,7 +182,7 @@ POST_RECALL *post_recall_new(
 			ATTRIBUTE_MULTI_KEY_DELIMITER,
 			WIDGET_DROP_DOWN_LABEL_DELIMITER,
 			WIDGET_DROP_DOWN_DASH_DELIMITER,
-			post_recall->folder->no_initial_capital,
+			post_recall->one_folder->no_initial_capital,
 			post_recall->delimited_string );
 
 	return post_recall;
@@ -293,5 +307,35 @@ DICTIONARY *post_recall_dictionary(
 		query_equal,
 		primary_key_list,
 		data_list );
+}
+
+char *post_recall_message(
+		char *folder_name,
+		char *column_name,
+		char *primary_data )
+{
+	static char message[ 256 ];
+
+	if ( !folder_name
+	||   !column_name
+	||   !primary_data )
+	{
+		fprintf(stderr,
+			"ERROR in %s/%s()/%d: parameter is empty.\n",
+			__FILE__,
+			__FUNCTION__,
+			__LINE__ );
+		exit( 1 );
+	}
+
+	snprintf(
+		message,
+		sizeof ( message ),
+		"post_recall %s %s %s",
+		folder_name,
+		column_name,
+		primary_data );
+
+	return message;
 }
 

@@ -1069,8 +1069,7 @@ QUERY_TABLE_EDIT_WHERE *query_table_edit_where_new(
 		/* Safely returns */
 		/* -------------- */
 		query_drop_down_list_new(
-			relation_mto1_list
-				/* relation_mto1_to_one_list */,
+			relation_mto1_list,
 			query_dictionary /* dictionary */,
 			query_table_edit_where->query_table_name
 				/* many_table_name */ );
@@ -3195,7 +3194,7 @@ QUERY_DROP_DOWN_RELATION *query_drop_down_relation_calloc( void )
 }
 
 QUERY_DROP_DOWN_LIST *query_drop_down_list_new(
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *dictionary,
 		char *many_table_name )
 {
@@ -3205,7 +3204,7 @@ QUERY_DROP_DOWN_LIST *query_drop_down_list_new(
 
 	query_drop_down_list = query_drop_down_list_calloc();
 
-	if ( !list_rewind( relation_mto1_to_one_list ) )
+	if ( !list_rewind( relation_mto1_list ) )
 		return query_drop_down_list;
 
 	query_drop_down_list->dictionary_highest_index =
@@ -3217,7 +3216,7 @@ QUERY_DROP_DOWN_LIST *query_drop_down_list_new(
 	do {
 		relation_mto1 =
 			list_get(
-				relation_mto1_to_one_list );
+				relation_mto1_list );
 
 		if ( !relation_mto1->one_folder )
 		{
@@ -3287,7 +3286,7 @@ QUERY_DROP_DOWN_LIST *query_drop_down_list_new(
 				query_drop_down_relation );
 		}
 
-	} while ( list_next( relation_mto1_to_one_list ) );
+	} while ( list_next( relation_mto1_list ) );
 
 	query_drop_down_list->query_drop_down_relation_where =
 		/* -----------------------------------  */
@@ -3606,49 +3605,36 @@ QUERY_CELL *query_cell_parse(
 					attribute_name,
 					folder_attribute_list ) ) )
 		{
-			if ( !folder_attribute->attribute )
-			{
-				char message[ 256 ];
-
-				sprintf(message,
-	"for folder,attribute=[%s,%s], folder_attribute->attribute is empty.",
-					folder_attribute->folder_name,
-					attribute_name );
-
-				appaserver_error_stderr_exit(
-					__FILE__,
-					__FUNCTION__,
-					__LINE__,
-					message );
-			}
-
 			primary_key_index =
 				folder_attribute->
 					primary_key_index;
 
-			is_date =
-				attribute_is_date(
-					folder_attribute->
-						attribute->
-						datatype_name );
+			if ( folder_attribute->attribute )
+			{
+				is_date =
+					attribute_is_date(
+						folder_attribute->
+							attribute->
+							datatype_name );
 
-			is_date_time =
-				attribute_is_date_time(
-					folder_attribute->
-						attribute->
-						datatype_name );
+				is_date_time =
+					attribute_is_date_time(
+						folder_attribute->
+							attribute->
+							datatype_name );
 
-			is_current_date_time =
-				attribute_is_current_date_time(
-					folder_attribute->
-						attribute->
-						datatype_name );
+				is_current_date_time =
+					attribute_is_current_date_time(
+						folder_attribute->
+							attribute->
+							datatype_name );
 
-			is_number =
-				attribute_is_number(
-					folder_attribute->
-						attribute->
-					datatype_name );
+				is_number =
+					attribute_is_number(
+						folder_attribute->
+							attribute->
+						datatype_name );
+			}
 
 			display_datum =
 				/* ----------------------------------- */
@@ -4530,7 +4516,7 @@ QUERY_DROP_DOWN_FETCH *query_drop_down_fetch_new(
 		char *login_name,
 		char *one_folder_name,
 		LIST *one_folder_attribute_list,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *drop_down_dictionary,
 		SECURITY_ENTITY *security_entity,
 		LIST *common_name_list )
@@ -4585,7 +4571,7 @@ QUERY_DROP_DOWN_FETCH *query_drop_down_fetch_new(
 				application_name,
 				one_folder_name,
 				one_folder_attribute_list,
-				relation_mto1_to_one_list,
+				relation_mto1_list,
 				(security_entity)
 					? security_entity->where
 					: (char *)0,
@@ -4666,7 +4652,7 @@ QUERY_DROP_DOWN_WHERE *query_drop_down_where_new(
 		char *application_name,
 		char *one_folder_name,
 		LIST *one_folder_attribute_list,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		char *security_entity_where,
 		DICTIONARY *dictionary )
 {
@@ -4698,13 +4684,25 @@ QUERY_DROP_DOWN_WHERE *query_drop_down_where_new(
 			0 /* relation_mto1_isa_list_length */,
 			(char *)0 /* attribute_not_null */ );
 
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: query_table_name=[%s]\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	query_drop_down_where->query_table_name );
+msg( (char *)0, message );
+}
 	query_drop_down_where->
 		query_drop_down_list =
 			/* -------------- */
 			/* Safely returns */
 			/* -------------- */
 			query_drop_down_list_new(
-				relation_mto1_to_one_list,
+				relation_mto1_list,
 				dictionary,
 				query_drop_down_where->
 					query_table_name
@@ -4734,6 +4732,21 @@ QUERY_DROP_DOWN_WHERE *query_drop_down_where_new(
 			query_drop_down_where->
 				query_attribute_list->
 				where );
+
+#ifdef DEBUG_MODE
+{
+char message[ 65536 ];
+snprintf(
+	message,
+	sizeof ( message ),
+	"%s/%s()/%d: RETURNING query_drop_down_where->string=[%s]\n",
+	__FILE__,
+	__FUNCTION__,
+	__LINE__,
+	query_drop_down_where->string );
+msg( (char *)0, message );
+}
+#endif
 
 	return query_drop_down_where;
 }
@@ -7196,7 +7209,7 @@ QUERY_DROP_DOWN *query_drop_down_new(
 		char *related_column,
 		LIST *one_folder_attribute_list,
 		char *populate_drop_down_process_name,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *drop_down_dictionary,
 		SECURITY_ENTITY *security_entity,
 		LIST *common_name_list )
@@ -7262,7 +7275,7 @@ QUERY_DROP_DOWN *query_drop_down_new(
 				related_column,
 				one_folder_attribute_list,
 				populate_drop_down_process_name,
-				relation_mto1_to_one_list,
+				relation_mto1_list,
 				drop_down_dictionary,
 				security_entity );
 
@@ -7282,7 +7295,7 @@ QUERY_DROP_DOWN *query_drop_down_new(
 				login_name,
 				one_folder_name,
 				one_folder_attribute_list,
-				relation_mto1_to_one_list,
+				relation_mto1_list,
 				drop_down_dictionary,
 				security_entity,
 				common_name_list );
@@ -7327,7 +7340,7 @@ QUERY_DROP_DOWN_PROCESS *query_drop_down_process_new(
 		char *related_column,
 		LIST *one_folder_attribute_list,
 		char *populate_drop_down_process_name,
-		LIST *relation_mto1_to_one_list,
+		LIST *relation_mto1_list,
 		DICTIONARY *dictionary,
 		SECURITY_ENTITY *security_entity )
 {
@@ -7373,7 +7386,7 @@ msg( (char *)0, message );
 			application_name,
 			one_folder_name,
 			one_folder_attribute_list,
-			relation_mto1_to_one_list,
+			relation_mto1_list,
 			(security_entity)
 				? security_entity->where
 				: (char *)0,
@@ -8682,8 +8695,7 @@ QUERY_ISA_DROP_DOWN_LIST *query_isa_drop_down_list_new(
 			/* Safely returns */
 			/* -------------- */
 			query_drop_down_list_new(
-				relation_mto1->relation_mto1_list
-					/* relation_mto1_to_one_list */,
+				relation_mto1->relation_mto1_list,
 				dictionary,
 				/* --------------------- */
 				/* Returns static memory */
